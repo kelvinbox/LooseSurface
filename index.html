@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="558758b7cf";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="2f2e6f5db0";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1239,7 +1239,7 @@ const DIFF=[['Easy',.925,1.22],['Normal',1,1],['Hard',1.05,.95]],diff=()=>DIFF[s
 const skyName=(d,k)=>d.snow?['Day','Blizzard','Night','Storm'][k]:['Day','Rain','Night','Storm'][k];
 const recKey=()=>st.d.id+CAR().rec+(st.d.sky?'@'+st.d.sky:'');
 const store=()=>{try{localStorage.setItem('loose-surface',JSON.stringify(save))}catch(e){}};
-let st,mode='menu',T=0,menuA=2.4,wingT=0,wingF=0,panY=0,raceT=0,left=0,lapT=0,laps=[],lapN=0,nextCp=0,startT=0,endT=0,camShake=0,finPos=0,paused=false,bot=false;
+let st,mode='menu',T=0,menuA=2.4,wingT=0,wingF=0,panY=0,turnV=.16,tilt=0,zoom=1,idle=0,raceT=0,left=0,lapT=0,laps=[],lapN=0,nextCp=0,startT=0,endT=0,camShake=0,finPos=0,paused=false,bot=false;
 const inp={steer:0,gas:0,brake:0,hand:0},touch={steer:0,gas:0,brake:0,hand:0,sid:null,sx:0},keys={};
 let me,cars=[],bodies={},meMesh,rivMesh,wh3,wh5,whMesh,calMesh,meTex,rivTex,camP=[0,5,-8],camT=[0,0,0],fov=60,tm='';
 const RIVC=['#1746c9','#f1f1ec','#e7b500','#0f7f63','#e8e8ea','#e2570f','#5b2a86'];
@@ -1361,7 +1361,7 @@ function botInput(){const c=me,t=st.t,la=6+c.vF*.42,p=at(t,c.s+la,0);const sl=c.
 const fmt=s=>{const m=Math.floor(s/60);return m+':'+(s%60).toFixed(2).padStart(5,'0')};
 const place_=n=>n+(['th','st','nd','rd'][n>3?0:n]);
 const pos=()=>1+cars.filter(c=>c!==me&&c.prog>me.prog).length;
-function begin(){fsNo=false;
+function begin(){fsNo=false;grab.clear();
   if(save.mode===1){if(!save.champ)save.champ={round:0,pts:[0,0,0,0,0,0,0,0],diff:save.diff,seed:Math.random()*999|0};const [s,k]=CUP[save.champ.round];save.stage=s;save.sky=k;store()}
   if(st.d.id!==STAGES[save.stage].id||(st.d.sky||0)!==save.sky)loadStage(save.stage);
   resetGrid();sound.start();mode='count';startT=T+4.2;paused=false;finPos=0;show('hud');trailN=0;trails.fill(0);noteI=-1;pend=null;for(const n of st.t.notes)n.cp=null;tm='';say((save.mode===1?'Round '+(save.champ.round+1)+'. ':'')+st.d.name);big('');fov=62;camP=null;me.dirt=0}
@@ -1637,9 +1637,9 @@ function render(){
   resize();headlights();const d=st.d,asp=W/H;
   // camera
   let eye,tgt,up=[0,1,0],f=fov;
-  if(mode==='menu'){const land=asp>1.05,dist=(land?6.3:Math.min(9.2,4.0/asp+.6))*(1-.3*wingF);eye=[me.x+Math.sin(menuA)*dist,me.y+1.25+dist*.05+.35*wingF,me.z+Math.cos(menuA)*dist];const off=land?1.35*(1-.25*wingF):0,rx=Math.cos(menuA),rz=-Math.sin(menuA),b=-1.1*wingF; // sit the car in the space above the panel; look at the tail while the wing is being set
+  if(mode==='menu'){const land=asp>1.05,dist=(land?6.3:Math.min(9.2,4.0/asp+.6))*(1-.3*wingF)*mix(zoom,1,wingF),up0=.63+dist*.05+.35*wingF,R=Math.hypot(dist,up0),el=clamp(Math.atan2(up0,dist)+tilt*(1-wingF),.02,1.25),ce=Math.cos(el),se=Math.sin(el),sa=Math.sin(menuA),ca=Math.cos(menuA);eye=[me.x+sa*R*ce,me.y+.62+R*se,me.z+ca*R*ce];eye[1]=Math.max(eye[1],ground(me,sa*R*ce,ca*R*ce)+.3);const off=land?1.35*(1-.25*wingF):0,rx=Math.cos(menuA),rz=-Math.sin(menuA),b=-1.1*wingF; // sit the car in the space above the panel; look at the tail while the wing is being set
     const e=$('menu').hidden?0:document.querySelector('.pan').getBoundingClientRect().top/innerHeight,q=land||!e?.5:e*(e<.45?.47:.55);panY=panY?mix(panY,q,.12):q;
-    const down=land?0:(1-2*panY)*.384*dist,h=mix(land?1.05:.62,land?1.12:1.0,wingF);tgt=[me.x+rx*off+Math.sin(me.yaw)*b,me.y+h-down,me.z+rz*off+Math.cos(me.yaw)*b];f=42}
+    const down=land?0:(1-2*panY)*.384*dist,h=mix(land?1.05:.62,land?1.12:1.0,wingF);tgt=[me.x+rx*off+Math.sin(me.yaw)*b+sa*se*down,me.y+h-ce*down,me.z+rz*off+Math.cos(me.yaw)*b+ca*se*down];f=42}
   else if(mode==='podium'){const p=at(st.t,-24,0),a=Math.sin((T-podT)*.22)*.5+p.yaw,q=asp>1.05?8.6:Math.min(19,8.4/asp),rx=Math.cos(a),rz=-Math.sin(a),o=asp>1.05?1.9:0;eye=[p.x+Math.sin(a)*q,p.y+2.1,p.z+Math.cos(a)*q];tgt=[p.x+rx*o,p.y+(asp>1.05?1:-1.6),p.z+rz*o];f=44}
   else{eye=camP;tgt=camT}
   if(camShake>.01&&mode!=='menu'){const q=()=>(Math.random()-.5)*camShake*.22;eye=[eye[0]+q(),eye[1]+q(),eye[2]+q()]}
@@ -1781,6 +1781,16 @@ const home=()=>{mode='menu';paused=false;lens=0;toRound();show('menu');menu.s=-1
 $('next').addEventListener('click',()=>{if(save.mode===1){if(table&&table.last){podium()}else begin();return}save.stage=(save.stage+1)%STAGES.length;store();loadStage(save.stage);begin()});
 $('pz').addEventListener('click',()=>pause(true));$('cam').addEventListener('click',nextCam);
 
+/* ---------- turn the car with a finger on the menu ---------- */
+// drag to turn and tilt, pinch (or scroll) to zoom; it coasts to a stop, and goes back to its slow spin after a few seconds left alone
+const grab=new Map();let grabT=0;
+canvas.addEventListener('pointerdown',e=>{if(mode!=='menu'||$('menu').hidden)return;grab.set(e.pointerId,[e.clientX,e.clientY]);wingT=0;turnV=0;idle=0;grabT=e.timeStamp;try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
+canvas.addEventListener('pointermove',e=>{const p=grab.get(e.pointerId);if(!p)return;const gap=()=>{const [a,b]=[...grab.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1},two=grab.size>1,g0=two?gap():0,n=grab.size,dx=(e.clientX-p[0])/n,dy=(e.clientY-p[1])/n,k=3.4/Math.max(320,Math.min(innerWidth,innerHeight));p[0]=e.clientX;p[1]=e.clientY;
+  if(two)zoom=clamp(zoom*g0/gap(),.55,1.35);menuA-=dx*k;tilt=clamp(tilt+dy*k*.6,-.25,1.1);const dt=Math.max(4,e.timeStamp-grabT)/1000;grabT=e.timeStamp;turnV=mix(turnV,clamp(-dx*k/dt,-5,5),.45);idle=0});
+const letGo=e=>{if(!grab.delete(e.pointerId))return;idle=0;if(e.timeStamp-grabT>90||grab.size)turnV=0};canvas.addEventListener('pointerup',letGo);canvas.addEventListener('pointercancel',letGo);
+for(const n of ['touchstart','touchmove'])canvas.addEventListener(n,e=>{if(mode==='menu'&&e.cancelable)e.preventDefault()},{passive:false}); // or the browser takes a flick for a scroll and ignores the next tap
+canvas.addEventListener('wheel',e=>{if(mode!=='menu')return;e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.0012),.55,1.35);idle=0},{passive:false});
+
 /* ---------- loop ---------- */
 function step(dt){
   T+=dt;readInput();if(mode==='count'){me.vF=0;me.vx=me.vz=0;me.rpm+=((900+inp.gas*5200)-me.rpm)*dt*6;me.gear=1}
@@ -1799,7 +1809,7 @@ function frame(n){
   if(mode==='race'&&!paused){fr++;slow+=dt>.024?1:0;if(fr===90){if(slow>45){if(ql<2)ql++;else if(HDR&&!save.fast)HDR=false;else if(ql<3)ql++}fr=slow=0}}
   tick(dt);render()}
 function tick(dt){
-  if(mode==='menu'){wingT=Math.max(0,wingT-dt);wingF+=((wingT>0?1:0)-wingF)*Math.min(1,dt*4);if(wingT>0){const w=me.yaw+Math.PI-.62-menuA;menuA+=Math.atan2(Math.sin(w),Math.cos(w))*Math.min(1,dt*4)}else menuA+=dt*.16;T+=dt;scene(dt)}
+  if(mode==='menu'){wingT=Math.max(0,wingT-dt);wingF+=((wingT>0?1:0)-wingF)*Math.min(1,dt*4);if(wingT>0){const w=me.yaw+Math.PI-.62-menuA;menuA+=Math.atan2(Math.sin(w),Math.cos(w))*Math.min(1,dt*4)}else if(!grab.size){idle+=dt;const back=idle>8;turnV+=((back?.16:0)-turnV)*Math.min(1,dt*(back?.8:2.6));menuA+=turnV*dt;if(back){const k=Math.min(1,dt*.7);tilt-=tilt*k;zoom+=(1-zoom)*k}}T+=dt;scene(dt)}
   else if(mode==='podium'){T+=dt;effects(dt)}
   else if(!paused){acc+=dt;while(acc>=HZ){step(HZ);acc-=HZ}effects(dt);camera(dt);hud()}
   sound.upd()}
