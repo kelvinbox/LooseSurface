@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="5ffee11021";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="655db6901c";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -456,7 +456,7 @@ const S=340,SK=790,AT=2048;
 const UV={L:p=>[(2.25-p[2])*S,(1.45-p[1])*S],R:p=>[(p[2]+2.25)*S,452+(1.45-p[1])*S],T:p=>[(2.25-p[2])*S,906+(p[0]+.95)*S],
   F:p=>[(p[0]+.95)*S,1556+(1.1-p[1])*S],B:p=>[650+(.95-p[0])*S,1556+(1.1-p[1])*S],
   K:p=>[1534+(1.07-p[1])*SK,8+(p[0]+.95)*SK]};
-const SW={paint:0,plastic:1,tyre:2,rim:3,metal:4,caliper:5,glass:6,chrome:7,lamp:8,flap:9,blue:10,stop:11,white:12};
+const SW={paint:0,plastic:1,tyre:2,rim:3,metal:4,caliper:5,glass:6,chrome:7,lamp:8,flap:9,blue:10,stop:11,white:12,steel:13,wall:14};
 const swUV=k=>()=>[SW[k]*64+32,1970];
 function curve(tab,z){if(z>=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++)if(z>=tab[i][0]){const a=tab[i-1],b=tab[i];return mix(b[1],a[1],(z-b[0])/(a[0]-b[0]))}return tab[tab.length-1][1]}
 class Mesh{
@@ -641,7 +641,37 @@ function carWheel(five,k,star){ // outer face towards +x
   m.grid('hub',[-1,0,0],swUV('rim'),14,1,(u,v)=>{const a=u*Math.PI*2,r=.066*(1-v);return [.095+.008*Math.min(1,v*3),Math.sin(a)*r,Math.cos(a)*r]});
   return rimUp(m,k).build();
 }
-function caliperMesh(){const m=new Mesh();m.box('caliper',.0,.045,-.05,.10,-.175,-.11);return m.build()}
+// the 6.5's own five-spokes, measured off a photo of the car: a flat lip, even spokes that melt into a dished hub, nuts sunk in pockets
+function fiveSpoke(){
+  const m=new Mesh(),R=.249,TAU=Math.PI*2,F=[-1,0,0],P=(a,q,o,x)=>[x,Math.sin(a)*q+Math.cos(a)*o,Math.cos(a)*q-Math.sin(a)*o];
+  const lathe=(g,sw,pts,k,ref)=>m.grid(g,ref,swUV(sw),k,pts.length-1,(u,v)=>{const [q,x]=pts[Math.round(v*(pts.length-1))];return P(u*TAU,q,0,x)});
+  const disc=(g,sw,q0,x,k,a=0,at=0,off=0)=>m.grid(g,F,swUV(sw),k,1,(u,v)=>{const t=u*TAU,z=q0*(1-v);return P(a,at+Math.cos(t)*z,Math.sin(t)*z,x+off*v)});
+  const core=c=>{const q=Math.hypot(c[1],c[2])||1;return [clamp(c[0],-.07,.07),c[1]/q*.275,c[2]/q*.275]}; // the middle of the tyre
+  // tyre: rounded shoulders, three grooves round the tread, a raised band on the wall
+  const T=[[.236,-.108],[.285,-.121],[.309,-.116],[WR-.002,-.100]];for(const g of [-.052,0,.052])T.push([WR,g-.006],[WR-.007,g-.004],[WR-.007,g+.004],[WR,g+.006]);T.push([WR-.002,.096],[.3125,.111],[.302,.1185],[.297,.1215],[.293,.1215],[.290,.1195],[.272,.1195],[.258,.115],[R+.001,.107]);
+  lathe('ty','wall',T,44,core);lathe('tb','tyre',[[.2905,.1201],[.2745,.1201]],44,F);
+  // lip and barrel
+  lathe('lip','rim',[[R+.002,.100],[R+.001,.108],[R-.003,.1125],[R-.006,.1135],[R*.915,.1125],[R*.905,.1105],[R*.899,.105]],56,c=>[c[0]-1,c[1]*.98,c[2]*.98]);
+  lathe('brl','rim',[[R*.899,.105],[R*.885,.088],[R*.872,.080],[R*.865,-.085]],40,[0,0,0]);m.t.filter(t=>t.g==='brl').forEach(t=>{const p=t.v[0];if(t.n[1]*p[1]+t.n[2]*p[2]>0&&Math.abs(t.n[0])<.9*Math.hypot(...t.n)){[t.v[1],t.v[2]]=[t.v[2],t.v[1]];[t.u[1],t.u[2]]=[t.u[2],t.u[1]];t.n=t.n.map(v=>-v)}});
+  // spokes
+  const top=q=>curve([[.93,.1000],[.86,.1010],[.70,.0975],[.52,.0925],[.38,.0895],[.30,.0885]],q),half=q=>Math.min(q*Math.sin(Math.PI/5)*.9995,mix(.118,.130,(q-.4)/.5)+Math.pow(Math.max(0,.47-q),2)*4.2+Math.pow(Math.max(0,q-.72)/.18,2.2)*.062);
+  const Q=[.315,.335,.36,.39,.42,.46,.52,.60,.70,.78,.83,.87,.905],C=[[-1,-.050],[-1,-.007],[-.95,-.0022],[-.86,0],[-.4,.0008],[0,.001],[.4,.0008],[.86,0],[.95,-.0022],[1,-.007],[1,-.050]];
+  for(let i=0;i<5;i++){const a=i/5*TAU,ax=[0,Math.sin(a),Math.cos(a)];
+    m.grid('sp',c=>{const q=c[1]*ax[1]+c[2]*ax[2];return [Math.min(c[0],.06)-.012,ax[1]*q,ax[2]*q]},swUV('rim'),C.length-1,Q.length-1,(u,v)=>{const q=Q[Math.round(v*(Q.length-1))],[o,d]=C[Math.round(u*(C.length-1))],h=half(q);return P(a,Math.sqrt(Math.max(0,q*q-o*o*h*h*.9))*R,o*h*R,top(q)+d)});
+    // nut in its pocket, in line with the spoke
+    disc('pk'+i,'tyre',.056*R,.0802,16,a,.195*R);disc('pr'+i,'plastic',.044*R,.0805,14,a,.195*R);m.grid('nt'+i,F,swUV('metal'),6,2,(u,v)=>{const t=u*TAU,z=v<.4?.030:v<.9?.026:0;return P(a,.195*R+Math.cos(t)*z*R,Math.sin(t)*z*R,v<.4?.0806:.0870)});
+    if(!i)for(const [sw,q0,q1,w] of [['blue',.60,.635,.030],['blue',.65,.685,.030],...[0,1,2,3,4].map(k=>['plastic',.725+k*.030,.745+k*.030,.024])])m.grid('dc'+q0,F,swUV(sw),2,2,(u,v)=>{const q=mix(q0,q1,v);return P(a,q*R,(u*2-1)*w*R,top(q)+.0018)})}
+  // hub: a shallow dish with a crisp edge, open centre
+  lathe('sp','rim',[[.335*R,.0888],[.318*R,.0882],[.303*R,.0850],[.292*R,.0815],[.27*R,.0800],[.115*R,.0795]],50,c=>[c[0]-1,c[1],c[2]]);
+  lathe('bore','tyre',[[.118*R,.0797],[.108*R,.0797],[.100*R,.066]],24,c=>[c[0]-1,c[1]*1.5,c[2]*1.5]);disc('bh','metal',.101*R,.067,20);disc('bc','tyre',.052*R,.0685,14);disc('bn','chrome',.026*R,.071,10);
+  disc('vs','plastic',.021*R,.1000,8,Math.PI*1.21,.888*R,.010);
+  // brake: bright band, dark bell, dark backing
+  lathe('rot','steel',[[.172,.006],[.172,.014],[.112,.014]],40,F);lathe('bel','plastic',[[.112,.0145],[.105,.030],[.060,.034],[0,.034]],26,F);lathe('bk','tyre',[[.214,-.085],[0,-.085]],22,F);
+  return m.build()}
+// four-pot caliper sitting over the disc, high and towards the back
+function caliperMesh(){const m=new Mesh(),A=[.42,.58,.80,1.02,1.18],Z=[[.104,.002],[.108,.032],[.122,.040],[.158,.040],[.180,.034],[.186,.002]];
+  m.grid('c',[-.03,.092,-.105],swUV('caliper'),A.length-1,Z.length-1,(u,v)=>{const i=Math.round(u*(A.length-1)),a=A[i],[q,x]=Z[Math.round(v*(Z.length-1))],e=i===0||i===A.length-1?.80:1;return [x*e,Math.sin(a)*q,-Math.cos(a)*q]});
+  for(const a of [.62,.98])m.grid('b'+a,[-1,.1,-.1],swUV('metal'),8,1,(u,v)=>{const t=u*Math.PI*2,z=.007*(1-v);return [.0415,Math.sin(a)*.141+Math.sin(t)*z,-Math.cos(a)*.141+Math.cos(t)*z]});return m.build()}
 
 /* paint the atlas. every mark goes to a colour canvas and a material canvas (r gloss, g takes paint colour, b lamp) */
 const MT={paint:'rgb(240,255,0)',decal:'rgb(225,0,0)',glass:'rgb(255,0,0)',plastic:'rgb(70,0,0)',rubber:'rgb(25,0,0)',metal:'rgb(170,0,0)',head:'rgb(255,0,120)',tail:'rgb(235,0,255)'};
@@ -791,7 +821,7 @@ two(s=>line([[s*.672,1.03],[s*.660,.980],[s*.503,.712],[s*.452,.640],[s*.436,.62
   if(D.tail)[0,1].forEach(i=>{const x=1354+i*112,y=1612,ring=(col,R,mat='head')=>circ(col,mat,x,y,R);ring('#26282a',56);ring('#8d9598',49);
     if(i){ring('#c3c9ca',45);ring('#5d6466',40);ring('#e6eaea',37);ring('#4b5254',31);ring('#aeb7ba',29);ring('#d9dfe1',22);ring('#f6f9fa',13);poly('#ffffff','head',[[x-24,y-20],[x-8,y-30],[x-4,y-25],[x-20,y-14]])} // projector: rings round a clear bowl
     else{ring('#b9c0c2',45);for(let k=0;k<12;k++){const a=k*.5236;poly(k%2?'#7c8487':'#dfe4e5','head',[[x+Math.cos(a)*14,y+Math.sin(a)*14],[x+Math.cos(a)*43,y+Math.sin(a)*43],[x+Math.cos(a+.45)*43,y+Math.sin(a+.45)*43],[x+Math.cos(a+.45)*14,y+Math.sin(a+.45)*14]])}ring('#f3f5f5',15);ring('#8f979a',10);ring('#ffffff',6)}}); // reflector bowl with a bulb
-  [[BODY,'paint'],['#141517','plastic'],['#17181a','rubber'],[opt.rim||'#f2f2ee','decal'],['#3c4045','metal'],['#d0101c','decal'],['#0e1418','glass'],['#b9bec4','metal'],['#fff','head'],[opt.flap||'#c21420','rubber'],['#1f7fc4','decal'],['#a00a14','tail'],['#f3f3f0','decal']].forEach((a,i)=>rect(a[0],a[1],i*64,1906,64,130));
+  [[BODY,'paint'],['#141517','plastic'],['#17181a','rubber'],[opt.rim||'#f2f2ee','decal'],['#3c4045','metal'],['#d0101c','decal'],['#0e1418','glass'],['#b9bec4','metal'],['#fff','head'],[opt.flap||'#c21420','rubber'],['#1d5fa0','decal'],['#a00a14','tail'],['#f3f3f0','decal'],['#74777b','metal'],['#232427','rubber']].forEach((a,i)=>rect(a[0],a[1],i*64,1906,64,130));
   return cv.map(c=>texFrom(c));
 }
 /* real roads: (c) OpenStreetMap contributors, ODbL. real hills: Terrain Tiles (LINZ, USGS 3DEP and others) */
@@ -1842,7 +1872,7 @@ function tick(dt){
 function boot(){
   if(!gl){$('load').textContent='This game needs WebGL 2. Update iOS or try Safari.';return}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('load').hidden=false;$('load').textContent='The graphics were reset. Reload the page to carry on.';window.HOLD=true});
-  try{initGL();initWater();quality();initDraw();makeSigns();rivMesh=carBody(HATCH,false);whMesh=carWheel();wh5=carWheel(true);wh3=[carWheel(false,.985),carWheel(true,.985,1)];calMesh=caliperMesh();podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()});
+  try{initGL();initWater();quality();initDraw();makeSigns();rivMesh=carBody(HATCH,false);whMesh=carWheel();wh5=fiveSpoke();wh3=[carWheel(false,.985),carWheel(true,.985,1)];calMesh=caliperMesh();podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()});
     rivTex=paintAtlas(HATCH,{plate:'RALLY',rally:true,num:'7',scale:.5,flap:'#17181a'});if(!STAGES[save.stage])save.stage=0;if(!owned(MY().paint))MY().paint=0;if(save.mode===1){const q=CUP[save.champ?save.champ.round:0];save.stage=q[0];save.sky=q[1]}repaint();loadStage(save.stage);
     show('menu');menu();$('load').hidden=true;requestAnimationFrame(frame)}catch(e){$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}
 }
