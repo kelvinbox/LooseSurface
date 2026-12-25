@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="9edd908fdf";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="f7bc9f7416";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -501,21 +501,21 @@ function rearWing(m,edge,q=0){const H=q*.024,I=q*.13,E=Math.max(0,I)*.19;
   blade('w1',.700,topN,topC,topY,.20,.04,.07+I,28,30,swUV('white')); // the top blade is white, everything else body colour
   // small upright lip along the trailing edge
   m.tube('wl',swUV('white'),28,8,(p,t)=>{const u=p*2-1,a=t*Math.PI*2,k=topC(u);return [u*.698,topY(u)+(.07+I)*k+.018+Math.sin(a)*.016,topN(u)-k+.004+Math.cos(a)*.006]});
-  blade('w2',.738,u=>-1.79+.015*(1-u*u),u=>.15,u=>1.106+H*.6+.050*(1-Math.pow(Math.abs(u),1.7)),.20,.04,.10+I*.7,24,24);
+  blade('w2',.738,u=>-1.79+.015*(1-u*u),u=>.15,u=>1.070+H*.25+.078*(1-Math.pow(Math.abs(u),1.7)),.20,.04,.10+I*.7,24,24);
   // end plates: a rounded section swept up, out and back from the boot corner
   for(const s of [1,-1]){
-    const sec=v=>{const y=mix(1.0,1.278+H,v),x=v<.40?mix(.668,.758,Math.pow(v/.40,.85)):mix(.758,.700,(v-.40)/.60); // flares out to a crease level with the lower blade, then leans back in to the top
+    const sec=v=>{const y=mix(1.0,1.278+H,v),x=v<.25?mix(.672,.758,Math.pow(v/.25,.9)):mix(.758,.700,(v-.25)/.75); // flares out to a crease level with the lower blade, then leans back in to the top
       const lead=curve([[1,-1.855],[.9,-1.842],[.75,-1.797],[.5,-1.715],[.3,-1.635],[.15,-1.56],[.06,-1.51],[0,-1.47]],v),trail=mix(-2.03,-2.045,v),th=mix(.034,.021,sstep(0,.55,v))+.016*Math.pow(1-v,5);return {x,y,z0:lead,z1:trail,th}};
     const at_=(v,t)=>{const q=sec(v),a=t*Math.PI*2,c=Math.cos(a),n=Math.sin(a),k=(q.z0-q.z1)/2,zz=Math.sign(c)*Math.pow(Math.abs(c),.75),xx=Math.sign(n)*Math.pow(Math.abs(n),.6);
       return [s*(q.x+xx*q.th),q.y+(v>.8?(.008*zz-.006*zz*zz)*sstep(.8,1,v):0)+E*v*v*(1-zz)/2,(q.z0+q.z1)/2+zz*k]};
     const inside=c=>{const v=clamp((c[1]-1.0)/(.278+H),0,1),q=sec(v),k=(q.z0-q.z1)/2,m0=(q.z0+q.z1)/2;return [s*q.x,c[1],clamp(c[2],m0-k*.88,m0+k*.88)]};
-    m.tube('e'+s,uv,40,20,(t,v)=>at_(v,t));
+    m.tube('e'+s,uv,40,24,(t,v)=>at_(v,t));
     // softly crowned top edge
     m.grid('e'+s,[s*.70,1.15,-1.95],uv,40,3,(t,r)=>{const p=at_(1,t),q=sec(1),k=1-r;return [mix(s*q.x,p[0],k),p[1]+.007*(1-k*k),p[2]]});
   }
-  m.grid('p',c=>[0,c[1],-1.85],uv,20,4,(t,v)=>{const a=t*Math.PI*2;return [Math.sin(a)*mix(.075,.05,v),mix(1.03,1.158+H*.6+Math.max(0,I)*.02,v),-1.85+Math.cos(a)*mix(.07,.05,v)]});
+  m.grid('p',c=>[0,c[1],-1.85],uv,20,4,(t,v)=>{const a=t*Math.PI*2;return [Math.sin(a)*mix(.075,.05,v),mix(1.03,1.150+H*.25+Math.max(0,I)*.02,v),-1.85+Math.cos(a)*mix(.07,.05,v)]});
   // high-level brake light set into the lower blade
-  {const y=H*.6+I*.7*.142+.036;m.box('stop',-.15,.15,1.112+y,1.125+y,-1.942,-1.926)}
+  {const y=H*.25+I*.7*.142+.028;m.box('stop',-.15,.15,1.112+y,1.125+y,-1.942,-1.926)}
 }
 // one broad blade held high on two upright legs, with a lip along the boot carrying the brake light
 function tallWing(m,edge,q=0){const H=q*.026,I=q*.13,E=Math.max(0,I)*.15;
