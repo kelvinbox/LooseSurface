@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="26cfc23d48";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="bfd66f86c4";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -563,17 +563,17 @@ function carBody(D,wing,q=0){
     m.grid('b',c=>[c[0],c[1],c[2]-1],UV.F,(cols.length-1)*2,V.length-1,(u,v)=>{const i=Math.round(u*(cols.length-1)*2)-cols.length+1,j=Math.round(v*(V.length-1)),y=yf(j),a=cols[Math.abs(i)](y),x=a*(Math.sign(i)||1),z=lAt(a);return out(pt(x,z,V[j],0),x,z,nose(x,y))});
     // the lower lip: starts high at the wheel arch, sweeps down to a sharp corner and runs across the front as a shelf.
     // each station along the way: where on the car, top of the sweep, crease (height, reach), bottom (height, reach)
-    const LP=[[0,.270,.224,.108,.170,.096],[.30,.270,.224,.110,.166,.098],[.46,.273,.224,.114,.153,.102],[.60,.280,.224,.122,.138,.110],[.72,.296,.227,.132,.129,.118],[.80,.322,.236,.132,.125,.118],[.86,.366,.262,.120,.124,.106],[.92,.424,.312,.098,.124,.082],[.98,.474,.374,.078,.125,.060],[1.04,.512,.436,.062,.126,.042],[1.10,.536,.488,.049,.127,.029],[1.16,.548,.520,.036,.128,.020],[1.24,.552,.534,.020,.129,.014]];
+    const LP=[[0,.270,.222,.108,.158,.112],[.30,.270,.222,.110,.154,.114],[.46,.273,.222,.114,.144,.119],[.60,.280,.223,.122,.133,.128],[.72,.296,.226,.132,.126,.138],[.80,.322,.236,.132,.123,.138],[.86,.366,.262,.120,.122,.126],[.92,.424,.312,.098,.122,.103],[.98,.474,.374,.078,.123,.082],[1.04,.512,.436,.062,.124,.064],[1.10,.536,.488,.049,.125,.050],[1.16,.548,.520,.036,.126,.036],[1.24,.552,.534,.020,.127,.020]];
     const way=k=>{const z0=lAt(.80);return k<=.80?[k,lAt(k)]:[wAt(z0-(k-.80)),z0-(k-.80)]},lp=(k,q)=>{let i=1;while(i<LP.length-1&&LP[i][0]<k)i++;const a=LP[i-1],b=LP[i],p=LP[Math.max(0,i-2)],n_=LP[Math.min(LP.length-1,i+1)],t=clamp((k-a[0])/(b[0]-a[0]),0,1),h=b[0]-a[0],ma=(b[q]-p[q])/(b[0]-p[0]||1)*h,mb=(n_[q]-a[q])/(n_[0]-a[0])*h;return (2*t*t*t-3*t*t+1)*a[q]+(t*t*t-2*t*t+t)*ma+(3*t*t-2*t*t*t)*b[q]+(t*t*t-t*t)*mb};
-    const on=(s,k,y,d)=>{const [x,z]=way(k),p=out(pt(s*x,z,clamp((y-.19)/(edge(z)-.19),0,1),k>.80),s*x,z,d);return [p[0],y,p[2]]},inn=c=>[c[0]*.6,c[1],c[2]-.35];
+    const on=(s,k,y,d)=>{const [x,z]=way(k),yr=Math.max(y,lp(k,2)),p=out(pt(s*x,z,clamp((yr-.19)/(edge(z)-.19),0,1),k>.80),s*x,z,d);return [p[0],y,p[2]]},inn=c=>[c[0]*.6,c[1],c[2]-.35];
     const base=(k,y)=>fb(.19+clamp((y-.19)/(edge(way(k)[1])-.19),0,1)*.497)*(k>.80?sstep(1.52,1.66,way(k)[1]):1);
     for(const s of [1,-1]){const NK=46,rows=8;
       m.grid('lp'+s,inn,swUV('paint'),NK,rows,(u,v)=>{const k=u*1.24,j=Math.round(v*rows),A=lp(k,1),C=lp(k,2),D_=lp(k,3),B=lp(k,4),E=lp(k,5),b=base(k,A);
         const R=[[A,b-.004],[mix(A,C,.35),mix(b,D_,.16)],[mix(A,C,.70),mix(b,D_,.50)],[C+.007,D_-.007],[C,D_],[C-.007,D_-.001],[mix(C,B,.6),mix(D_,E,.6)],[B+.006,E],[B,E-.006]][j];return on(s,k,R[0],R[1])});
-      m.grid('lu'+s,c=>[c[0],c[1]+1,c[2]],swUV('plastic'),NK,1,(u,v)=>on(s,u*1.24,lp(u*1.24,4)+v*.012,lp(u*1.24,5)-.006-v*.09));
+      m.grid('lu'+s,c=>[c[0],c[1]+1,c[2]],swUV('plastic'),NK,1,(u,v)=>on(s,u*1.24,lp(u*1.24,4)+v*.012,lp(u*1.24,5)-.006-v*.13));
       // slot let into each corner of the lip, and the joint line back to the wheel
       m.grid('ls'+s,inn,swUV('tyre'),6,1,(u,v)=>{const k=mix(mix(.485,.465,v),mix(.690,.705,v),u),y=mix(.152,.196,v);return on(s,k,y,mix(lp(k,5),lp(k,3),(y-lp(k,4))/(lp(k,2)-lp(k,4)))+.0025)});
-      m.grid('lj'+s,inn,swUV('tyre'),14,1,(u,v)=>{const k=mix(.80,1.24,u),y=.184+v*.005+u*.010;return on(s,k,y,mix(lp(k,5),lp(k,3),clamp((y-lp(k,4))/(lp(k,2)-lp(k,4))/.4*.4,0,1))+.0045)})}
+      m.grid('lj'+s,inn,swUV('tyre'),14,1,(u,v)=>{const k=mix(.80,1.24,u),y=.184+v*.005+u*.010;return on(s,k,y,mix(lp(k,5),lp(k,3),(y-lp(k,4))/(lp(k,2)-lp(k,4)))+.0040)})}
     // plate on its bracket, off to one side to leave the intercooler clear
     {const a=.388,q=out(pt(a,lAt(a),.36,0),a,lAt(a),.052),f=(x,y,d)=>[q[0]+x,.372+y,q[2]+d-.115*x];m.grid('fpb',c=>[c[0],c[1],c[2]-1],swUV('tyre'),1,1,(u,v)=>f((u*2-1)*.193,(v*2-1)*.071,-.004));m.grid('fp',c=>[c[0],c[1],c[2]-1],p=>[1412+(p[0]-q[0])/.184*112,1776-(p[1]-.372)/.062*38],1,1,(u,v)=>f((u*2-1)*.184,(v*2-1)*.062,0))}
     for(const s of [1,-1])m.grid('b',c=>[c[0]*.4,c[1],clamp(c[2],-L+.6,L-.6)],s>0?UV.L:UV.R,96,V.length-1,(u,v)=>{const z=mix(-zc,zc,u),j=Math.round(v*(V.length-1)),x=s*wAt(z),p=pt(x,z,V[j],Math.abs(u-.5)<.499);return z<-1.38?out(p,x,z,(bump(Y[j])+(Y[j]<.62?.012*(1-sstep(1.45,1.80,-z)):0))*sstep(1.39,1.45,-z)):z>1.5?out(p,x,z,fb(yf(j))*sstep(1.52,1.66,z)):p});
@@ -582,9 +582,9 @@ function carBody(D,wing,q=0){
       const skin=(z,y)=>{const v=clamp((y-.19)/(edge(z)-.19),0,1),q=clamp(z/sz(v),-zc,zc);return Math.abs(pt(wAt(q),q,v,1)[0])};
       m.grid('fl'+s,c=>[0,c[1],c[2]],s>0?UV.L:UV.R,56,T.length-1,(u,v)=>{const [r0,d]=T[Math.round(v*(T.length-1))],k=(r0-.349)/.1015;let a1=2.4;for(let e=0;e<6;e++)a1=Math.PI-Math.asin(.30/mix(.349,FLR(a1),k));
         const a=mix(-Math.asin(.085/r0),a1,u),R=mix(.349,FLR(a),k),z=w+Math.cos(a)*R,y=.33+Math.sin(a)*R;return [s*(skin(z,y)+d),y,z]})}
-    for(const s of [1]){const cx=.687,x=s*cx,z0=lAt(cx),y0=.388,o=out(pt(x,z0,(y0-.19)/(edge(z0)-.19),0),x,z0,fb(y0)),a=s*Math.pow(cx/W,n-1)/W,b=Math.pow(z0/L,n-1)/L,h=Math.hypot(a*.8,b),nx=a*.8/h,nz=b/h,at=(R,d,t)=>{const q=Math.cos(t)*R;return [o[0]+q*nz+nx*d,y0+Math.sin(t)*R,o[2]-q*nx+nz*d]},K=[[.079,-.006],[.071,.0012],[.062,.0020],[.056,-.002],[.050,-.018],[.045,-.037]],back=c=>[c[0],c[1],c[2]-1];
-      m.grid('fr'+s,back,swUV('paint'),26,K.length-1,(u,v)=>{const [R,d]=K[Math.round(v*(K.length-1))];return at(R,d,u*6.28318)});m.grid('fd'+s,back,swUV('tyre'),20,1,(u,v)=>at(.046*(1-v),-.0355,u*6.28318));
-      m.grid('fl_'+s,back,p=>{const q=((p[0]-o[0])*nz-(p[2]-o[2])*nx)/.035,e=(p[1]-y0)/.029;return [1354+q*50*1.2,1612-e*50]},20,2,(u,v)=>at(.029*(1-v),-.032+.008*(1-(1-v)*(1-v)),u*6.28318))}
+    {const cx=.687,y0=.388,at=(R,d,t)=>{const a=cx-Math.cos(t)*R*.93,y=y0+Math.sin(t)*R,z=lAt(a);return out(pt(a,z,(y-.19)/(edge(z)-.19),0),a,z,fb(y)+d)},K=[[.080,-.002],[.074,.0015],[.066,.0015],[.0585,-.002],[.053,-.012],[.049,-.030],[.045,-.040]],back=c=>[c[0]-.25,c[1],c[2]-1];
+      m.grid('fr',back,swUV('paint'),30,K.length-1,(u,v)=>{const [R,d]=K[Math.round(v*(K.length-1))];return at(R,d,u*6.28318)});m.grid('fd',back,swUV('tyre'),20,1,(u,v)=>at(.046*(1-v),-.039,u*6.28318));
+      const o=at(0,-.030,0);m.grid('fl_',back,p=>[1354+(p[0]-o[0])/.029*54,1612-(p[1]-y0)/.030*50],20,2,(u,v)=>at(.031*(1-v),-.034+.007*(1-(1-v)*(1-v)),u*6.28318))}
     // headlights: a body-coloured surround, two raised rings, a round lamp sunk in each
     for(const s of [1,-1])LAMPS.forEach(([cx,rl],i)=>{const x=s*cx,z0=lAt(cx),y0=.6245,v=(y0-.19)/(edge(z0)-.19),o=pt(x,z0,v,0),a=s*Math.pow(cx/W,n-1)/W,b=Math.pow(z0/L,n-1)/L,l=Math.hypot(a,b),N=[a/l*.8,0,1],h=Math.hypot(N[0],N[2]),nx=N[0]/h,nz=N[2]/h;
       const at=(R,d,t)=>{const q=Math.cos(t)*R;return [o[0]+q*nz+nx*d,y0+Math.sin(t)*R,o[2]-q*nx+nz*d]},K=[[.072,-.034],[.0655,-.028],[.0605,-.017],[.0575,-.006],[.0540,.0005],[.0500,.0005],[.0465,-.005],[rl+.001,-.014],[rl,-.026]],back=c=>[c[0],c[1],c[2]-1];
@@ -764,7 +764,7 @@ function paintAtlas(D,opt){
     if(rally){poly('#16181c','decal',(sal?[[.46,-.70],[.46,.70],[.17,.63],[.285,0],[.17,-.63]]:[[.36,-.68],[.36,.68],[.16,.63],[.18,0],[.16,-.63]]));
       const w=UV.T([0,0,sal?.375:.255]),keep=T;T=[1,0,0,1,0,0];both('#ffffff','decal',c=>{c.save();c.translate(w[0],w[1]);c.rotate(Math.PI/2);c.font='italic 900 34px "Barlow Condensed",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('LOOSE SURFACE',0,0);c.restore()});T=keep}
     line([[W0[0]-.01,-.1],[W0[2]-.06,-.62]],.012);line([[W0[0]-.03,.45],[W0[1]-.10,-.02]],.012);
-    line([[1.05,-.74],[1.02,0],[1.05,.74]],.012);two(s=>line([[1.05,s*.74],[1.7,s*.72],[2.0,s*.63],[2.06,0]],.007));
+    line([[1.05,-.74],[1.02,0],[1.05,.74]],.012);two(s=>line(D.tail?[[1.05,s*.74],[1.7,s*.72],[1.95,s*.665],[2.12,s*.640]]:[[1.05,s*.74],[1.7,s*.72],[2.0,s*.63],[2.06,0]],.007));
     if(k3){two(s=>{poly('#0a0a0b','plastic',[[1.46,s*.045],[1.46,s*.355],[1.24,s*.385],[1.24,s*.045]]);for(let i=0;i<4;i++)line([[1.425-i*.055,s*.06],[1.42-i*.055,s*.36]],.020,BODY,'paint');line([[2.0,s*.36],[1.55,s*.50],[1.08,s*.56]],.012,HI,'paint');line([[1.95,s*.02],[1.5,s*.03]],.006,HI,'paint')});poly('#0a0a0b','plastic',[[1.22,-.46],[1.22,-.62],[1.15,-.63],[1.12,-.46]]);line([[-1.62,-.66],[-1.59,0],[-1.62,.66]],.007);two(s=>line([[-1.62,s*.66],[-2.10,s*.62]],.007))}
     else if(D.tail){two(s=>{const v=[[1.53,s*.110],[1.51,s*.390],[1.320,s*.445],[1.325,s*.085]];poly('#0a0a0b','plastic',v);both('#34373b','metal',c=>{c.save();c.beginPath();v.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.clip();c.lineWidth=.004;c.beginPath();for(let k=-1;k<1;k+=.018){c.moveTo(1.3,k);c.lineTo(1.52,k+.22);c.moveTo(1.3,k);c.lineTo(1.52,k-.22)}c.stroke();c.restore()});
         line([v[2],v[3]],.012,'rgba(255,255,255,.22)','paint');line([v[0],v[1]],.010,'rgba(5,0,2,.45)','paint');line([[2.06,s*.36],[1.62,s*.455],[1.10,s*.56]],.012,HI,'paint');line([[2.05,s*.375],[1.62,s*.470],[1.10,s*.575]],.006,'rgba(255,255,255,.12)','paint');
@@ -804,12 +804,12 @@ if(D.tail){const net=(x0,x1,y0,y1,d,col,w)=>both(col,'metal',c=>{c.save();c.begi
       both('rgba(12,13,15,.42)','metal',c=>{c.save();c.beginPath();c.rect(-.325,.286,.512,.152);c.clip();c.lineWidth=.003;c.beginPath();for(let x=-.6;x<.4;x+=.013){c.moveTo(x,.286);c.lineTo(x+.152,.438);c.moveTo(x,.438);c.lineTo(x+.152,.286)}c.stroke();c.restore()});
       rect('#85898d','metal',-.342,.284,.020,.156); // end tank, then the dark gap beside it
       for(let i=0;i<6;i++)rect('rgba(0,0,0,.10)','plastic',-.418,.452-(i+1)*.010,.622,(i+1)*.010);
-      poly('#060607','plastic',[[-.508,.284],[-.464,.455],[-.578,.455],[-.622,.284]]);circ('#0a0a0b','plastic',.687,.388,.050);
+      poly('#060607','plastic',[[-.508,.284],[-.464,.455],[-.578,.455],[-.622,.284]]);circ('#0a0a0b','plastic',.687,.388,.044);
     }else{poly('#0a0a0b','plastic',[[-.40,.592],[.40,.592],[.37,.664],[-.37,.664]]);line([[-.38,.628],[.38,.628]],.014,'#55585c','metal');}
     two(s=>{if(D.tail){ // red surround: a fine shut line, then shade where it sinks in
         const G=[[.396,.565],[.769,.565],[.769,.690],[.438,.690]].map(a=>[s*a[0],a[1]]);line([...G,G[0]],.004,'rgba(12,5,6,.85)');
-        for(let i=0;i<8;i++)poly(`rgba(5,0,2,${(.22*(1-i/8)).toFixed(3)})`,'paint',[[s*(.434-i*.0002),.674-i*.0045],[s*.760,.674-i*.0045],[s*.760,.6695-i*.0045],[s*.432,.6695-i*.0045]]);
-        for(let i=0;i<4;i++){poly('rgba(5,0,2,.08)','paint',[[s*lampX(.573),.573],[s*(lampX(.573)+.008+i*.008),.573],[s*(lampX(.674)+.008+i*.008),.674],[s*lampX(.674),.674]]);poly('rgba(5,0,2,.08)','paint',[[s*.760,.573],[s*(.752-i*.006),.573],[s*(.752-i*.006),.674],[s*.760,.674]])}
+        for(let i=0;i<8;i++)poly(`rgba(5,0,2,${(.11*(1-i/8)).toFixed(3)})`,'paint',[[s*(.434-i*.0002),.674-i*.0045],[s*.760,.674-i*.0045],[s*.760,.6695-i*.0045],[s*.432,.6695-i*.0045]]);
+        for(let i=0;i<4;i++){poly('rgba(5,0,2,.04)','paint',[[s*lampX(.573),.573],[s*(lampX(.573)+.008+i*.008),.573],[s*(lampX(.674)+.008+i*.008),.674],[s*lampX(.674),.674]]);poly('rgba(5,0,2,.04)','paint',[[s*.760,.573],[s*(.752-i*.006),.573],[s*(.752-i*.006),.674],[s*.760,.674]])}
         
         poly('#1a0d08','plastic',[[s*.774,.576],[s*.95,.576],[s*.95,.706],[s*.774,.690]]);poly('#f0921e','head',[[s*.778,.581],[s*.95,.581],[s*.95,.700],[s*.778,.685]]);for(let i=0;i<4;i++)line([[s*.779,.600+i*.021],[s*.95,.600+i*.021]],.003,'#c96f10','head')
       }else{poly('#0b0c0e','plastic',[[s*.42,.575],[s*.93,.583],[s*.93,.70],[s*.40,.682]]);poly('#c9d3da','head',[[s*.435,.586],[s*.92,.594],[s*.92,.690],[s*.415,.672]]);
