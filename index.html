@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="3736f2c124"</script><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
+<script>window.BUILD="160a020cd1"</script><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,900&display=swap" rel="stylesheet">
 <style>
@@ -1045,7 +1045,8 @@ const synth={
 const LAYERS=[1700,3300,5900];
 const sound={cl:[],clip(i){return this.cl[i]||(this.cl[i]=new Promise((ok,no)=>{const s=atob(CLIPS[i].d),b=new Uint8Array(s.length);for(let k=0;k<s.length;k++)b[k]=s.charCodeAt(k);const p=this.a.decodeAudioData(b.buffer,ok,no);p&&p.catch&&p.catch(no)}).catch(()=>{this.cl[i]=null;return null}))},
  start(ctx){if(this.a&&!ctx){this.a.resume();return}try{const A=this.a=ctx||new (window.AudioContext||window.webkitAudioContext)(),g=(v,to)=>{const n=A.createGain();n.gain.value=v;n.connect(to);return n},fl=(t,f,q,to)=>{const b=A.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;b.connect(to);return b};
-  this.m=g(save.sound?.85:0,A.destination);const sh=this.sh=A.createWaveShaper(),sc=new Float32Array(1025);for(let i=0;i<1025;i++){const x=(i/512-1)*1.0;sc[i]=Math.tanh(x*1.9)/Math.tanh(1.9)}sh.curve=sc;const pre=g(.62,sh);sh.connect(this.m);const vs=this.vs=A.createWaveShaper();vs.curve=sc;const vg=g(.8,this.m);vs.connect(vg);this.bo=pre;const cp=this.cp=A.createDynamicsCompressor();cp.threshold.value=-15;cp.knee.value=12;cp.ratio.value=4.5;cp.attack.value=.002;cp.release.value=.16;cp.connect(pre);
+  const lim=A.createWaveShaper(),lc=new Float32Array(4097);for(let i=0;i<4097;i++){const x=(i/2048-1)*2,y=Math.abs(x);lc[i]=Math.sign(x)*(y<.7?y:.7+.27*Math.tanh((y-.7)/.27))}lim.curve=lc;const li=g(.5,lim);lim.connect(A.destination);this.out=lim; // rounds off peaks instantly, so nothing lingers and the phone's own limiter is never pushed
+  this.m=g(save.sound?.85:0,li);const sh=this.sh=A.createWaveShaper(),sc=new Float32Array(1025);for(let i=0;i<1025;i++){const x=(i/512-1)*1.0;sc[i]=Math.tanh(x*1.9)/Math.tanh(1.9)}sh.curve=sc;const pre=g(.62,sh);sh.connect(this.m);const vs=this.vs=A.createWaveShaper();vs.curve=sc;const vg=g(.8,this.m);vs.connect(vg);this.bo=pre;const cp=this.cp=A.createDynamicsCompressor();cp.threshold.value=-15;cp.knee.value=12;cp.ratio.value=4.5;cp.attack.value=.002;cp.release.value=.16;cp.connect(pre);
   this.lp=fl('lowpass',900,.6,cp);this.eg=g(0,this.lp);
   this.ly=LAYERS.map(r=>[1,0].map(on=>{const s=A.createBufferSource(),v=g(0,this.eg);s.buffer=synth.engine(A,r,on);s.loop=true;s.connect(v);s.start();return {s,v,r,on}})).flat();
   const N=A.createBuffer(1,A.sampleRate*2,A.sampleRate),d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.nb=N;
@@ -1478,9 +1479,9 @@ function scene(dt){const d=st.d,R=()=>Math.random();
 let fan_=0,stm=0,conf=0;
 
 /* ---------- co-driver ---------- */
-// two voices recorded into the game, then the phone's own. An iPhone pauses the game's sound while its own voice talks, so there the recorded one is the default
+// two voices recorded into the game, then the phone's own. An iPhone pauses the game's sound while its own voice talks, so there only the recorded ones are offered
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
-if(save.co==null)save.co=IOS?0:2+(save.voice|0);
+if(save.co==null)save.co=IOS?0:2+(save.voice|0);if(IOS){VOICES.length=2;if(save.co>1)save.co=0} // on an iPhone its own voice turns the game down and is slow to let go, so it is not offered there
 const VOICES=[['In-car',null],['In-car 2',null],['American','Samantha','en-US'],['Australian','Karen','en-AU'],['British','Daniel','en-GB']];
 function findVoice(name,lang){const l=speechSynthesis.getVoices(),is=v=>(v.lang||'').replace('_','-')===lang,m=l.filter(v=>is(v)&&(v.name+' '+v.voiceURI).includes(name));
   return m.find(v=>!/enhanced|premium/i.test(v.name+v.voiceURI))||m[0]||l.find(v=>is(v)&&v.default)||l.find(is)||null}
@@ -1691,7 +1692,7 @@ function menu(){
   {const x=$('cars').scrollLeft;$('cars').innerHTML=CARS.map((c,i)=>`<button data-i="${i}" aria-pressed="${c===CAR()}"><b>${c.name}</b><span>${c.note}</span>${['Power','Grip','Agility'].map((n,k)=>`<i style="--v:${c.bars[k]/5}">${n}</i>`).join('')}</button>`).join('');$('cars').scrollLeft=x}setupMenu();if(document.activeElement!==$('plate'))$('plate').value=MY().plate;
   $('paints').innerHTML=CAR().paints.map((p,i)=>owned(i)&&`<button data-i="${i}" aria-label="${p[0]}" aria-pressed="${i===MY().paint}" style="--c:${p[2]}"></button>`).filter(Boolean).join('');
   $('rims').innerHTML=CAR().rims.map((p,i)=>`<button data-i="${i}" aria-label="${p[0]} wheels" aria-pressed="${i===MY().rim}" style="--c:${p[1]}"></button>`).join('');
-  $('trim').setAttribute('aria-pressed',save.rally);$('gfx').textContent=save.fast?'Fast graphics':'Best graphics';$('gfx').setAttribute('aria-pressed',!save.fast);$('vc').textContent='Voice: '+(VOICES[save.co]||VOICES[0])[0]+(IOS&&save.co>1?' (cuts sound)':'');$('ten').setAttribute('aria-pressed',save.ten);$('auto').setAttribute('aria-pressed',save.auto);$('snd').setAttribute('aria-pressed',save.sound);$('flip').setAttribute('aria-pressed',save.flip);document.body.classList.toggle('flip',save.flip);document.body.classList.toggle('auto',save.auto)}
+  $('trim').setAttribute('aria-pressed',save.rally);$('gfx').textContent=save.fast?'Fast graphics':'Best graphics';$('gfx').setAttribute('aria-pressed',!save.fast);$('vc').textContent='Voice: '+(VOICES[save.co]||VOICES[0])[0];$('ten').setAttribute('aria-pressed',save.ten);$('auto').setAttribute('aria-pressed',save.auto);$('snd').setAttribute('aria-pressed',save.sound);$('flip').setAttribute('aria-pressed',save.flip);document.body.classList.toggle('flip',save.flip);document.body.classList.toggle('auto',save.auto)}
 const pick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){f(+b.dataset.i);store();menu()}});
 pick('stages',i=>{if(i!==save.stage){save.stage=i;loadStage(i)}});pick('skies',i=>{if(i!==save.sky){save.sky=i;loadStage(save.stage)}});pick('diffs',i=>{save.diff=i;resetGrid()});
 const toRound=()=>{if(save.mode===1){const [s,k]=CUP[save.champ?save.champ.round:0];if(s!==save.stage||k!==save.sky){save.stage=s;save.sky=k;loadStage(s);return}}resetGrid()};
