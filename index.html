@@ -4,13 +4,14 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="3fcf1a10cd";(function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
+<script>window.BUILD="7ca68357c1";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+(function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
 /* from the menu, or if the game never got going; never in the middle of a race */
 setInterval(function(){if(next&&!document.hidden&&(window.canUpdate?canUpdate():performance.now()>15e3)){var v=next;next=null;location.replace(location.pathname+'?v='+v)}},700)})();
 </script>
-<link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,900&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +30,7 @@ h1{margin:0;font:italic 900 clamp(46px,14vw,72px)/.84 "Barlow Condensed","Arial 
 .pan{pointer-events:auto;background:#f6f5f1;color:var(--ink);margin:0 -16px;padding:14px 16px calc(14px + var(--b));display:grid;gap:12px;border-top:6px solid var(--red)}
 #cars{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}#cars::-webkit-scrollbar{display:none}#cars button{flex:0 0 164px;text-align:left;border-radius:4px;background:#e3e1da;padding:10px 12px 12px;line-height:1.1}#cars b{display:block;font:italic 900 26px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}#cars span{display:block;font-size:15px;color:#4b4d52;margin:2px 0 8px}#cars i{display:block;font-style:normal;font-size:14px;line-height:1.35;background:linear-gradient(#aaa89f,#aaa89f) 58px 60%/calc((100% - 58px)*var(--v)) 7px no-repeat}#cars [aria-pressed=true]{background:var(--ink);color:#fff}#cars [aria-pressed=true] span{color:#d5d6d9}#cars [aria-pressed=true] i{background-image:linear-gradient(#ff5c6e,#ff5c6e)}
 #ask{position:fixed;z-index:8;left:50%;top:calc(24px + var(--t));transform:translateX(-50%);width:min(320px,calc(100% - 32px));background:#f6f5f1;color:var(--ink);border-top:6px solid var(--red);padding:16px;display:grid;gap:12px;box-shadow:0 0 0 200vmax #000a}#ask p{margin:0;font-size:18px}#askq{font:italic 900 40px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;white-space:nowrap}#aska{width:84px;height:52px;border:2px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);text-align:center;font-size:30px;-webkit-user-select:text;user-select:text}
-.sp{display:grid;gap:8px;align-content:start}.seg.five{grid-template-columns:1.2fr 1fr 1fr .85fr 1.25fr;gap:4px}.five button,#tyr button{font-size:15px;padding:0}.five button{font-size:14px}#hint{margin:0;font-size:15px;line-height:1.2;min-height:36px;color:#4b4d52}
+.sp{display:grid;gap:8px;align-content:start}.seg.five{grid-template-columns:1.2fr 1fr 1fr .85fr 1.25fr;gap:4px}.five button,#tyr button{font-size:15px;padding:0}.five button{font-size:14px}.tp:not(.on) #s3{display:none}#hint{margin:0;font-size:15px;line-height:1.2;min-height:36px;color:#4b4d52}
 #pre{padding:6px 0 2px}@media(orientation:landscape){#sbox#sbox{height:max(112px,calc(100vh - 240px))}}#sbox{height:clamp(170px,30vh,250px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid #cfcdc5;border-bottom:1px solid #cfcdc5;touch-action:pan-y}.sr{display:grid;grid-template-columns:84px 58px 1fr 40px;align-items:center;gap:4px;min-height:44px}.sr b{font-size:16px;line-height:1}.sr span{font-size:14px;color:#4b4d52}.sr span:nth-of-type(1){text-align:right}.sr>div{display:grid;grid-template-columns:repeat(5,1fr)}.sr.ty{grid-template-columns:54px 1fr;padding:4px 0}.sr.ty>div{grid-template-columns:repeat(4,1fr);gap:4px}
 #sets button{height:44px;padding:0;background:linear-gradient(#cfcdc5,#cfcdc5) center/100% 4px no-repeat;display:grid;place-items:center}#sets button::before{content:"";width:10px;height:10px;border-radius:50%;background:#aaa89f}#sets [aria-pressed=true]::before{width:24px;height:24px;background:var(--red)}
 #tabs{display:flex;gap:18px;margin:-6px 0 -4px}#tabs button{background:none;min-height:44px;padding:0;font-size:20px;font-weight:700;color:#5b5d62;border-bottom:3px solid transparent}#tabs [aria-selected=true]{color:var(--ink);border-color:var(--red)}
@@ -490,45 +491,45 @@ const HATCH={L:2.0,W:.86,edge:[[2.1,.70],[1.8,.80],[1.0,.92],[.6,.95],[-1.2,.98]
   win:[[[.76,.985],[.2,1.30],[0,1.34],[-.42,1.355],[-.42,.985]],[[-.5,.985],[-.5,1.355],[-1.05,1.345],[-1.4,1.28],[-1.55,.985]]]};
 const WZ=[1.28,-1.23],WR=.32;
 // rear wing: cambered blades between sculpted end plates, all smooth lofts
-function rearWing(m,edge){
+function rearWing(m,edge,q=0){const H=q*.024,I=q*.13,E=Math.max(0,I)*.19;
   const uv=swUV('paint');
   // closed aerofoil, t 0..1 from the trailing edge over the top and back underneath; c 0 nose .. 1 tail
   const foil=(t,th,cam)=>{const a=t*Math.PI*2,c=(1+Math.cos(a))/2,h=th*5*(.2969*Math.sqrt(c)-.126*c-.3516*c*c+.2843*c*c*c-.1015*c*c*c*c)+.004;return [c,(a<Math.PI?h:-h)*(t===0||t===1?0:1)-cam*4*c*(1-c)]};
   const blade=(g,span,nose,chord,y,th,cam,inc,nu,nv=30,col=uv)=>{const mid=c=>{const u=clamp(c[0]/span,-1,1);const zc=nose(u)-chord(u)*.45;return [c[0],y(u)+inc*.45*chord(u)-cam*chord(u)*.6,clamp(c[2],nose(u)-chord(u)*.85,nose(u)-chord(u)*.12)]};
     m.tube(g,col,nu,nv,(p,t)=>{const u=p*2-1,k=chord(u),[c,h]=foil(t,th,cam);return [u*span,y(u)+h*k+inc*c*k,nose(u)-c*k]})};
-  const topY=u=>1.236+.006*(1-u*u),topN=u=>-1.812+.02*(1-u*u),topC=u=>.232-.01*(1-u*u);
-  blade('w1',.752,topN,topC,topY,.20,.04,.07,28,30,swUV('white')); // the top blade is white, everything else body colour
+  const topY=u=>1.236+H+.006*(1-u*u),topN=u=>-1.812+.02*(1-u*u),topC=u=>.232-.01*(1-u*u);
+  blade('w1',.752,topN,topC,topY,.20,.04,.07+I,28,30,swUV('white')); // the top blade is white, everything else body colour
   // small upright lip along the trailing edge
-  m.tube('wl',swUV('white'),28,8,(p,t)=>{const u=p*2-1,a=t*Math.PI*2,k=topC(u);return [u*.765,topY(u)+.07*k+.018+Math.sin(a)*.016,topN(u)-k+.004+Math.cos(a)*.006]});
-  blade('w2',.70,u=>-1.79+.015*(1-u*u),u=>.15,u=>1.118+.012*Math.pow(Math.abs(u),2.2),.20,.04,.10,24,24);
+  m.tube('wl',swUV('white'),28,8,(p,t)=>{const u=p*2-1,a=t*Math.PI*2,k=topC(u);return [u*.765,topY(u)+(.07+I)*k+.018+Math.sin(a)*.016,topN(u)-k+.004+Math.cos(a)*.006]});
+  blade('w2',.70,u=>-1.79+.015*(1-u*u),u=>.15,u=>1.118+H*.6+.012*Math.pow(Math.abs(u),2.2),.20,.04,.10+I*.7,24,24);
   // end plates: a rounded section swept up, out and back from the boot corner
   for(const s of [1,-1]){
-    const sec=v=>{const y=mix(1.0,1.278,v),x=.672+.088*Math.pow(v,.8);
+    const sec=v=>{const y=mix(1.0,1.278+H,v),x=.672+.088*Math.pow(v,.8);
       const lead=curve([[1,-1.855],[.9,-1.842],[.75,-1.797],[.5,-1.715],[.3,-1.635],[.15,-1.56],[.06,-1.51],[0,-1.47]],v),trail=mix(-2.03,-2.045,v),th=mix(.034,.021,sstep(0,.55,v))+.016*Math.pow(1-v,5);return {x,y,z0:lead,z1:trail,th}};
     const at_=(v,t)=>{const q=sec(v),a=t*Math.PI*2,c=Math.cos(a),n=Math.sin(a),k=(q.z0-q.z1)/2,zz=Math.sign(c)*Math.pow(Math.abs(c),.75),xx=Math.sign(n)*Math.pow(Math.abs(n),.6);
-      return [s*(q.x+xx*q.th),q.y+(v>.8?(.008*zz-.006*zz*zz)*sstep(.8,1,v):0),(q.z0+q.z1)/2+zz*k]};
-    const inside=c=>{const v=clamp((c[1]-1.0)/.278,0,1),q=sec(v),k=(q.z0-q.z1)/2,m0=(q.z0+q.z1)/2;return [s*q.x,c[1],clamp(c[2],m0-k*.88,m0+k*.88)]};
+      return [s*(q.x+xx*q.th),q.y+(v>.8?(.008*zz-.006*zz*zz)*sstep(.8,1,v):0)+E*v*v*(1-zz)/2,(q.z0+q.z1)/2+zz*k]};
+    const inside=c=>{const v=clamp((c[1]-1.0)/(.278+H),0,1),q=sec(v),k=(q.z0-q.z1)/2,m0=(q.z0+q.z1)/2;return [s*q.x,c[1],clamp(c[2],m0-k*.88,m0+k*.88)]};
     m.tube('e'+s,uv,40,16,(t,v)=>at_(v,t));
     // softly crowned top edge
     m.grid('e'+s,[s*.75,1.15,-1.95],uv,40,3,(t,r)=>{const p=at_(1,t),q=sec(1),k=1-r;return [mix(s*q.x,p[0],k),p[1]+.007*(1-k*k),p[2]]});
   }
-  m.grid('p',c=>[0,c[1],-1.85],uv,20,4,(t,v)=>{const a=t*Math.PI*2;return [Math.sin(a)*mix(.075,.05,v),mix(1.03,1.122,v),-1.85+Math.cos(a)*mix(.07,.05,v)]});
+  m.grid('p',c=>[0,c[1],-1.85],uv,20,4,(t,v)=>{const a=t*Math.PI*2;return [Math.sin(a)*mix(.075,.05,v),mix(1.03,1.122+H*.6+Math.max(0,I)*.02,v),-1.85+Math.cos(a)*mix(.07,.05,v)]});
   // high-level brake light set into the lower blade
-  m.box('stop',-.15,.15,1.112,1.125,-1.942,-1.926);
+  {const y=H*.6+I*.7*.142;m.box('stop',-.15,.15,1.112+y,1.125+y,-1.942,-1.926)}
 }
 // one broad blade held high on two upright legs, with a lip along the boot carrying the brake light
-function tallWing(m,edge){
+function tallWing(m,edge,q=0){const H=q*.026,I=q*.13,E=Math.max(0,I)*.15;
   const uv=swUV('paint'),foil=(t,th,cam)=>{const a=t*Math.PI*2,c=(1+Math.cos(a))/2,h=th*5*(.2969*Math.sqrt(c)-.126*c-.3516*c*c+.2843*c*c*c-.1015*c*c*c*c)+.004;return [c,(a<Math.PI?h:-h)*(t===0||t===1?0:1)-cam*4*c*(1-c)]};
-  const blade=(g,sp,y,z,ch,th)=>m.tube(g,uv,20,28,(p,t)=>{const [c,h]=foil(t,th,.02);return [(p*2-1)*sp,y+h*ch+.05*c*ch,z-c*ch]});
-  blade('w1',.725,1.172,-1.775,.185,.16);blade('w2',.715,1.012,-1.80,.115,.17);
-  for(const s of [1,-1]){const b=edge(-1.8)-.03,T=1.213; // wedge end pieces: long ramp, short flat top, upright back
+  const blade=(g,sp,y,z,ch,th,i=0)=>m.tube(g,uv,20,28,(p,t)=>{const [c,h]=foil(t,th,.02);return [(p*2-1)*sp,y+h*ch+(.05+i)*c*ch,z-c*ch]});
+  blade('w1',.725,1.172+H,-1.775,.185,.16,I);blade('w2',.715,1.012,-1.80,.115,.17);
+  for(const s of [1,-1]){const b=edge(-1.8)-.03,T=1.213+H; // wedge end pieces: long ramp, short flat top, upright back
     const sec=v=>({y:mix(b,T,v),x:mix(.700,.730,v),f:mix(-1.52,-1.775,Math.pow(v,.95)),k:mix(-1.915,-1.965,sstep(0,.5,v)),w:mix(.034,.023,v)});
-    m.tube('e'+s,uv,36,12,(t,v)=>{const q=sec(v),a=t*Math.PI*2,c=Math.cos(a),n=Math.sin(a);return [s*(q.x+Math.sign(n)*Math.pow(Math.abs(n),.35)*q.w),q.y,(q.f+q.k)/2+Math.sign(c)*Math.pow(Math.abs(c),.35)*(q.f-q.k)/2]});
-    m.grid('c'+s,[s*.72,1.0,-1.87],uv,36,3,(t,o)=>{const q=sec(1),a=t*Math.PI*2,c=Math.cos(a),n=Math.sin(a),k=1-o;return [s*(q.x+Math.sign(n)*Math.pow(Math.abs(n),.35)*q.w*k),T+.008*(1-k*k),(q.f+q.k)/2+Math.sign(c)*Math.pow(Math.abs(c),.35)*(q.f-q.k)/2*k]})}
-  m.hex('paint',[[-.04,.90,-1.74],[.04,.90,-1.74],[.04,.90,-1.92],[-.04,.90,-1.92],[-.028,1.176,-1.80],[.028,1.176,-1.80],[.028,1.176,-1.92],[-.028,1.176,-1.92]]);
+    m.tube('e'+s,uv,36,12,(t,v)=>{const q=sec(v),a=t*Math.PI*2,c=Math.cos(a),n=Math.sin(a);return [s*(q.x+Math.sign(n)*Math.pow(Math.abs(n),.35)*q.w),q.y+E*v*v*(1-Math.sign(c)*Math.pow(Math.abs(c),.35))/2,(q.f+q.k)/2+Math.sign(c)*Math.pow(Math.abs(c),.35)*(q.f-q.k)/2]});
+    m.grid('c'+s,[s*.72,1.0,-1.87],uv,36,3,(t,o)=>{const q=sec(1),a=t*Math.PI*2,c=Math.cos(a),n=Math.sin(a),k=1-o;return [s*(q.x+Math.sign(n)*Math.pow(Math.abs(n),.35)*q.w*k),T+.008*(1-k*k)+E*(1-Math.sign(c)*Math.pow(Math.abs(c),.35)*k)/2,(q.f+q.k)/2+Math.sign(c)*Math.pow(Math.abs(c),.35)*(q.f-q.k)/2*k]})}
+  m.hex('paint',[[-.04,.90,-1.74],[.04,.90,-1.74],[.04,.90,-1.92],[-.04,.90,-1.92],[-.028,1.176+H,-1.80],[.028,1.176+H,-1.80],[.028,1.176+H+I*.13,-1.92],[-.028,1.176+H+I*.13,-1.92]]);
   m.box('stop',-.15,.15,1.006,1.021,-1.927,-1.912);
 }
-function carBody(D,wing){
+function carBody(D,wing,q=0){
   const m=new Mesh(),n=D.round||7,edge=z=>curve(D.edge,z),W=D.W,L=D.L;
   const ref=c=>[c[0]*.4,.55,clamp(c[2],-L+.6,L-.6)];
   const wAt=z=>W*Math.pow(Math.max(0,1-Math.pow(Math.abs(z/L),n)),1/n),lAt=x=>L*Math.pow(Math.max(0,1-Math.pow(Math.abs(x/W),n)),1/n);
@@ -568,7 +569,7 @@ function carBody(D,wing){
   // big round exhaust, right-hand side
   for(const [x,R] of D.wing===3?[[-.44,.72],[-.55,.72]]:[[-.52,1]]){const y=.275-(R<1?.035:0),zb=-L+.045,c=(r,z,g,sw,r2,z2,ref)=>m.grid(g,ref,swUV(sw),24,1,(u,v)=>{const a=u*Math.PI*2,q=mix(r,r2,v);return [x+Math.cos(a)*q,y+Math.sin(a)*q,mix(z,z2,v)]});
     c(.062*R,zb,'x1'+x,'chrome',.058*R,-L+.2,[x,y,-L]);c(.062*R,zb,'x2'+x,'chrome',.052*R,zb,[x,y,0]);c(.052*R,zb+.004,'x3'+x,'plastic',0,zb+.03,[x,y,0])}
-  if(D.wing===3)tallWing(m,edge);else if(wing)rearWing(m,edge);
+  if(D.wing===3)tallWing(m,edge,q);else if(wing)rearWing(m,edge,q);
   else m.hex('paint',[[-.60,1.36,-1.58],[.60,1.36,-1.58],[.58,1.36,-1.86],[-.58,1.36,-1.86],[-.60,1.41,-1.58],[.60,1.41,-1.58],[.58,1.395,-1.86],[-.58,1.395,-1.86]]);
   return m.build();
 }
@@ -1168,7 +1169,7 @@ const presetOf=q=>PRESETS.findIndex(p=>p[1]===q.tyre&&SETUP.every(([k])=>q[k]===
 let TU;function tuneUp(){const q=MY().setup,d=st.d,v=k=>q[k]/2,s=v('susp'),h=v('ride'),g=v('gear'),f=v('diff'),b=v('brake'),t=v('steer'),w=v('wing'),u=v('turbo'),tar=!!d.tar,wet=!!((d.sky|0)&1)&&!d.snow,ty=TYRES[q.tyre][d.snow?3:tar?2:1];
   TU={mu:ty*(wet&&q.tyre===2?.97:1)*(1+(tar?.018:-.018)*s)*(1-(tar?.015:0)*h),off:.78+.05*h,water:1-.35*h,low:tar?0:Math.max(0,-h)*.012,
    swing:4.5*(1+.3*s),flick:.24*(1-.35*s),dive:(1-.25*s)*(1+.15*h),pull:(1-.05*g)*(1-(1-ty)*.6),top:(1+.05*g)*(1-.025*w),ratio:1+.05*g,
-   slide:1+.4*f,push:Math.max(0,-f)*.05,haul:.40*(1-.12*f),stop:(1-.04*Math.abs(b))*ty,br:.16*(1+.7*b),bf:.10*(1-.6*b),rate:13*(1+.3*t),lock:1+.10*t,wing:.05*w,spool:1-.45*u,boost:3.6*(1+.18*u),sq:.022*h};if(me)me.sq=TU.sq}
+   slide:1+.4*f,push:Math.max(0,-f)*.05,haul:.40*(1-.12*f),stop:(1-.04*Math.abs(b))*ty,br:.16*(1+.7*b),bf:.10*(1-.6*b),rate:13*(1+.3*t),lock:1+.10*t,wing:.05*w,spool:1-.45*u,boost:3.6*(1+.18*u),sq:.022*h};if(me)me.sq=TU.sq;if(meMesh)meMesh=shell()}
 let save={car:'evo65',garage:null,paints:null,plates:null,stage:0,paint:0,rim:0,rally:true,plate:'EVOTME',ten:false,auto:false,sound:true,voice:0,fast:false,flip:false,best:{},cam:0,mode:0,sky:0,diff:1,champ:null,won:{},dmg:true,ghost:true,gore:false};
 try{Object.assign(save,JSON.parse(localStorage.getItem('loose-surface')||'{}'))}catch(e){}
 if(save.plate==='EVO 65')save.plate='EVOTME';
@@ -1183,7 +1184,7 @@ const DIFF=[['Easy',.925,1.22],['Normal',1,1],['Hard',1.05,.95]],diff=()=>DIFF[s
 const skyName=(d,k)=>d.snow?['Day','Blizzard','Night','Storm'][k]:['Day','Rain','Night','Storm'][k];
 const recKey=()=>st.d.id+CAR().rec+(st.d.sky?'@'+st.d.sky:'');
 const store=()=>{try{localStorage.setItem('loose-surface',JSON.stringify(save))}catch(e){}};
-let st,mode='menu',T=0,menuA=2.4,raceT=0,left=0,lapT=0,laps=[],lapN=0,nextCp=0,startT=0,endT=0,camShake=0,finPos=0,paused=false,bot=false;
+let st,mode='menu',T=0,menuA=2.4,wingT=0,wingF=0,panY=0,raceT=0,left=0,lapT=0,laps=[],lapN=0,nextCp=0,startT=0,endT=0,camShake=0,finPos=0,paused=false,bot=false;
 const inp={steer:0,gas:0,brake:0,hand:0},touch={steer:0,gas:0,brake:0,hand:0,sid:null,sx:0},keys={};
 let me,cars=[],bodies={},meMesh,rivMesh,wh3,wh5,whMesh,calMesh,meTex,rivTex,camP=[0,5,-8],camT=[0,0,0],fov=60,tm='';
 const RIVC=['#1746c9','#f1f1ec','#e7b500','#0f7f63','#e8e8ea','#e2570f','#5b2a86'];
@@ -1581,7 +1582,9 @@ function render(){
   resize();headlights();const d=st.d,asp=W/H;
   // camera
   let eye,tgt,up=[0,1,0],f=fov;
-  if(mode==='menu'){const land=asp>1.05,dist=land?6.3:Math.min(9.2,4.0/asp+.6);eye=[me.x+Math.sin(menuA)*dist,me.y+1.25+dist*.05,me.z+Math.cos(menuA)*dist];const off=land?1.35:0,rx=Math.cos(menuA),rz=-Math.sin(menuA);tgt=[me.x+rx*off,me.y+(land?1.05:-.78),me.z+rz*off];f=42}
+  if(mode==='menu'){const land=asp>1.05,dist=(land?6.3:Math.min(9.2,4.0/asp+.6))*(1-.3*wingF);eye=[me.x+Math.sin(menuA)*dist,me.y+1.25+dist*.05+.35*wingF,me.z+Math.cos(menuA)*dist];const off=land?1.35*(1-.25*wingF):0,rx=Math.cos(menuA),rz=-Math.sin(menuA),b=-1.1*wingF; // sit the car in the space above the panel; look at the tail while the wing is being set
+    const e=$('menu').hidden?0:document.querySelector('.pan').getBoundingClientRect().top/innerHeight,q=land||!e?.5:e*(e<.45?.47:.55);panY=panY?mix(panY,q,.12):q;
+    const down=land?0:(1-2*panY)*.384*dist,h=mix(land?1.05:.62,land?1.12:1.0,wingF);tgt=[me.x+rx*off+Math.sin(me.yaw)*b,me.y+h-down,me.z+rz*off+Math.cos(me.yaw)*b];f=42}
   else if(mode==='podium'){const p=at(st.t,-24,0),a=Math.sin((T-podT)*.22)*.5+p.yaw,q=asp>1.05?8.6:Math.min(19,8.4/asp),rx=Math.cos(a),rz=-Math.sin(a),o=asp>1.05?1.9:0;eye=[p.x+Math.sin(a)*q,p.y+2.1,p.z+Math.cos(a)*q];tgt=[p.x+rx*o,p.y+(asp>1.05?1:-1.6),p.z+rz*o];f=44}
   else{eye=camP;tgt=camT}
   if(camShake>.01&&mode!=='menu'){const q=()=>(Math.random()-.5)*camShake*.22;eye=[eye[0]+q(),eye[1]+q(),eye[2]+q()]}
@@ -1681,7 +1684,8 @@ function pause(v){if(mode==='menu'||mode==='done'||mode==='podium')return;paused
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='race'||mode==='count')pause(true);sound.a&&sound.a.suspend()}else sound.a&&sound.a.resume()});
 
 /* ---------- menu ---------- */
-function repaint(){meMesh=bodies[save.car]||(bodies[save.car]=carBody(CAR().D,true));if(meTex)meTex.forEach(t=>gl.deleteTexture(t));meTex=paintAtlas(CAR().D,{paint:PAINT()[1],plate:MY().plate||' ',rally:save.rally,num:CAR().num,rim:(CAR().rims[MY().rim]||CAR().rims[0])[1]})}
+const shell=()=>{const w=MY().setup.wing,k=save.car+w;return bodies[k]||(bodies[k]=carBody(CAR().D,true,w))}; // one body per wing setting
+function repaint(){meMesh=shell();if(meTex)meTex.forEach(t=>gl.deleteTexture(t));meTex=paintAtlas(CAR().D,{paint:PAINT()[1],plate:MY().plate||' ',rally:save.rally,num:CAR().num,rim:(CAR().rims[MY().rim]||CAR().rims[0])[1]})}
 function setupMenu(){const q=MY().setup,p=presetOf(q),d=st.d,sf=d.snow?'snow':d.tar?'tarmac':'gravel';
   $('pre').innerHTML=PRESETS.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===p}">${x[0]}</button>`).join('');
   $('tyr').innerHTML=TYRES.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===q.tyre}">${x[0]}</button>`).join('');
@@ -1708,7 +1712,7 @@ const tab=n=>{for(const b of $('tabs').children)b.setAttribute('aria-selected',b
 const carTab=n=>{for(const b of $('subs').children)b.setAttribute('aria-pressed',b.dataset.s===n);for(const p of document.querySelectorAll('.sp'))p.hidden=p.id!==n};$('subs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setupMenu.h='';carTab(b.dataset.s);setupMenu()}});
 pick('pre',i=>{setupMenu.h='';MY().setup=cleanSetup({tyre:PRESETS[i][1],...PRESETS[i][2]});tuneUp()});
 pick('tyr',i=>{MY().setup.tyre=i;setupMenu.h=['Fair on everything, best at nothing.','Most grip on gravel. A little slower on tarmac and snow.','Most grip on tarmac. Poor on gravel, worse on snow.','Studded for snow. Slower everywhere else.'][i];tuneUp()});
-$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MY().setup[b.dataset.k]=+b.dataset.v;setupMenu.h=SETUP.find(x=>x[0]===b.dataset.k)[4];tuneUp();store();const y=$('sbox').scrollTop;setupMenu();$('sbox').scrollTop=y});
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MY().setup[b.dataset.k]=+b.dataset.v;setupMenu.h=SETUP.find(x=>x[0]===b.dataset.k)[4];if(b.dataset.k==='wing')wingT=5;tuneUp();store();const y=$('sbox').scrollTop;setupMenu();$('sbox').scrollTop=y});
 // road kill starts off, and turning it on takes a sum: a small gate for small drivers
 let sum=0;const askSum=t=>{const b=6+Math.random()*4|0;let q;do q=6+Math.random()*4|0;while(q===sum);sum=q;$('askq').textContent=`${b*q} ÷ ${b} =`;$('askm').textContent=t;$('aska').value='';$('ask').hidden=false;$('aska').focus()};
 const askEnd=()=>{$('ask').hidden=true;$('aska').blur();window.scrollTo(0,0)};
@@ -1740,7 +1744,7 @@ function frame(n){
   if(mode==='race'&&!paused){fr++;slow+=dt>.024?1:0;if(fr===90){if(slow>45){if(ql<2)ql++;else if(HDR&&!save.fast)HDR=false;else if(ql<3)ql++}fr=slow=0}}
   tick(dt);render()}
 function tick(dt){
-  if(mode==='menu'){menuA+=dt*.16;T+=dt;scene(dt)}
+  if(mode==='menu'){wingT=Math.max(0,wingT-dt);wingF+=((wingT>0?1:0)-wingF)*Math.min(1,dt*4);if(wingT>0){const w=me.yaw+Math.PI-.62-menuA;menuA+=Math.atan2(Math.sin(w),Math.cos(w))*Math.min(1,dt*4)}else menuA+=dt*.16;T+=dt;scene(dt)}
   else if(mode==='podium'){T+=dt;effects(dt)}
   else if(!paused){acc+=dt;while(acc>=HZ){step(HZ);acc-=HZ}effects(dt);camera(dt);hud()}
   sound.upd()}
@@ -1756,4 +1760,61 @@ const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all(['ital
 fonts.then(()=>setTimeout(boot,30));
 
 if(window.BUILD)$('cr').append(' Version '+window.BUILD.slice(0,4)+'.');window.canUpdate=()=>mode==='menu';
+/* ---------- add to Home Screen (website copy only) ---------- */
+(function(){
+  const N=navigator,U=N.userAgent,inst=N.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+  const ipad=/iPad/.test(U)||/Macintosh/.test(U)&&N.maxTouchPoints>1,ios=ipad||/iP(hone|od)/.test(U),droid=/Android/.test(U);
+  if(!window.BUILD||inst||!(ios||droid))return;
+  const num=r=>{const m=U.match(r);return m?+m[1]:0};
+  // Safari on iOS 26 and later still claims to be iOS 18, so its own version number is the one to trust; other browsers report the real one
+  const other=/CriOS/.test(U)?'Chrome':/FxiOS/.test(U)?'Firefox':/EdgiOS/.test(U)?'Edge':'',ver=other?num(/OS (\d+)_/):num(/Version\/(\d+)/)||num(/OS (\d+)_/);
+  const inapp=/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|Snapchat|TikTok|musical_ly|Twitter|LinkedInApp|GSA\//.test(U)||(ios&&!/Safari\//.test(U))||(droid&&/; wv\)/.test(U));
+  const sv=(p,w=2)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const I={share:sv('<path d="M12 3v12M8 6.5 12 2.8l4 3.7M8 10H5.5v11h13V10H16"/>',1.8),dots:sv('<path d="M5 12h.01M12 12h.01M19 12h.01"/>',3.6),vdots:sv('<path d="M12 5h.01M12 12h.01M12 19h.01"/>',3.6),page:sv('<path d="M4 7h16M4 12h16M4 17h10"/>'),down:sv('<path d="m6 9 6 6 6-6"/>',2.2),
+    plus:sv('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>',1.8),tick:sv('<path d="m5 12.5 4.5 4.5L19 7.5"/>',2.4),sw:'<i class="sw_"></i>',bars:sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),phone:sv('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 9v6M9.5 12.5 12 15l2.5-2.5"/>',1.8),open:sv('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',1.8)};
+  const add=['Tap <b>Add to Home Screen</b>',I.plus],end=['Tap <b>Add</b>',I.tick],web=['Leave <b>Open as Web App</b> on, then tap <b>Add</b>',I.sw];
+  function steps(){
+    if(inapp)return{note:`This page is open inside another app, which can’t add it. Open it in ${ios?'Safari':'Chrome'} first.`,copy:1,rows:[[`Tap the menu, then <b>Open in ${ios?'Safari':'browser'}</b>`,ios?I.dots:I.vdots],['Or copy the link and paste it there',I.open]]};
+    if(ios&&other&&ver&&ver<17)return{note:'On this version of iOS, only Safari can add it reliably.',copy:1,rows:[['Copy the link',I.open],['Open <b>Safari</b> and paste it in the address bar',I.open]]};
+    if(ios&&other)return{rows:[['Tap <b>Share</b>, by the address bar or in the menu',I.share],['Scroll down, or tap <b>View More</b>',I.down],add,ver>=26?web:end]};
+    if(ipad)return{rows:[['Tap <b>Share</b> at the top right',I.share],...(ver>=26?[['Tap <b>View More</b>',I.down]]:[]),add,ver>=26?web:end]};
+    if(ios&&ver>=27)return{foot:'Can you already see a Share button in the toolbar? Tap that instead of step 1.',rows:[['Tap the <b>Page Menu</b> at the left of the address bar',I.page],['Tap <b>Share</b>',I.share],['Tap <b>View More</b>',I.down],add,web]};
+    if(ios&&ver===26)return{foot:'Can you already see a Share button in the toolbar? Tap that instead of step 1.',rows:[['Tap <b>More</b> at the right of the address bar',I.dots],['Tap <b>Share</b>',I.share],['Scroll down, or tap <b>View More</b>',I.down],add,web]};
+    if(ios)return{foot:'No toolbar? Tap the address bar’s edge of the screen to bring it back.',rows:[['Tap <b>Share</b> in the toolbar',I.share],['Scroll down the list',I.down],add,end]};
+    if(/SamsungBrowser/.test(U))return{rows:[['Tap the <b>menu</b> at the bottom right',I.bars],['Tap <b>Add page to</b>',I.plus],['Tap <b>Home screen</b>',I.phone],end]};
+    if(/Firefox/.test(U))return{rows:[['Tap the <b>menu</b> by the address bar',I.vdots],['Tap <b>Install</b> or <b>Add to Home screen</b>',I.phone],end]};
+    return{rows:[['Tap the <b>menu</b> by the address bar',I.vdots],['Tap <b>Install and create shortcut</b>, or <b>Add to Home screen</b> on older versions',I.phone],['Tap <b>Install</b>',I.tick]]}}
+  const HS=ios?'Home Screen':'Home screen',cls=ios?(ver>=26?'ios glass':'ios'):'droid';
+  document.head.insertAdjacentHTML('beforeend',`<style>
+#a2c{pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(100%,370px);margin:10px 0 auto;padding:8px 4px 8px 8px;background:#f6f5f1;color:#16181c}#a2c.ios{border-radius:14px}#a2c.glass{border-radius:22px;padding-left:10px}#a2c.droid{border-radius:16px}#a2c img,#a2s header img{flex:none}#a2c img{width:42px;height:42px;border-radius:10px}#a2c.droid img{border-radius:50%}#a2c div{flex:1;font:400 13px/1.25 var(--sf)}#a2c div b{display:block;font-size:15px;font-weight:600}
+#a2c .y{min-height:36px;padding:0 16px;border-radius:18px;font:600 15px/1 var(--sf);background:var(--ac);color:var(--on);position:relative}#a2c .y::after{content:"";position:absolute;inset:-6px}#a2c .x{width:40px;height:44px;background:none;padding:12px 10px;color:#5b5d62}#a2c .x svg{width:20px;height:20px}
+.ios{--ac:#007aff;--on:#fff;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}.droid{--ac:#3f5f90;--on:#fff;--sf:Roboto,"Google Sans Text",system-ui,sans-serif}
+#a2s{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:#0006;font-weight:400}#a2s .sh{--bg:#f2f2f7;--ro:#fff;--tx:#000;--mu:#6b6b70;--li:#3c3c4329;--tile:#e9e9ee;width:min(100%,520px);max-height:calc(100% - 12px - var(--t));overflow-y:auto;background:var(--bg);color:var(--tx);font:400 17px/1.3 var(--sf);padding:8px 16px calc(16px + var(--b));border-radius:14px 14px 0 0;animation:a2u .32s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
+#a2s.glass .sh{width:min(calc(100% - 16px),500px);margin-bottom:8px;border-radius:36px;padding:10px 18px max(18px,calc(var(--b) - 4px))}#a2s.droid .sh{--bg:#f3f3fa;--ro:transparent;--tx:#1a1b20;--mu:#44474e;--li:transparent;--tile:#dbe2f9;border-radius:28px 28px 0 0;font-size:16px;padding:8px 24px calc(24px + var(--b))}
+#a2s .gr{width:36px;height:5px;border-radius:3px;background:var(--mu);opacity:.4;margin:0 auto 12px}#a2s.droid .gr{width:32px;height:4px;margin:8px auto 18px}#a2s header{display:flex;align-items:center;gap:12px;margin-bottom:14px}#a2s header img{width:54px;height:54px;border-radius:12px}#a2s.droid header img{border-radius:50%}#a2s h2{margin:0;font:600 19px/1.2 var(--sf)}#a2s.droid h2{font:400 22px/1.25 var(--sf)}#a2s header p,#a2s .ft{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--mu)}
+#a2s ol{list-style:none;margin:0;padding:0;background:var(--ro);border-radius:11px;overflow:hidden}#a2s.glass ol{border-radius:24px}#a2s li{display:flex;align-items:center;gap:12px;min-height:50px;padding:7px 14px;position:relative}#a2s.droid li{padding:7px 0}#a2s li+li::before{content:"";position:absolute;top:0;left:50px;right:0;border-top:1px solid var(--li)}#a2s li>em{font-style:normal;font-weight:600;width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--ac);color:var(--on)}#a2s li>span{flex:1}#a2s li>u{text-decoration:none;flex:none;width:36px;height:36px;border-radius:9px;background:var(--tile);display:grid;place-items:center}#a2s.glass li>u,#a2s.droid li>u{border-radius:50%}#a2s li b{font-weight:600}#a2s li svg{width:22px;height:22px}
+.sw_{width:28px;height:17px;border-radius:9px;background:#34c759;position:relative}.sw_::after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+#a2s .ft{margin:10px 4px 14px}#a2s .ok{display:block;width:100%;min-height:50px;border-radius:12px;background:var(--ac);color:var(--on);font:600 17px/1 var(--sf)}#a2s.glass .ok{border-radius:25px}#a2s.droid .ok{border-radius:24px;min-height:48px;font-size:15px;font-weight:500}#a2s .cp{background:var(--tile);color:var(--tx);margin-bottom:8px}
+@media(prefers-color-scheme:dark){#a2s{--ac:#0a84ff}#a2s .sh{--bg:#1c1c1e;--ro:#2c2c2e;--tx:#fff;--mu:#a1a1a8;--li:#54545899;--tile:#3a3a3c}#a2s.droid{--ac:#a9c7ff;--on:#0a305f}#a2s.droid .sh{--bg:#1d2024;--tx:#e2e2e9;--mu:#c4c6d0;--tile:#3a4a68}}
+@keyframes a2u{from{transform:translateY(100%)}}@media(orientation:landscape){#a2c{position:absolute;left:calc(16px + var(--l));bottom:calc(14px + var(--b));margin:0;width:min(46vw,350px)}#a2s .gi{position:sticky;bottom:0}}
+</style>`);
+  const read=()=>{try{return JSON.parse(localStorage.getItem('loose-surface-a2')||'0')}catch(e){return 0}},write=v=>{try{localStorage.setItem('loose-surface-a2',JSON.stringify(v))}catch(e){}};
+  let card,sheet,from;
+  const close=()=>{if(sheet){sheet.remove();sheet=null;from&&from.focus&&from.focus()}};
+  function guide(){if(sheet)return;const s=steps();from=document.activeElement;sheet=document.createElement('div');sheet.id='a2s';sheet.className=cls;
+    const turn=ios&&!ipad&&innerWidth>innerHeight?'Turn your phone upright first. ':'';
+    sheet.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-labelledby="a2h"><div class="gr"></div><header><img src="icon.png" alt=""><div><h2 id="a2h">Add Loose Surface to your ${HS}</h2><p>${turn}${s.note||'It opens from its own icon, with no browser bars.'}</p></div></header><ol>${s.rows.map((r,i)=>`<li><em>${i+1}</em><span>${r[0]}</span><u>${r[1]}</u></li>`).join('')}</ol><p class="ft">${s.foot?s.foot+' ':''}${ios&&!s.copy?'The Home Screen copy keeps its own best times and settings.':''}</p>${s.copy?'<button class="ok cp">Copy link</button>':''}<button class="ok gi">Got it</button></div>`;
+    document.body.append(sheet);const g=sheet.querySelector('.gi');g.focus({preventScroll:true});g.onclick=close;sheet.onclick=e=>{if(e.target===sheet)close()};
+    const c=sheet.querySelector('.cp');if(c)c.onclick=()=>{const L=location.origin+location.pathname,ok=()=>c.textContent='Copied',no=()=>{c.textContent=L.replace('https://','');c.style.userSelect=c.style.webkitUserSelect='text'};try{N.clipboard.writeText(L).then(ok,no)}catch(e){no()}}}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  // Android can show its own install box; everywhere else gets the steps
+  async function go(){const p=window.a2bip;if(p){window.a2bip=null;try{await p.prompt();const r=await p.userChoice;if(r&&r.outcome==='accepted')gone();return}catch(e){}}guide()}
+  const drop=()=>{if(card){card.remove();card=null}},btn=document.createElement('button'),gone=()=>{drop();close();btn.remove();write({n:99,t:Date.now()})};
+  btn.className='tg';btn.id='a2b';btn.textContent='Add to '+HS;btn.style.gridColumn='span 1';btn.onclick=go;document.querySelector('#t3 .tgs').append(btn);
+  window.addEventListener('appinstalled',gone);
+  // the card shows on the menu until it is closed, then once more a fortnight later, and after that only the Settings button
+  const was=read()||{n:0,t:0};if(was.n>1||was.n===1&&Date.now()-was.t<12096e5)return;
+  card=document.createElement('div');card.id='a2c';card.className=cls;card.innerHTML=`<img src="icon.png" alt=""><div><b>Play it full screen</b>Add it to your ${HS}</div><button class="y">${droid&&!inapp?'Add':'Show me'}</button><button class="x" aria-label="Not now">${sv('<path d="M5 5l14 14M19 5 5 19"/>',2.4)}</button>`;
+  document.querySelector('#menu h1').after(card);card.querySelector('.y').onclick=go;card.querySelector('.x').onclick=()=>{write({n:was.n+1,t:Date.now()});drop()};
+})();
 </script></body></html>
