@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="b41cf8494d";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="6d9d514c1d";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -658,10 +658,10 @@ function paintAtlas(D,opt){
     const d0=k3?.89:sal?.83:.62,d1=k3?-.18:D.win[0][D.win[0].length-1][0]-.03,d2=k3?-1.06:sal?-1.16:null;
     line([[d0-.03,sal?.87:.94],[d0,.62],[d0-(sal?.02:0),.27],[d1,.27],[d1,sal?.93:.985]]);if(d2){line(k3?[[d1,.31],[-.74,.31],[-.80,.36],[-.86,.50],[-.95,.60],[-1.10,.70],[-1.137,.79],[-1.137,.93]]:[[d1,.27],[-.76,.27],[-.86,.52],[-1.03,.71],[-1.17,.80],[-1.20,.975]])}
     if(!k3)line([[1.98,.60],[1.66,.60]],.004);if(!sal)line([[2.1,.79],[1.0,.925],[.64,.955]],.005);if(!k3)line([[d0,.50],[-.82,.50]],.018,HI,'paint');
-    if(k3){for(const x of [-.083,-.94])both(DK,'paint',c=>{c.lineWidth=.007;c.beginPath();c.ellipse(x,.822-x*.022,.105,.045,0,0,7);c.stroke()})}else{line([[-1.62,.62],[-1.68,.97]]);line([[1.75,.62],[1.80,.22]],.005);line([[-1.70,.62],[-1.66,.52]],.005)}
+    if(k3){for(const x of [-.083,-.94])both(DK,'paint',c=>{c.lineWidth=.007;c.beginPath();c.ellipse(x,.822-x*.022,.105,.045,0,0,7);c.stroke()})}else{if(!D.tail)line([[-1.62,.62],[-1.68,.97]]);line([[1.75,.62],[1.80,.22]],.005);if(!D.tail)line([[-1.72,.6],[-1.72,.22]],.005)}
     for(const x of (sal?k3?[-.083,-.94]:[d1+.17,d2+.12]:[d1+.13])){rect(sal&&!k3?'#1b1517':BODY,sal&&!k3?'plastic':'paint',x-.075,k3?.805-x*.022:sal?.822-(x+.1)*.032:.775,.15,.036)}
     rect(k3?'#d9480a':'#ff8a1e',k3?'decal':'head',k3?1.02:.98,k3?.655:.70,k3?.075:.05,k3?.032:.026);rect('#161616','plastic',2.25,.13,-4.5,.075);
-    poly(k3?'#e2500a':'#ff9a26',k3?'decal':'head',k3?[[2.2,.540],[1.80,.560],[1.765,.592],[1.80,.640],[1.88,.672],[2.2,.655]]:[[2.12,.58],[1.80,.595],[1.86,.708],[2.12,.69]]);if(!k3&&sal){poly('#140507','plastic',[[-1.80,.728],[-2.2,.724],[-2.2,.955],[-1.90,.935],[-1.80,.872]]);poly('#d9661a','head',[[-1.815,.868],[-2.2,.868],[-2.2,.945],[-1.90,.925]]);poly('#7d0811','tail',[[-1.812,.738],[-2.2,.735],[-2.2,.858],[-1.812,.858]]);line([[-1.62,.628],[-2.2,.628]],.007);line([[-1.60,.447],[-2.2,.447]],.022,'rgba(8,8,10,.55)','plastic')}else poly(k3?'#5c060d':'#8a0710','tail',k3?[[-1.835,.775],[-1.86,.725],[-1.92,.700],[-2.2,.700],[-2.2,.855],[-1.93,.845],[-1.87,.825]]:[[-1.86,.75],[-2.2,.75],[-2.2,.92],[-1.80,.90]]);
+    poly(k3?'#e2500a':'#ff9a26',k3?'decal':'head',k3?[[2.2,.540],[1.80,.560],[1.765,.592],[1.80,.640],[1.88,.672],[2.2,.655]]:[[2.12,.58],[1.80,.595],[1.86,.708],[2.12,.69]]);if(!k3&&sal){poly('#2a070a','plastic',[[-1.819,.731],[-2.2,.730],[-2.2,.975],[-1.955,.957],[-1.880,.927],[-1.822,.874],[-1.803,.800]]);poly('#d9661a','head',[[-1.829,.868],[-2.2,.868],[-2.2,.968],[-1.957,.951],[-1.884,.922]]);poly('#7d0811','tail',[[-1.823,.736],[-2.2,.735],[-2.2,.864],[-1.823,.864],[-1.808,.800]]);line([[-1.60,.628],[-2.2,.628]],.004,'rgba(8,4,6,.55)');line([[-1.58,.447],[-2.2,.447]],.016,'rgba(8,8,10,.38)','plastic')}else poly(k3?'#5c060d':'#8a0710','tail',k3?[[-1.835,.775],[-1.86,.725],[-1.92,.700],[-2.2,.700],[-2.2,.855],[-1.93,.845],[-1.87,.825]]:[[-1.86,.75],[-2.2,.75],[-2.2,.92],[-1.80,.90]]);
     both('#16181c','plastic',c=>{for(const w of D.wz||WZ){c.lineWidth=.02;c.beginPath();c.arc(w,(D.well||[.33])[0],D.well?.345:.362,0,7);c.stroke()}});
     if(rally){
       const px=UV[s]([.14,.665,.14])[0],py=UV[s]([0,.665,0])[1];
@@ -732,17 +732,17 @@ function paintAtlas(D,opt){
       two(s=>{for(let i=0;i<5;i++)poly('rgba(5,0,2,.11)','paint',[[s*.402,.738],[s*(.392-i*.010),.738],[s*(.445-i*.010),.915],[s*.455,.915]])});
       line([[-.455,.921],[.455,.921]],.010,'rgba(6,2,3,.85)','plastic');line([[-.40,.737],[.40,.737]],.005,'rgba(0,0,0,.35)');
       // boot lid outline
-      two(s=>line([[s*.668,1.03],[s*.655,.985],[s*.604,.735],[s*.580,.629]],.007,'rgba(6,4,5,.92)'));line([[-.80,.627],[.80,.627]],.010,'rgba(6,4,5,.9)');line([[-.80,.447],[.80,.447]],.026,'rgba(8,6,8,.75)','plastic');
+      two(s=>line([[s*.668,1.03],[s*.655,.985],[s*.604,.735],[s*.580,.629]],.007,'rgba(6,4,5,.92)'));line([[-.80,.627],[.80,.627]],.007,'rgba(6,4,5,.75)');line([[-.80,.447],[.80,.447]],.022,'rgba(8,6,8,.60)','plastic');
       two(s=>{const P=(col,mat,p)=>poly(col,mat,p.map(a=>[s*a[0],a[1]]));
-        P('#120406','plastic',[[.402,.728],[.95,.724],[.95,.905],[.90,.935],[.80,.972],[.70,.990],[.645,.990],[.632,.925],[.462,.925]]);
+        P('#22060a','plastic',[[.406,.733],[.95,.730],[.95,.902],[.892,.930],[.797,.965],[.70,.984],[.655,.984],[.643,.918],[.462,.918]]);
         // amber wraps up and round the wing, clear strip across the top, deep red below
         P('#c9560f','head',[[.655,.872],[.95,.872],[.95,.897],[.89,.925],[.795,.960],[.70,.979],[.662,.979],[.650,.905]]);P('#d96a1c','head',[[.675,.885],[.90,.885],[.89,.912],[.795,.948],[.70,.967],[.678,.967]]);
         P('#d9d8d4','head',[[.466,.872],[.700,.872],[.712,.913],[.480,.913]]);P('#a9aaa8','head',[[.480,.880],[.625,.880],[.632,.905],[.488,.905]]);
         P('#6e0710','tail',[[.412,.739],[.95,.735],[.95,.860],[.452,.860]]);P('#3a0408','tail',[[.424,.746],[.588,.746],[.612,.853],[.458,.853]]);P('#7e0812','tail',[[.626,.746],[.90,.746],[.90,.853],[.650,.853]]);
         // lens ribs and the two round reflectors
         for(let i=0;i<9;i++)line([[s*(.482+i*.017),.876],[s*(.489+i*.017),.909]],.0028,'#77797a','head');for(let i=0;i<5;i++)line([[s*.63,.762+i*.019],[s*.92,.762+i*.019]],.0022,'#5a040b','tail');for(let i=0;i<6;i++)line([[s*(.71+i*.028),.900],[s*(.71+i*.028),.955-i*.007]],.0025,'#c2560f','head');
-        circ('#b3121e','tail',s*.735,.800,.044);circ('#ff3440','tail',s*.735,.800,.034);circ('#ff8a8c','tail',s*.728,.808,.011);circ('#7a0912','tail',s*.525,.800,.036);circ('#a50f1a','tail',s*.525,.800,.026);
-        line([[s*.45,.866],[s*.95,.866]],.007,'#120406','plastic');line([[s*.655,.985],[s*.604,.735]],.009,'#0b0304','plastic');line([[s*.420,.7435],[s*.90,.7405]],.003,'rgba(255,150,150,.35)','tail')});
+        circ('#94101a','tail',s*.735,.800,.046);circ('#d8202c','tail',s*.735,.800,.036);circ('#f0606a','tail',s*.728,.808,.010);circ('#7a0912','tail',s*.525,.800,.036);circ('#a50f1a','tail',s*.525,.800,.026);
+        line([[s*.45,.866],[s*.95,.866]],.004,'#22060a','plastic');line([[s*.655,.985],[s*.604,.735]],.009,'#0b0304','plastic');line([[s*.420,.7435],[s*.90,.7405]],.003,'rgba(255,150,150,.35)','tail')});
       // plate with its surround, lock and badge
       rect('rgba(0,0,0,.45)','plastic',-.205,.748,.41,.150);rect('#0e0e10','plastic',-.196,.757,.392,.146);rect('#f1f1ee','plastic',-.186,.775,.372,.120);say('#121214','plastic',opt.plate,0,.8325,.118,.345,'700');for(const x of [-.13,.13])circ('#8d9094','metal',x,.768,.0035);
       circ('#1a0508','plastic',-.285,.800,.012);circ('#c9cdd2','metal',-.285,.800,.009);line([[-.285,.794],[-.285,.806]],.002,'#222');
