@@ -4,7 +4,13 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="160a020cd1"</script><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
+<script>window.BUILD="3fcf1a10cd";(function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
+function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
+look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
+/* from the menu, or if the game never got going; never in the middle of a race */
+setInterval(function(){if(next&&!document.hidden&&(window.canUpdate?canUpdate():performance.now()>15e3)){var v=next;next=null;location.replace(location.pathname+'?v='+v)}},700)})();
+</script>
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,900&display=swap" rel="stylesheet">
 <style>
@@ -1481,8 +1487,9 @@ let fan_=0,stm=0,conf=0;
 /* ---------- co-driver ---------- */
 // two voices recorded into the game, then the phone's own. An iPhone pauses the game's sound while its own voice talks, so there only the recorded ones are offered
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
-if(save.co==null)save.co=IOS?0:2+(save.voice|0);if(IOS){VOICES.length=2;if(save.co>1)save.co=0} // on an iPhone its own voice turns the game down and is slow to let go, so it is not offered there
+if(save.co==null)save.co=IOS?0:2+(save.voice|0);
 const VOICES=[['In-car',null],['In-car 2',null],['American','Samantha','en-US'],['Australian','Karen','en-AU'],['British','Daniel','en-GB']];
+if(IOS){VOICES.length=2;if(save.co>1)save.co=0} // on an iPhone its own voice turns the game down and is slow to let go, so it is not offered there
 function findVoice(name,lang){const l=speechSynthesis.getVoices(),is=v=>(v.lang||'').replace('_','-')===lang,m=l.filter(v=>is(v)&&(v.name+' '+v.voiceURI).includes(name));
   return m.find(v=>!/enhanced|premium/i.test(v.name+v.voiceURI))||m[0]||l.find(v=>is(v)&&v.default)||l.find(is)||null}
 if(save.co>1)try{speechSynthesis.getVoices()}catch(e){} // some browsers only load the list once asked
@@ -1748,9 +1755,5 @@ function boot(){
 const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all(['italic 900 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1800))]).catch(()=>{}):Promise.resolve();
 fonts.then(()=>setTimeout(boot,30));
 
-/* ---------- new version check (website copy only) ---------- */
-if(window.BUILD){$('cr').append(' Version '+window.BUILD.slice(0,4)+'.');let next=null,last=0;const q=new URLSearchParams(location.search).get('v');if(q===window.BUILD)history.replaceState(null,'',location.pathname);
-  const look=()=>{if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{next=j&&j.v&&j.v!==window.BUILD&&j.v!==q?j.v:null}).catch(()=>{})};
-  look();document.addEventListener('visibilitychange',look);window.addEventListener('pageshow',look);window.addEventListener('online',look);setInterval(look,3e5);
-  setInterval(()=>{if(next&&mode==='menu'&&!document.hidden){const v=next;next=null;store();location.replace(location.pathname+'?v='+v)}},700)} // never in the middle of a race
+if(window.BUILD)$('cr').append(' Version '+window.BUILD.slice(0,4)+'.');window.canUpdate=()=>mode==='menu';
 </script></body></html>
