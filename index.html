@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="6fdf7a59b6";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="00da877f57";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -222,7 +222,7 @@ float under(vec2 p){float o=1.;for(int i=0;i<5;i++){if(i>=uCN)break;vec2 q=p-uCS
  float e=length(max(l-vec2(.50,1.62),0.));float a=.86*smoothstep(1.15,0.,e);vec2 t=(l-vec2(.76,1.25))/vec2(.26,.42);a=max(a,.95*smoothstep(1.35,.35,length(t)));o*=1.-a*g;}return o;}
 void main(){if(w.y<uClip)discard;vec2 p=w.xz;vec4 g1=texture(uGrav,p*.42),g2=texture(uGrav,mat2(.8,.6,-.6,.8)*p*.15);float gb=texture(uGrass,p*.38).r*.6+texture(uGrass,mat2(.6,-.8,.8,.6)*p*.11).r*.55;vec4 a=texture(uNoise,p*.0045),b=texture(uNoise,p*.034),c=texture(uNoise,p*.21),e=texture(uNoise,p*.21+vec2(.004,0.)),f=texture(uNoise,p*.21+vec2(0.,.004));
  vec3 n=normalize(N);float dist=length(w-uEye),near=exp(-dist*.02);
- float xx=x.x;vec4 mp=vec4(0.);float wbx=0.,vh=0.;if(uStrip>.5){vec2 mu=vec2((56.-w.x)/256.,(w.z+40.)/1024.);if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.){mp=texture(uMap,mu);xx=(mp.r*255.-128.)*.1;}}
+ float xx=x.x;vec4 mp=vec4(0.);float wbx=0.,wtr=0.,vh=0.;if(uStrip>.5){vec2 mu=vec2((56.-w.x)/256.,(w.z+40.)/1024.);if(mu.x>0.&&mu.x<1.&&mu.y>0.&&mu.y<1.){mp=texture(uMap,mu);xx=(mp.r*255.-128.)*.1;}}
  float d=xx+(b.g-.5)*2.6+(c.g-.5)*.9;
  float road=1.-smoothstep(-.7,.5,d);
  vec3 g=mix(uA,uB,smoothstep(.3,.7,a.r*.6+b.r*.4));g*=.62+.55*b.g;g*=mix(mix(.42,1.42,gb),.9+.35*g2.b,max(uSnow,uStrata>.5?.55:0.));
@@ -249,17 +249,20 @@ void main(){if(w.y<uClip)discard;vec2 p=w.xz;vec4 g1=texture(uGrav,p*.42),g2=tex
    ln*=(1.-sideM*step(-1.4,xx))*step(ax,6.6);
    float yl=smoothstep(.10+dist*.001,.06,abs(xx+.34))*step(fract(z/2.),.5)*(ward*step(95.,qu)+wick)*(1.-sideM);r=mix(r,vec3(.55,.34,.04)*(.7+.5*c.g),yl*.85);}
   if(uStrip>.5){float Z=x.z>uStrip-100.?x.z-uStrip:x.z,k=abs(al-3.45),w2=.05+dist*.0012;float gr=exp(-pow((k-.76)*2.6,2.));r*=1.-gr*smoothstep(640.,420.,Z)*(.30+.42*smoothstep(-14.,-2.,Z)*smoothstep(150.,8.,Z))*(.75+.5*b.g);r*=1.-.16*smoothstep(-40.,-6.,Z)*smoothstep(260.,20.,Z)*smoothstep(2.6,1.6,k);
-   r*=1.-.55*(exp(-pow((k-.76)*3.2,2.))+.35)*smoothstep(-24.5,-21.5,Z)*smoothstep(-9.,-14.,Z)*(.6+.6*b.g)*step(k,1.7);wbx=smoothstep(1.75,1.45,k+(b.g-.5)*.5)*smoothstep(-28.4,-27.8,Z+(c.g-.5)*.8)*smoothstep(-22.4,-23.4,Z+(b.r-.5)*1.4);
+   r*=1.-.55*(exp(-pow((k-.76)*3.2,2.))+.35)*smoothstep(-22.2,-19.8,Z)*smoothstep(-9.,-14.,Z)*(.6+.6*b.g)*step(k,1.7);{ // the water slot: a metre from edge to edge, two centimetres deep, right across the strip. sunk below the seal, so the near wall hides a little of the water and the far wall shows
+    vec3 ev=normalize(uEye-w);float zd=Z-clamp(ev.z/max(ev.y,.07),-9.,9.)*.013,ac=smoothstep(6.93,6.90,al),fz=.012+dist*.0010,sl=smoothstep(-23.5-fz,-23.5+fz,Z)*smoothstep(-22.5+fz,-22.5-fz,Z)*ac,wa=smoothstep(-23.5-fz,-23.5+fz,zd)*smoothstep(-22.5+fz,-22.5-fz,zd);
+    float lip=smoothstep(.075+fz,.055,min(abs(Z+23.53),abs(Z+22.47)))*(1.-sl)*ac;r=mix(r,vec3(.17,.165,.15)*(.7+.5*c.g),lip*.85);r=mix(r,mix(vec3(.012,.012,.011),vec3(.020,.022,.022),wa),sl);wbx=sl*wa;
+    wtr=exp(-pow((k-.76)*5.,2.))*smoothstep(-22.5,-22.4,Z)*smoothstep(-18.6,-21.6,Z+(b.g-.5)*2.)*.75+smoothstep(.62,.72,c.b)*smoothstep(1.0,.1,abs(Z+23.)-.5)*(1.-sl)*ac*step(k,2.2)*.6;}
    // burnout pad: its own patch of newer, blacker seal, with a tar join round it. launch area: track glue sprayed on in passes from behind the line, thinning out down the lane
    float bp=smoothstep(-31.05,-30.95,Z)*smoothstep(-5.95,-6.05,Z);r=mix(r,r*.46+vec3(.004)*g3.a,bp);r*=1.-.6*smoothstep(.09,.04,min(abs(Z+6.),abs(Z+31.)));
    {float pw=x.y*1.45+(a.g-.5)*.25,sp=abs(fract(pw)-.5)*2.;vh=smoothstep(-5.85,-5.45,Z+(c.g-.5)*.5)*smoothstep(96.,34.,Z+(b.g-.5)*46.)*smoothstep(6.45,6.15,al+(b.g-.5)*.35)*smoothstep(.16,.42,al+(c.b-.5)*.2);vh*=.80+.20*smoothstep(.95,.70,sp);r*=1.-vh*(.52+.22*gr+.10*smoothstep(.82,1.,sp));r+=vec3(.010,.007,.003)*vh*b.r;}
-   float in_=step(al,6.5);ln*=1.-mp.g;ln*=1.-.35*vh;{float gz=mod(Z-479.,16.),lt=x.y,wg=.07+dist*.0012;for(int i=0;i<2;i++){float q=float(i),c0=q>.5?-3.:3.,z0=q*8.,m=step(abs(lt-c0),1.35);ln=max(ln,step(479.,Z)*step(Z,765.)*max(m*smoothstep(wg+.03,wg,abs(gz-z0-.2)),step(abs(abs(lt-c0)-1.35),wg)*step(z0+.1,gz)*step(gz,z0+1.1)));}}r=mix(r,vec3(.33,.32,.295)*(.62+.5*b.g)*(.8+.35*g1.b),mp.g*.85);{float gz_=smoothstep(861.0,862.0,Z+(b.g-.5)*1.6)*smoothstep(906.4,905.4,Z+(b.r-.5)*1.6);if(gz_>0.){vec4 k1_=texture(uGrav,p*.9),k2_=texture(uGrav,mat2(.8,.6,-.6,.8)*p*.55);r=mix(r,vec3(.50,.47,.40)*(.30+1.05*mix(k1_.a,k2_.a,.4))*(.72+.45*k1_.b)*(.82+.36*b.g)*(.92+.10*sin(w.x*2.1+b.g*3.)),gz_);}}r*=1.-.45*mp.a;ln=max(ln,in_*smoothstep(w2+.03,w2,abs(Z-.08)));ln=max(ln,in_*.8*smoothstep(w2+.02,w2,abs(Z+.42))*step(al,6.5));ln=max(ln,in_*smoothstep(1.35,1.30,abs(Z-402.9))*step(.5,fract(floor(al/.65+20.)*.5+floor((Z-401.6)/.65)*.5)));}
+   float in_=step(al,6.5);ln*=1.-mp.g;ln*=1.-.35*vh;ln*=step(.02,abs(Z+23.)-.56);{float gz=mod(Z-479.,16.),lt=x.y,wg=.07+dist*.0012;for(int i=0;i<2;i++){float q=float(i),c0=q>.5?-3.:3.,z0=q*8.,m=step(abs(lt-c0),1.35);ln=max(ln,step(479.,Z)*step(Z,765.)*max(m*smoothstep(wg+.03,wg,abs(gz-z0-.2)),step(abs(abs(lt-c0)-1.35),wg)*step(z0+.1,gz)*step(gz,z0+1.1)));}}r=mix(r,vec3(.33,.32,.295)*(.62+.5*b.g)*(.8+.35*g1.b),mp.g*.85);{float gz_=smoothstep(861.0,862.0,Z+(b.g-.5)*1.6)*smoothstep(906.4,905.4,Z+(b.r-.5)*1.6);if(gz_>0.){vec4 k1_=texture(uGrav,p*.9),k2_=texture(uGrav,mat2(.8,.6,-.6,.8)*p*.55);r=mix(r,vec3(.50,.47,.40)*(.30+1.05*mix(k1_.a,k2_.a,.4))*(.72+.45*k1_.b)*(.82+.36*b.g)*(.92+.10*sin(w.x*2.1+b.g*3.)),gz_);}}r*=1.-.45*mp.a;ln=max(ln,in_*smoothstep(w2+.03,w2,abs(Z-.08)));ln=max(ln,in_*.8*smoothstep(w2+.02,w2,abs(Z+.42))*step(al,6.5));ln=max(ln,in_*smoothstep(1.35,1.30,abs(Z-402.9))*step(.5,fract(floor(al/.65+20.)*.5+floor((Z-401.6)/.65)*.5)));}
   r=mix(r,vec3(.60,.60,.56),clamp(ln,0.,1.)*(.42+.6*c.g));
   vec3 verge=vec3(.30,.27,.22)*(.55+.7*g1.a)*(.6+.6*g1.b);g=mix(verge,g,uTrk>.5?.45+.55*smoothstep(.2,1.3,xx+(b.g-.5)*1.4):smoothstep(.9,2.6,xx+(b.g-.5)*2.));road=1.-smoothstep(-.12,.10,xx+(c.g-.5)*.3);if(uCity>.5){float z=x.z,fw=fwidth(xx),jt=1.-smoothstep(.02,.10,fwidth(z)),pv=smoothstep(.30,.34,xx)*(1.-smoothstep(3.25,3.30,xx)),k1=smoothstep(.16,.19,xx)*(1.-smoothstep(.40,.44,xx));pv=max(pv,smoothstep(.30,.34,sdS)*(1.-smoothstep(2.6,2.7,sdS))*step(.3,xx))*(1.-sideM);k1=max(k1,smoothstep(.10,.13,sdS)*(1.-smoothstep(.34,.38,sdS))*step(.2,xx))*(1.-sideM);vec3 ct=vec3(.235,.228,.21)*(.62+.5*g3.a*.6+.42*b.g+.18*a.r);ct*=1.-.35*jt*step(.975,fract(z/1.6));
    g=mix(uA*(.55+.55*b.g)*(.75+.5*g3.a),g,smoothstep(3.,7.,xx));g=mix(g,ct,pv);g=mix(g,vec3(.40,.385,.35)*(.75+.4*g1.b),k1);g*=1.-.55*smoothstep(.10,.15,xx)*(1.-smoothstep(.17,.20,xx));road=max(1.-smoothstep(.08,.12,xx),sideM);}if(mp.b>.02){float kb=mp.b*smoothstep(-.08,.08,xx)*smoothstep(1.35,1.2,xx);g=mix(g,mix(vec3(.55,.03,.03),vec3(.62),step(.5,fract(atan(w.z-804.,-w.x-62.)*19.)))*(.7+.4*c.g),kb);}}
  vec3 col=mix(g,r,road);
  vec2 gn=(g1.rg*2.-1.)*.62+(g2.rg*2.-1.)*.35;float rough=mix(.30*(1.-uSnow*.5),uTar>.5?.10:1.-rut*.45,road);vec3 bn=normalize(n+vec3(gn.x,0.,gn.y)*rough+vec3(c.b-e.b,0.,c.b-f.b)*.5*near);
- float pud=uWet*road*smoothstep(.565,.60,a.g*.45+b.r*.55-g1.b*.04+rut*.035);pud=max(pud,wbx*.92);bn=normalize(mix(bn,n+(bn-n)*.25,vh));bn=normalize(mix(bn,n+vec3(0.,.4,0.),pud));col*=1.-.62*pud;float wr=uRain*(1.-pud)*(road*.9+.1);col*=1.-.42*uRain*mix(.45,1.,road)*(1.-pud);if(uRain>.5&&dist<34.){float rp=texture(uNoise,p*1.9+vec2(fract(uTime*3.1),fract(uTime*2.3))).a;bn=normalize(bn+vec3(rp-.5,0.,.5-rp)*(pud*.16+wr*.10));}
+ float pud=uWet*road*smoothstep(.565,.60,a.g*.45+b.r*.55-g1.b*.04+rut*.035);pud=max(pud,max(wbx*.95,wtr*.55));bn=normalize(mix(bn,n+(bn-n)*.25,vh));bn=normalize(mix(bn,n+vec3(0.,.4,0.),pud));col*=1.-.62*pud;float wr=uRain*(1.-pud)*(road*.9+.1);col*=1.-.42*uRain*mix(.45,1.,road)*(1.-pud);if(uRain>.5&&dist<34.){float rp=texture(uNoise,p*1.9+vec2(fract(uTime*3.1),fract(uTime*2.3))).a;bn=normalize(bn+vec3(rp-.5,0.,.5-rp)*(pud*.16+wr*.10));}
  float s=shade(w,n);
  vec2 q=p-uCar.xy;vec2 k=vec2(dot(q,uCarD),dot(q,vec2(-uCarD.y,uCarD.x)));
  float am=baked(p),uc=under(p);float ao=uc*am;s*=mix(1.,am,smoothstep(28.,58.,dist)*.85)*mix(1.,uc,.35);
@@ -568,7 +571,7 @@ function flareR(w,z,y){const dz=z-w,dy=y-.302,r=Math.hypot(dz,Math.max(0,dy)),a=
 function pump(w,k,z,y,v){if(w<0){const old=(1-sstep(.06,.56,Math.max(0,w-z-.354*(1-.34*sstep(.302,.80,y)))))*mix(.84,1,sstep(.15,.36,y)),q=z<w?1-sstep(.588,.612,y):0;return k*(1-sstep(1.62,1.940,Math.abs(z)))*mix(flareR(w,z,y),old,q)*(z<w?1-.16*sstep(.600,.385,y):1)}
   const f=w>0,dz=z-w,ax=.354*(1-.34*sstep(.302,.80,y)),d=Math.max(0,Math.abs(dz)-ax),door=f?dz<0:dz>0,out=door?1-sstep(.0,f?.21:.40,d):1-sstep(.06,f?.52:.56,d),h=clamp((1-v)/(f?.30:.46),0,1);
   return k*out*(1-sstep(f?1.70:1.62,1.940,Math.abs(z)))*(1-Math.pow(1-h,1.45))*mix(.84,1,sstep(.15,.36,y))} // one sweep each way: a second curve anywhere shows up as a second bulge
-const EVO1={...EVO3,e1:1,edge:[[2.2,.650],[2.12,.683],[2.03,.716],[1.92,.746],[1.78,.773],[1.58,.799],[1.30,.824],[.98,.845],[.80,.858],[-.15,.895],[-1.1,.932],[-1.5,.954],[-2.0,.958],[-2.2,.936]],fl:[.148,.142],well:[.302,.354]};
+const EVO1={...EVO3,e1:1,edge:[[2.2,.650],[2.12,.683],[2.03,.716],[1.92,.746],[1.78,.773],[1.58,.799],[1.30,.824],[.98,.845],[.80,.858],[-.15,.895],[-1.1,.932],[-1.5,.954],[-2.0,.958],[-2.2,.936]],fl:[.148,.127],well:[.302,.354]};
 const HATCH={L:2.0,W:.86,edge:[[2.1,.70],[1.8,.80],[1.0,.92],[.6,.95],[-1.2,.98],[-2.1,.99]],
   roof:[[1.16,.89],[1.0,.96],[.6,1.17],[.25,1.35],[.0,1.41],[-.4,1.43],[-1.2,1.41],[-1.62,1.35],[-1.82,1.15],[-1.93,.97]],zA:1.16,zD:-1.93,glassR:[-1.64,-1.9],
   win:[[[.76,.985],[.2,1.30],[0,1.34],[-.42,1.355],[-.42,.985]],[[-.5,.985],[-.5,1.355],[-1.05,1.345],[-1.4,1.28],[-1.55,.985]]]};
@@ -2332,19 +2335,24 @@ const AMB=.4; // green comes this long after the last amber, and reaction counts
 const MATE=()=>CARS.find(c=>c!==CAR())||CARS[1],LANE=3.45;
 const DLEV=[['Solo'],['Easy',.75,.42,.10],['Normal',.32,.26,.07],['Hard',.04,.13,.04]]; // how far off your car's best, usual reaction, how much it varies
 let DG=null,looks={};
-/* before staging: spin the tyres clean in the water, ease forward on to dry asphalt, and spin some heat into them */
-const WET=-24,DRY=-14.5,BURN=8.5,ROLL=3.5; // where the front wheels sit in the water and on the pad, how long the pad is yours, and the roll up to the line
+/* before staging: drive through a slot of water cut across the strip, then hold it on the dry asphalt beyond and spin some heat into the tyres */
+const SLOT=[-23.5,-22.5],WET=-26.2,HOLD=-19.3,DRY=-14.5,BURN=10,ROLL=3.5; // the slot, a metre from edge to edge; where the front wheels start; where the line lock goes on with the back wheels clear of it; how far a burnout may creep; how long the pad is yours; and the roll up to the line
+const inSlot=x=>x>SLOT[0]&&x<SLOT[1];
 const heatGain=(H,dr)=>(dr?.075:.045)*(H<.85?Math.pow(H/.85,1.3):H<1.2?1:1-(H-1.2)*4.2); // a cold tyre is as it always was; cooked is worse than cold
 const tyreC=H=>Math.round(20+H*72);
 function dragBurn(dt,I,tap){DG.bt+=dt;const net=NT.live&&NT.room;
   [DG.me,DG.him].forEach((q,i)=>{if(!q)return;const own=!i,cook=q.H||0;let g=own?(save.auto?(cook<(DG.done?0:1.02)?1:0):I.gas):DG.bt>.5&&cook<.98?1:0;if(own&&cook>=1&&save.auto)DG.done=1;
-    if(own&&DG.skip)g=0;q.w+=((g?5900+Math.sin(DG.bt*31)*130:900)/RPM-q.w)*Math.min(1,dt*(g?5:4));const sp=g?Math.max(0,q.w*RPM-2600)*.0052:0;q.wh=q.v+(sp-(q.wh-q.v))*Math.min(1,dt*7)+(q.wh-q.v);
-    const s=q.wh-q.v,wet=q.x<WET+4.6;if(s>6){if(wet)q.cl0=(q.cl0||0)+dt;else q.H=Math.min(1.7,cook+dt*.40*s/17)}else if(!wet)q.H=Math.max(0,cook-dt*.03);
-    // clean: the line lock comes off a touch and it walks forward out of the water
-    const go=(q.cl0||0)>.7&&q.x<DRY,v=go&&(s>6||!wet)?2.9:0;q.v+=clamp(v-q.v,-6*dt,3.2*dt);q.x=Math.min(DRY,q.x+q.v*dt);if(q.x>=DRY)q.v=0;q.wet=wet&&s>3?1:0});
-  const q=DG.me,H=q.H||0;if(q.wh>4)DG.spun=1;
+    if(own&&DG.skip)g=0;const roll=q.x<HOLD-.02; // on the way through the water the gas just drives it along
+    if(roll){q.v+=clamp((g?3.1:0)-q.v,-2.2*dt,3.0*dt);q.w+=((900+q.v*620)/RPM-q.w)*Math.min(1,dt*6);q.wh=q.v}
+    else{q.w+=((g?5900+Math.sin(DG.bt*31)*130:900)/RPM-q.w)*Math.min(1,dt*(g?5:4));const sp=g?Math.max(0,q.w*RPM-2600)*.0052:0;q.wh=q.v+(sp-(q.wh-q.v))*Math.min(1,dt*7)+(q.wh-q.v)}
+    const s=q.wh-q.v,sl=[inSlot(q.x),inSlot(q.x-2.51)];sl.forEach((v,k)=>{if(v&&!(q.sl||[])[k]&&own)sound.thud(.22)});q.sl=sl;if(sl[0]||sl[1])q.wt=1;
+    // wet tyres fling the water off first, and only then start to warm
+    if(s>6){if(q.wt>0)q.wt-=dt*1.5;else q.H=Math.min(1.7,cook+dt*.40*s/17)}else q.H=Math.max(0,cook-dt*.03);
+    if(!roll){const v=s>6&&q.x<DRY?.9:0;q.v+=clamp(v-q.v,-7*dt,3.2*dt);if(v===0&&q.v<.02)q.v=0}
+    q.x=Math.min(DRY,q.x+q.v*dt);if(q.x>=DRY)q.v=0;q.wet=sl[0]||sl[1]?q.v>.4?1:0:q.wt>0&&s>3?1:0});
+  const q=DG.me,H=q.H||0;if(q.wh-q.v>4)DG.spun=1;
   if(!net&&tap)DG.skip=1;const over=DG.spun&&H>.3&&q.wh-q.v<1.2&&!(I.gas&&!save.auto);DG.idle=over?(DG.idle||0)+dt:0;
-  if(net?DG.bt>=BURN:DG.skip||DG.idle>.7||DG.bt>=(DG.spun?14:9)){DG.ph=0;for(const c of [DG.me,DG.him])if(c){c.x0=c.x;c.v=0;c.wh=0;c.wet=0;if(c===DG.me)c.tu.mu*=1+heatGain(H,c.tu.drag)}if(H>1.2)big('Tyres overheated',1300,'sm');else if(H>=.85)big('Tyres hot',1100,'sm')}}
+  if(net?DG.bt>=BURN:DG.skip||DG.idle>.7||DG.bt>=(DG.spun?17:13)){DG.ph=0;for(const c of [DG.me,DG.him])if(c){c.x0=c.x;c.v=0;c.wh=0;c.wet=0;if(c===DG.me)c.tu.mu*=1+heatGain(H,c.tu.drag)}if(H>1.2)big('Tyres overheated',1300,'sm');else if(H>=.85)big('Tyres hot',1100,'sm')}}
 const dragTune=(c,q)=>{const v=k=>(q[k]||0)/2,u=v('turbo'),big=c===CAR()&&DBIG(),B=boostOf(c,q,big),j=jetOf(q)/100;return {bf:B.f,psi:B.p,nos:j?[1+1.4*Math.pow(j,.7),.16*j]:0,drag:q.tyre===2,mu:TYRES[q.tyre][2]*(1+.018*v('susp'))*(1-.015*v('ride')),fin:1-.05*v('gear'),spool:(1-.30*u)/B.lag,T:1+.035*u,cda:1+.06*v('wing')}};
 const RIVAL=()=>DG&&DG.him&&DG.him.net?DG.him.net.c:MATE(); // whoever is in the other lane
 // the other car wears its own paint and wheels
@@ -2355,7 +2363,7 @@ function dragGrid(){
   parts.forEach(p=>p.l=0);
   const net=NT.live&&NT.room,lv=net?0:clamp(save.drv??2,0,3)|0,L=DLEV[lv],mine=dragCar(dId(save.car),dragTune(CAR(),MY().setup));
   mine.x=WET;DG={ph:-1,bt:0,t:0,me:mine,him:null,green:0,rt:[null,null],foul:[0,0],lamp:0,out:0,tap:0,n:0,msg:0};
-  const put=(i,lat,q)=>{const c=newCar(i),p=at(st.t,WET-c0(i),lat);Object.assign(c,{x:p.x,y:p.y,z:p.z,yaw:p.yaw,idx:p.i,s:((WET-c0(i))%st.t.len+st.t.len)%st.t.len,prog:WET-c0(i),lat,base:lat,q});cars.push(c);return c};
+  const put=(i,lat,q)=>{const c=newCar(i),p=at(st.t,WET-c0(i),lat);q.x=WET;Object.assign(c,{x:p.x,y:p.y,z:p.z,yaw:p.yaw,idx:p.i,s:((WET-c0(i))%st.t.len+st.t.len)%st.t.len,prog:WET-c0(i),lat,base:lat,q});cars.push(c);return c};
   const c0=i=>(i?net?net.car.C:MATE():CAR()).D.wz?.[0]??WZ[0];
   DG.c0=[c0(0),c0(1)];put(0,-LANE,mine);
   if(net){const h=dragCar(net.car.id,dragTune(net.car.C,{tyre:net.car.d?2:0}));h.net={c:net.car.C,n:net.n};DG.him=h;put(1,LANE,h).look=nLook(net)}
@@ -2394,6 +2402,8 @@ function dragStep(dt){
     c.lat=c.base+Math.sin(X*.045+c.i*2)*.10*sstep(5,60,X);c.wig=mix(c.wig||0,clamp(w/14,0,1)*Math.sin(DG.t*17+c.i)*.030,Math.min(1,dt*9));c.x=p.x;c.z=p.z;c.yaw=p.yaw+c.wig;c.vF=a.v;c.vx=p.tx*a.v;c.vz=p.tz*a.v;c.vL=0;c.yr=0;c.delta=-c.wig*2.2;
     c.slip=c.vF>2?clamp(w/Math.max(a.v,5)*.8,0,.62):0;c.rpm=a.w*RPM;c.boost=a.b;c.gear=a.g+1;c.brk=a.sp.length>4&&a.bk||DG.ph<=0&&a.v<.6||!a.go&&DG.ph>0?1:0;c.spin+=w/WR*dt;if((RIVC2(c)).rwd)c.spf=(c.spf||0)-w/WR*dt;c.prog=X;c.s=p.z<0?p.z+t.len:Math.min(p.z,MILE+520);
     follow(c,{s:c.s,i:p.i,lat:c.lat,y:p.y,bk:1,k:0},dt);c.prog=X;{const b=a.sp.length>4&&a.v>.6?clamp((a.hd||0)/9,0,1):0;c.dive=mix(c.dive||0,b*.034,Math.min(1,dt*7));c.pitch-=c.dive*Math.min(1,dt*14);if(b>.7&&a.v>24){c.slip=Math.max(c.slip,.13);if(!i)camShake=Math.max(camShake,.05)}if(X>XT&&X<X1&&!(c===me&&DG.miss))c.delta=.30}
+    // wheels dropping into the slot: a nod of the nose or tail, and water pushed out ahead and to the sides
+    if(DG.ph<0&&a.sl){c.pitch+=((a.sl[0]?.016:0)-(a.sl[1]?.016:0))*Math.min(1,dt*14);if(a.v>.4&&(a.sl[0]||a.sl[1])){if(c===me)camShake=Math.max(camShake,.03);const r=()=>Math.random()-.5;c.sm=(c.sm||0)+dt*110;while(c.sm>1){c.sm--;const o=Math.random()<.5?.78:-.78,z=a.sl[0]&&(!a.sl[1]||Math.random()<.5)?1.25:-1.26;puff(c.x+o+r()*.24,.04,c.z+z+r()*.5,Math.sign(o)*Math.random()*1.5+r()*.5,.7+Math.random()*1.5,a.v*.6+r()*1.8,.03+Math.random()*.05,.5,.30+Math.random()*.25,[.74,.80,.86],.42);parts[pi_].sh=0}}}
     // the burnout: water flung off the back, then clouds of it once they are dry
     if(DG.ph<0&&w>5){const rw=RIVC2(c).rwd,r=()=>Math.random()-.5;c.sm=(c.sm||0)+dt*(a.wet?90:(c===me?16:9)+(c===me?30:14)*clamp((a.H||0)*2,.35,1));while(c.sm>1){c.sm--;const o=Math.random()<.5?.76:-.76,z=!rw&&Math.random()<.42?1.25:-1.35;
         if(a.wet){puff(c.x+o+r()*.2,c.y+.12,c.z+z-.25,r()*1.6,1.2+Math.random()*2.6,-2.5-Math.random()*5,.05+Math.random()*.10,.9,.45+Math.random()*.35,[.74,.80,.86],.34);parts[pi_].sh=0}
@@ -2458,7 +2468,7 @@ function dragHud(){
   $('nos').classList.toggle('lit',!!q.nos&&mode==='race');$('nos').hidden=!q.S.nos||!q.tu.nos;
   $('gd').style.display='block';set('gd',gho&&gap!=null&&mode==='race'?'Ghost '+(gap>0?'+':'\u2212')+Math.abs(gap).toFixed(2):'');$('gd').className=gap>0?'':'up';
   const l=dragLamps()[0],e=$('tree').children;for(let i=0;i<7;i++)e[i].classList.toggle('lit',!!l[i]);$('tree').hidden=DG.ph>=3&&DG.t>DG.green+2.2;
-  set('dh',DG.ro?(DG.turn||DG.hit||DG.t<DG.ro+.01?'':DG.miss?(q.v>.5?'Tyre wall ahead: brake!':''):late?'Brake now!':q.v>VT?`Brake for the left turn: ${Math.round(gap_/10)*10} m`:`Left turn in ${Math.round(gap_/10)*10} m`):mode!=='race'&&mode!=='count'||go?'':bu?(H_=>DG.skip?'':H_>1.2?`Too hot, ${tyreC(H_)}°C: off the gas`:H_>=.85?(save.auto||!I_.gas?`Tyres ready, ${tyreC(H_)}°C`:`Tyres ready, ${tyreC(H_)}°C: let go`):!DG.spun?save.auto?'Burnout':'Hold gas for a burnout':q.wet?'Washing the tyres':`Tyres ${tyreC(H_)}°C: keep spinning`)(q.H||0):DG.ph===0?'Rolling in to stage':save.auto?'Tap Launch on the last amber':in_?(q.S.lc?'Launch control on. Go on the last amber':'Revs good. Launch on the last amber'):r>W[1]?'Too many revs: ease off the gas':q.S.lc?'Hold gas for launch control':'Hold gas: get the revs into the green')}
+  set('dh',DG.ro?(DG.turn||DG.hit||DG.t<DG.ro+.01?'':DG.miss?(q.v>.5?'Tyre wall ahead: brake!':''):late?'Brake now!':q.v>VT?`Brake for the left turn: ${Math.round(gap_/10)*10} m`:`Left turn in ${Math.round(gap_/10)*10} m`):mode!=='race'&&mode!=='count'||go?'':bu?(H_=>DG.skip?'':H_>1.2?`Too hot, ${tyreC(H_)}°C: off the gas`:H_>=.85?(save.auto||!I_.gas?`Tyres ready, ${tyreC(H_)}°C`:`Tyres ready, ${tyreC(H_)}°C: let go`):q.x<HOLD-.02?save.auto?'Through the water':'Hold gas: drive through the water':!DG.spun?save.auto?'Burnout':'Hold gas for a burnout':q.wet?'Spinning the water off':`Tyres ${tyreC(H_)}°C: keep spinning`)(q.H||0):DG.ph===0?'Rolling in to stage':save.auto?'Tap Launch on the last amber':in_?(q.S.lc?'Launch control on. Go on the last amber':'Revs good. Launch on the last amber'):r>W[1]?'Too many revs: ease off the gas':q.S.lc?'Hold gas for launch control':'Hold gas: get the revs into the green')}
 // glow of the real lamps on the pole
 function dragGlow(){if(!DG||mode==='menu')return;if(st.d.night)for(let s=-40;s<MILE+260;s+=62){const l=at(st.t,s,-(st.d.hw+4.9));if(l.z>me.z-20&&l.z<me.z+330)puff(l.x-.7,l.y+11.7,l.z,0,0,0,.75,0,.001,[6,6,5.6],-1)}const L=dragLamps(),p=at(st.t,6.2,0),C=[[7,5,1.6],[7,5,1.6],[8,4.2,.5],[8,4.2,.5],[8,4.2,.5],[.8,8,1.6],[9,.5,.4]];L.forEach((o,i)=>o.forEach((v,k)=>{if(v)puff(p.x+(i?-.20:.20),p.y+TREE[k],p.z-.16,0,0,0,k<2?.075:.13,0,.001,C[k],-1)}))}
 /* the strip at Ruapuna: down the main straight against the race direction, start pad at the north-west end, clubrooms and pit garages on the left */
@@ -3325,7 +3335,7 @@ function lbInit(){$('tb4').hidden=!LB.on;if(!LB.on)return;
 lbInit();
 /* ---------- race someone online: who has the game open, invites, and a shared start ---------- */
 // lanes never touch, so each phone drives and times its own car. all that crosses over is where the other car is and what its timing slip says.
-const NURL=LB.url.replace('https','wss').replace('/rest/v1/rpc/','/realtime/v1/websocket')+'?apikey='+LB.key+'&vsn=1.0.0',NPV=2;
+const NURL=LB.url.replace('https','wss').replace('/rest/v1/rpc/','/realtime/v1/websocket')+'?apikey='+LB.key+'&vsn=1.0.0',NPV=3;
 const now_=()=>performance.now(),num=(v,a,b,d=0)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):d,nName=s=>String(s==null?'':s).replace(/[^A-Za-z0-9āēīōūĀĒĪŌŪ _.-]/g,'').slice(0,12).trim()||'Someone',nId=s=>typeof s==='string'&&/^[0-9a-f-]{8,40}$/.test(s)?s:null;
 // a thin line to Supabase's live channels
 function nSock(up,down){const ws=new WebSocket(NURL),S={ch:{},ref:0};let hb=0,dead=0;const die=()=>{if(dead)return;dead=1;clearInterval(hb);down()};
