@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="d35defdb53";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="b4724b0db9";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -874,7 +874,9 @@ function paintAtlas(D,opt){
       poly('#ffffff','decal',[[-.86,.18],[-1.81,1.02],[-1.95,1.02],[-1.0,.18]]);
       poly('#16181c','decal',[[1.62,.18],[1.02,.95],[.90,.95],[1.50,.18]]);
     }
-    for(const w of D.win){poly('#0c0d0f','plastic',w.map(p=>{const cx=(w[0][0]+w[w.length-1][0])/2,cy=1.15;return [p[0]+(p[0]>cx?.022:-.022),p[1]+(p[1]>cy?.02:-.02)]}));poly('#0d1216','glass',w)}
+    const ease=w=>{const n=w.length,sh=w.map((p,i)=>{const a=w[(i+n-1)%n],b=w[(i+1)%n],d=Math.atan2(b[1]-p[1],b[0]-p[0])-Math.atan2(p[1]-a[1],p[0]-a[0]);return Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>.62}),o=[];
+      w.forEach((p,i)=>{const q=w[(i+1)%n],a=sh[i]?p:w[(i+n-1)%n],b=sh[(i+1)%n]?q:w[(i+2)%n];if(sh[i]&&sh[(i+1)%n]){o.push(p);return}for(let k=0;k<6;k++){const t=k/6,t2=t*t,t3=t2*t;o.push([0,1].map(e=>.5*(2*p[e]+(q[e]-a[e])*t+(2*a[e]-5*p[e]+4*q[e]-b[e])*t2+(3*p[e]-a[e]-3*q[e]+b[e])*t3)))}});return o};
+    for(const w0 of D.win){const w=ease(w0);poly('#0c0d0f','plastic',w.map(p=>{const cx=(w0[0][0]+w0[w0.length-1][0])/2,cy=1.15;return [p[0]+.022*clamp((p[0]-cx)/.12,-1,1),p[1]+.02*clamp((p[1]-cy)/.10,-1,1)]}));poly('#0d1216','glass',w)}
     if(k3){poly('#0b0c0e','plastic',[[-.14,.90],[-.14,1.325],[-.26,1.325],[-.26,.90]]);line([[-.81,.92],[-.81,1.25]],.024,'#0c0d0f')}else if(sal)line([[-.90,.98],[-.90,1.25]],.022,'#0c0d0f');
     const d0=k3?.89:sal?.83:.62,d1=k3?-.18:D.win[0][D.win[0].length-1][0]-.03,d2=k3?-1.06:sal?-1.16:null;
     if(k3){line([[.99,.521],[-.80,.521]],.006,'rgba(8,8,10,.45)','paint');line([[.99,.567],[-.86,.567]],.004,'rgba(255,255,255,.16)','paint');line([[-1.49,.655],[-2.2,.655]],.007,'rgba(8,8,10,.85)','plastic');line([[2.2,.553],[1.66,.553]],.006,'rgba(8,8,10,.85)','plastic');line([[.985,.317],[-.80,.317]],.007,'rgba(8,8,10,.8)','plastic');
@@ -908,11 +910,16 @@ function paintAtlas(D,opt){
   {const o=UV.T([0,0,0]);T=[-S,0,0,S,o[0],o[1]];const two=f=>{f(1);f(-1)};
     const gR=D.glassR;
     const W0=k3?[.93,.89,.80,.19,.28,.31]:sal?[.93,.89,.80,.17,.255,.285]:[.99,.95,.86,.06,.15,.17];
-    poly('#0b0c0e','plastic',[[W0[0]+.035,-.80],[W0[0]+.035,.80],[W0[3]-.02,.65],[W0[5]-.04,0],[W0[3]-.02,-.65]]);poly('#0e1418','glass',[[W0[0],0],[W0[1],-.45],[W0[2],-.76],[W0[3],-.61],[W0[4],-.3],[W0[5],0],[W0[4],.3],[W0[3],.61],[W0[2],.76],[W0[1],.45]]);
+    // windscreen: a gentle sweep across the cowl and the header, sides that follow the pillars at an even width, rounded top corners
+    const scr=(()=>{const yb=z=>curve(D.edge,z)-.03,wd=z=>{const r=curve(D.roof,z);return (D.cab||.80)-(D.tum||.40)*Math.max(0,r-.035*Math.min(1,(r-yb(z))*4)-yb(z))},zt=W0[5],zs=zt-.055,zl=W0[2],xs=(z,g)=>wd(z+.13*sstep(0,.9,z)*.92)-.020+g;
+      return (g,z0=W0[0],z1=zt,sw=null)=>{const lo=sw==null?W0[0]-zl:sw,R=[],r=.075,N=14,a=z0+g-lo,b=zs+(z1-zt)-g,X0=xs(a,g),X1=xs(b,g);for(let i=0;i<=N;i++){const x=i/N*X0;R.push([z0+g-lo*Math.pow(x/X0,2),x])}
+        for(let i=1;i<N;i++){const z=mix(a,b+r,i/N);R.push([z,xs(z,g)])}const A=[b+r,xs(b+r,g)],C=[z1-g-.055*Math.pow((X1-r)/X1,2),X1-r];for(let i=0;i<=8;i++){const t=i/8,u=1-t;R.push([u*u*A[0]+2*u*t*b+t*t*C[0],u*u*A[1]+2*u*t*X1+t*t*C[1]])}
+        for(let i=1;i<=N;i++){const x=C[1]*(1-i/N);R.push([z1-g-.055*Math.pow(x/X1,2),x])}return [...R,...R.slice(1,-1).reverse().map(p=>[p[0],-p[1]])]}})();
+    poly('#0b0c0e','plastic',scr(.024));poly('#0e1418','glass',scr(0));
     poly('#0b0c0e','plastic',[[gR[0]+.03,-.62],[gR[0]+.03,.62],[gR[1]-.05,.74],[gR[1]-.05,-.74]]);poly('#0e1418','glass',[[gR[0],-.57],[gR[0],.57],[gR[1],.68],[gR[1],-.68]]);
     for(let i=1;i<7;i++){const z=mix(gR[0],gR[1],i/7);line([[z,-.55],[z,.55]],.004,'#2a2a2a','glass')}
-    if(rally){poly('#16181c','decal',(sal?[[.46,-.70],[.46,.70],[.17,.63],[.285,0],[.17,-.63]]:[[.36,-.68],[.36,.68],[.16,.63],[.18,0],[.16,-.63]]));
-      const w=UV.T([0,0,sal?.375:.255]),keep=T;T=[1,0,0,1,0,0];both('#ffffff','decal',c=>{c.save();c.translate(w[0],w[1]);c.rotate(Math.PI/2);c.font='italic 900 34px "Barlow Condensed",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('LOOSE SURFACE',0,0);c.restore()});T=keep}
+    if(rally){poly('#16181c','decal',scr(0,W0[5]+.185,W0[5],.055));
+      const w=UV.T([0,0,W0[5]+.092]),keep=T;T=[1,0,0,1,0,0];both('#ffffff','decal',c=>{c.save();c.translate(w[0],w[1]);c.rotate(Math.PI/2);c.font='italic 900 34px "Barlow Condensed",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('LOOSE SURFACE',0,0);c.restore()});T=keep}
     line([[W0[0]-.01,-.1],[W0[2]-.06,-.62]],.012);line([[W0[0]-.03,.45],[W0[1]-.10,-.02]],.012);
     line([[1.05,-.74],[1.02,0],[1.05,.74]],.012);if(k3)two(s=>line([[1.05,s*.74],[1.55,s*.728],[1.82,s*.700],[1.95,s*.668],[2.03,s*.648],[2.10,s*.640]],.007));else two(s=>line(D.tail?[[1.05,s*.74],[1.7,s*.72],[1.95,s*.665],[2.12,s*.640]]:[[1.05,s*.74],[1.7,s*.72],[2.0,s*.63],[2.06,0]],.007));
     if(k3){two(s=>{poly('#0a0a0b','plastic',[[1.542,s*.044],[1.538,s*.378],[1.318,s*.398],[1.318,s*.044]]);line([[1.548,s*.040],[1.544,s*.384]],.005,'rgba(5,0,2,.4)','paint');line([[2.0,s*.355],[1.55,s*.430],[1.04,s*.550]],.010,HI,'paint')});poly('#0a0a0b','plastic',[[1.27,-.44],[1.25,-.555],[1.155,-.585],[1.165,-.455]]);for(let i=0;i<6;i++)line([[1.25-i*.016,-.455],[1.24-i*.016,-.57]],.003,'#3a3d41','metal');two(s=>circ('#0c0c0d','plastic',1.075,s*.30,.012));line([[-1.62,-.66],[-1.59,0],[-1.62,.66]],.007);two(s=>line([[-1.62,s*.66],[-2.10,s*.62]],.007))}
@@ -1893,14 +1900,15 @@ function dragStep(dt){
 }
 // past the finish the car is still yours: brake for the left turn, or don't. VT: the quickest it will go round
 const VT=11.3,WALL=928.6;
-function runOff(c,dt,thr){const v0=c.v,X=c.x-DG.c0[0],B=inp.shift&&DG.rel||inp.brake;let v=c.v;if(!inp.shift)DG.rel=1; // a finger still on Shift is not a stab at the brakes
+function runOff(c,dt,thr){const v0=c.v,X=c.x-DG.c0[0],B=inp.shift&&DG.rel||inp.brake;if(!(thr>0)&&c.vp!=null)c.v=Math.min(c.v,c.vp);let v=c.v;if(!inp.shift)DG.rel=1;if(thr>0)DG.held=0; // foot off the gas the clutch is in: idling must not push against the brakes
+  // a finger still on Shift is not a stab at the brakes
   if(DG.hit){c.v=c.wh=0;c.x-=DG.cb*dt;DG.cb*=1-Math.min(1,dt*3.2);DG.cy=mix(DG.cy||0,DG.cs,Math.min(1,dt*4));c.hd=0;c.bk=0;if(!DG.fin&&DG.t>DG.hit+1.9)DG.fin=DG.t;return}
-  if(DG.turn){v=X>X1+45?c.v-2.4*dt:c.v>6.5?c.v-3*dt:6.5;v=Math.max(0,v);if(!DG.fin&&X>X1+9)DG.fin=DG.t}
-  else{if(B)v=c.v-9*dt;else if(!(thr>0))v=DG.miss?c.v-2*dt:c.v<10?Math.min(10,c.v+3*dt):c.v-.5*dt;v=Math.max(0,v);
+  if(DG.turn){v=B?c.v-9*dt:DG.held?0:X>X1+45?c.v-2.4*dt:c.v>6.5?c.v-3*dt:Math.min(6.5,c.v+3*dt);v=Math.max(0,v);if(B&&v<.05)DG.held=1;DG.still=v<.15?(DG.still||0)+dt:0;if(!DG.fin&&(X>X1+9||DG.still>1.2))DG.fin=DG.t}
+  else{if(B)v=c.v-9*dt;else if(!(thr>0))v=DG.held?0:DG.miss?c.v-2*dt:c.v<10?Math.min(10,c.v+3*dt):c.v-.5*dt;v=Math.max(0,v);if(B&&v<.05)DG.held=1; // stopped stays stopped until you give it gas
     if(!DG.miss&&X>=XT-.5){if(v<=VT)DG.turn=1;else{DG.miss=1;DG.mv=v;big('Missed the turn',1500,'sm')}}
     if(DG.miss&&X>=WALL&&v>0){c.v=v;c.wh=0;DG.hit=DG.t;DG.hv=v;crash(v);DG.cb=Math.min(5,.6+v*.07);DG.cs=(Math.random()<.5?-1:1)*Math.min(.9,v*.016);c.v=0;return}
     DG.still=v<.15?(DG.still||0)+dt:0;if(!DG.fin&&(DG.miss?DG.still>.8:DG.still>2.2))DG.fin=DG.t}
-  c.bk=B&&v0>.3||DG.turn&&v0-v>1.2*dt;c.hd=Math.max(0,(v0-v)/dt);if(B||DG.turn||!(thr>0))c.wh=v;c.v=v}
+  c.bk=B||DG.held||DG.turn&&v0-v>1.2*dt;c.hd=Math.max(0,(v0-v)/dt);if(B||DG.turn||!(thr>0))c.wh=v;c.v=c.vp=v}
 function crash(v){const f=[Math.sin(me.yaw),Math.cos(me.yaw)],q=()=>Math.random()-.5;me.vx=f[0]*v;me.vz=f[1]*v;for(let i=0;i<Math.min(5,Math.ceil(v/8));i++){me.dt=-9;dent(v,f[0]*.96+(i%2?-.28:.28)*f[1],f[1]*.96-(i%2?-.28:.28)*f[0])}
   sound.thud(Math.min(1.2,.35+v*.03));if(v>12)setTimeout(()=>sound.thud(.6),130);camShake=Math.min(1,.15+v*.03);
   const n=Math.min(46,10+v|0);for(let i=0;i<n;i++)puff(me.x+f[0]*2.3+q()*3,me.y+.3+Math.random()*.7,me.z+f[1]*2.3+q()*1,q()*7,1.5+Math.random()*Math.min(9,v*.2),f[1]*v*(.05+Math.random()*.22)+q()*3,.10+Math.random()*.16,0,1+Math.random()*.7,[.02,.02,.022],.96);
@@ -2652,7 +2660,7 @@ function lbList(r){const list=$('lbl');list.textContent='';if(!r.rows.length){co
   const o=document.createElement('ol');r.rows.forEach((x,i)=>{const l=document.createElement('li'),e=(t,v)=>{const n=document.createElement(t);n.textContent=v;l.append(n)};if(x.me)l.className='me';if(i&&x.me&&i>=50)l.className+=' gap';e('i',x.r);e('b',x.n);e('span',LBC[x.c]||'');e('u',lbMs(r.s,x.t));o.append(l)});list.append(o)}
 const lbStep=d=>{const i=STAGES.indexOf(lbStage());LB.s=STAGES[(i+d+STAGES.length)%STAGES.length].id;lbShow()};
 const LBE={name:'That name can’t be used. Try another, 2 to 12 letters or numbers.',taken:'Someone already has that name. Try adding a number or an initial.'};
-function lbForm(t){const L=save.lb;$('nkm').textContent=t||(L?'Change the name shown with your times.':'What’s your name? Your best times go on the leaderboard for everyone to see. A nickname is best.');$('nki').value=L?L.n:'';$('nkl').hidden=!L||!!L.w;$('nkl').textContent='Remove me';delete $('nkl').dataset.sure;$('nkx').textContent=L?'Cancel':'Not now';$('nkg').textContent=L?'Save':'Done';$('nick').hidden=false;if(matchMedia('(pointer:fine)').matches)$('nki').focus()}
+function lbForm(t){const L=save.lb;$('nkm').textContent=t||(L?'Change the name shown with your times.':'What’s your name? It goes on the leaderboard with your best times, for everyone to see.');$('nki').value=L?L.n:'';$('nkl').hidden=!L||!!L.w;$('nkl').textContent='Remove me';delete $('nkl').dataset.sure;$('nkx').textContent=L?'Cancel':'Not now';$('nkg').textContent=L?'Save':'Done';$('nick').hidden=false;if(matchMedia('(pointer:fine)').matches)$('nki').focus()}
 // ask once, on the menu, after any other sheet has gone. also when a name saved without signal turns out to be taken
 function lbAsk(){clearTimeout(LB.t);LB.t=setTimeout(()=>{if(!LB.on||!LB.bad&&(save.lb||save.lbOff))return;if(document.body.dataset.v!=='menu'||!$('load').hidden||$('a2s')||$('a2c')&&!Object.keys(save.best).length||!$('ask').hidden||!$('nick').hidden){lbAsk();return}lbForm(LBE[LB.bad]);LB.bad=null},700)}
 const lbShut=()=>{$('nick').hidden=true;$('nki').blur();window.scrollTo(0,0)};
