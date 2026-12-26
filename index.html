@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="3eba6cc213";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="a735f647a9";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1463,6 +1463,7 @@ function dragIdeal(id,tu,k=1,rev=4700){const c=dragCar(id,tu,k);for(let i=0;i<(c
 /* -- end physics */
 const DR=()=>save.mode===3,STRIP=STAGES.findIndex(s=>s.strip),stageI=()=>DR()?STRIP:save.stage,skyI=()=>DR()?(save.dnight?2:0):save.sky;
 const DBIG=()=>save.car==='evo65'&&save.big!==0,dId=id=>DBIG()?id+'x':id,dRec=()=>'ruapuna'+CAR().rec+(DBIG()?'+736':'')+(save.dnight?'@2':'');
+const AMB=.4; // green comes this long after the last amber, and reaction counts from the amber: any quicker is a red light
 const MATE=()=>CARS.find(c=>c!==CAR())||CARS[1],LANE=3.45;
 const DLEV=[['Solo'],['Easy',.75,.42,.10],['Normal',.32,.26,.07],['Hard',.04,.13,.04]]; // how far off your car's best, usual reaction, how much it varies
 let DG=null,looks={};
@@ -1489,7 +1490,7 @@ function dragStep(dt){
   let up=false;if(mode==='race'||mode==='count'){if(tap&&DG.ph>0){if(!q.go){q.go=true;DG.went=DG.t}else up=true}}
   if(DG.ph===0){const k=x=>x<1?x*x*(3-2*x):1;[q,DG.him].forEach((c,i)=>{if(!c)return;const u=clamp((DG.t-.3-i*.55)/2.7,0,1);c.x=-7*(1-k(u*.985+.015*(u>=1?1:0)));c.v=u<1&&u>0?(k(Math.min(1,u+.01))-k(u))*7/.027:0;c.wh=c.v});
     if(DG.t>3.7){q.x=0;if(DG.him)DG.him.x=0;DG.ph=1;DG.at=DG.t+.9+Math.random()*1.1;mode='race'}}
-  if(DG.ph===1&&DG.t>=DG.at){DG.ph=2;DG.green=DG.at+2;DG.n=0}
+  if(DG.ph===1&&DG.t>=DG.at){DG.ph=2;DG.green=DG.at+1+AMB;DG.n=0}
   if(DG.ph===2){const n=Math.floor((DG.t-DG.at)/.5)+1;if(n>DG.n&&n<4){DG.n=n;sound.beep(440,.10)}if(DG.t>=DG.green){DG.ph=3;DG.n=4;sound.beep(880,.28)}}
   // you
   const hold=save.auto&&!q.go?(q.S.lc||q.w*RPM<(q.S.win[0]+q.S.win[1])/2?1:0):I.gas,thr=mode==='done'?0:hold;
@@ -1497,7 +1498,7 @@ function dragStep(dt){
   else q.w+=((850+thr*4200)/RPM-q.w)*Math.min(1,dt*6);
   // the other lane
   const h=DG.him;if(h&&DG.ph>0){const home=h.sp.length>4;if(!h.go&&DG.ph>=2&&DG.t>=DG.green+h.rt-.24)h.go=true;dragPhys(h,dt,home?0:h.go?1:h.w*RPM<h.rev?1:0,h.go&&!home&&h.lk&&h.w*RPM>h.up)}
-  [q,h].forEach((c,i)=>{if(!c)return;if(DG.rt[i]===null&&c.x>=.30){DG.rt[i]=DG.ph>=3?DG.t-DG.green:DG.ph===2?DG.t-DG.green:-9;if(DG.rt[i]<0){DG.foul[i]=1;if(!i){big('Red light',1500,'sm');sound.beep(220,.5)}}else if(!i)big('Reaction '+DG.rt[0].toFixed(3),1500,'sm')}
+  [q,h].forEach((c,i)=>{if(!c)return;if(DG.rt[i]===null&&c.x>=.30){DG.rt[i]=DG.ph>=2?DG.t-DG.green+AMB:-9;if(DG.rt[i]<AMB){DG.foul[i]=1;if(!i){big(DG.rt[0]>0?'Red light '+DG.rt[0].toFixed(3):'Red light',1800,'sm');sound.beep(220,.5)}}else if(!i)big('Reaction '+DG.rt[0].toFixed(3),1500,'sm')}
     if(c.sp.length>4||mode==='done'&&!i)c.v=Math.max(0,c.v-(c.v>1?7.2:1.5)*dt),c.wh=c.v; // brakes on past the line
     if(c.sp.length>4&&c.g>0&&c.w*RPM<2600&&!c.sh){c.g--}});
   if(DG.foul[0]&&DG.ph<3){DG.ph=3;DG.green=Math.max(DG.green||0,DG.t);DG.n=5}
@@ -1517,12 +1518,12 @@ function dragStep(dt){
 const dKey=()=>recKey(),KMH=v=>Math.round(v*10)/10;
 function dragEnd(){const q=DG.me;mode='done';endT=T;const ok=!DG.foul[0],b=save.best[dKey()];DG.nb=ok&&(!b||q.sp[4]<b);if(ok){const o=save.slip=save.slip||{};if(DG.nb){save.best[dKey()]=q.sp[4];o[dKey()]={rt:DG.rt[0],sp:q.sp,v8:q.kph8,v:q.kph}}store();if(DG.nb||!ghost){gT=q.sp[4];try{localStorage.removeItem(gKey())}catch(e){}keepGhost()}}
   big(q.sp[4].toFixed(3),0);sound.beep(980,.12);sound.beep(1310,.3,.13);DG.w8=0;const wait=()=>{const h=DG&&DG.him;if(mode!=='done')return;if(h&&h.sp.length<5&&DG.w8++<12){setTimeout(wait,400);return}dragResults()};setTimeout(wait,3000)}
-function dragResults(){if(mode!=='done')return;big('');show('res');const q=DG.me,h=DG.him,F=DG.foul,n3=v=>v==null?'':v.toFixed(3),done=q.sp.length>4,hd=h&&h.sp.length>4,name=MATE().name;
+function dragResults(){if(mode!=='done')return;big('');show('res');const q=DG.me,h=DG.him,F=DG.foul,n3=v=>v==null?'':v.toFixed(3),rr=i=>F[i]?(DG.rt[i]>0?n3(DG.rt[i])+' red':'Red'):n3(DG.rt[i]),done=q.sp.length>4,hd=h&&h.sp.length>4,name=MATE().name;
   const mt=done?DG.rt[0]+q.sp[4]:99,ht=hd?DG.rt[1]+h.sp[4]:99,win=h?F[0]&&!F[1]?false:F[1]&&!F[0]?true:mt<ht:null,gap=Math.abs(mt-ht);
-  $('rh').textContent=!done?'No time':F[0]?'Red light':h?(F[1]?name+' red-lit. You win':(win?'You win':'Beaten')+(hd&&done?' by '+gap.toFixed(3):'')):q.sp[4].toFixed(3)+' s';
+  $('rh').textContent=!done?'No time':F[0]?'Disqualified':h?(F[1]?name+' disqualified. You win':(win?'You win':'Beaten')+(hd&&done?' by '+gap.toFixed(3):'')):q.sp[4].toFixed(3)+' s';
   const row=(a,b,c,k='')=>`<tr${k?` class="${k}"`:''}><td>${a}</td><td>${b}</td>${h?`<td>${c}</td>`:''}</tr>`,k=v=>v?Math.round(v)+' km/h':'';
-  const B=save.best[dKey()],tip=!done?(DG.out&&!q.go?'Tap Launch when the last amber lights.':'Hold the gas all the way and shift up when the bar turns green.'):F[0]?'You left before green. Go as the last amber lights, not before.':q.spin>(q.S.lc&&!q.tu.drag?3:.35)?'Too much wheelspin off the line. Launch with fewer revs, or lift for a moment.':q.bog>.35?'It bogged off the line. Launch with the revs in the green.':q.late>1?'You hit the rev limiter. Shift a little sooner.':q.early>1?'You shifted early. Hold each gear until the bar turns green.':DG.rt[0]>.35?'Good run, slow reaction. Go as the last amber lights.':DG.nb?'New best. Clean run.':'Clean run.';
-  $('rt').className='slip';$('rt').innerHTML=!done&&!hd?`<tr class="un"><td>${tip}</td></tr>`:(h?row('','You',name,'hd'):'')+row('Reaction',F[0]?'Red':n3(DG.rt[0]),h?(F[1]?'Red':n3(DG.rt[1])):'')+SPL.filter((_,i)=>i!==1&&i!==3).map((s,i)=>row(s[0],n3(q.sp[i*2]),h?n3(h.sp[i*2]):'',i===2?'me':'')+(i===1?row('',k(q.kph8),h?k(h.kph8):'','sm'):'')).join('')+row('Speed',k(q.kph),h?k(h.kph):'')+(B?`<tr><td>Best</td><td>${n3(B)}</td>${h?'<td></td>':''}</tr>`:'')+`<tr class="un"><td colspan="3">${tip}</td></tr>`;
+  const B=save.best[dKey()],tip=!done?(DG.out&&!q.go?'Tap Launch when the last amber lights.':'Hold the gas all the way and shift up when the bar turns green.'):F[0]?'Red light: a reaction under 0.400 is an automatic disqualification. Go as the last amber lights, not before.':q.spin>(q.S.lc&&!q.tu.drag?3:.35)?'Too much wheelspin off the line. Launch with fewer revs, or lift for a moment.':q.bog>.35?'It bogged off the line. Launch with the revs in the green.':q.late>1?'You hit the rev limiter. Shift a little sooner.':q.early>1?'You shifted early. Hold each gear until the bar turns green.':DG.rt[0]>.75?'Good run, slow reaction. Go as the last amber lights.':DG.nb?'New best. Clean run.':'Clean run.';
+  $('rt').className='slip';$('rt').innerHTML=!done&&!hd?`<tr class="un"><td>${tip}</td></tr>`:(h?row('','You',name,'hd'):'')+row('Reaction',rr(0),h?rr(1):'')+SPL.filter((_,i)=>i!==1&&i!==3).map((s,i)=>row(s[0],n3(q.sp[i*2]),h?n3(h.sp[i*2]):'',i===2?'me':'')+(i===1?row('',k(q.kph8),h?k(h.kph8):'','sm'):'')).join('')+row('Speed',k(q.kph),h?k(h.kph):'')+(B?`<tr><td>Best</td><td>${n3(B)}</td>${h?'<td></td>':''}</tr>`:'')+`<tr class="un"><td colspan="3">${tip}</td></tr>`;
   $('next').hidden=true;$('again').hidden=false;$('again').textContent='Run again'}
 // start lights: on the pole between the lanes, and the same set drawn on the screen
 const TREE=[2.42,2.24,1.98,1.70,1.42,1.12,.84];
