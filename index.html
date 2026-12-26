@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="5fdd6226d2";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="b480fd9204";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -547,8 +547,8 @@ const EVO3={L:2.155,W:.835,round:7,flare:.014,wing:3,tum:.33,cab:.77,wz:[1.35,-1
   win:[[[.700,.895],[.435,1.060],[.258,1.190],[.135,1.242],[-.02,1.266],[-.155,1.274],[-.155,.918]],[[-.245,.922],[-.245,1.278],[-.53,1.270],[-.73,1.246],[-.84,1.200],[-.945,1.126],[-1.05,1.032],[-1.12,.945]]]};
 // Evo 1 race car: the Evo 3's shell with pumped guards, its own nose and a bare boot
 // its guards, from a close-up: a straight ramp from the bonnet edge out to the arch, widest right at the lip, running on into the bumper but tucking in quickly before the door
-function pump(w,k,z,y,v){const f=w>0,dz=z-w,u=(y-.302)/.354,ax=.354*Math.sqrt(Math.max(y>.302?.40:0,1-u*u)),d=Math.max(0,Math.abs(dz)-ax),door=f?dz<0:dz>0,out=door?1-sstep(.015,f?.20:.27,d):1-sstep(.06,f?.52:.56,d);
-  return k*out*(1-sstep(f?1.70:1.62,1.940,Math.abs(z)))*Math.pow(clamp((1-v)/(f?.27:.36),0,1),.92)*mix(.80,1,sstep(.15,.36,y))}
+function pump(w,k,z,y,v){const f=w>0,dz=z-w,ax=.354*(1-.34*sstep(.302,.80,y)),d=Math.max(0,Math.abs(dz)-ax),door=f?dz<0:dz>0,out=door?1-sstep(.0,f?.21:.40,d):1-sstep(.06,f?.52:.56,d),h=clamp((1-v)/(f?.30:.46),0,1);
+  return k*out*(1-sstep(f?1.70:1.62,1.940,Math.abs(z)))*(1-Math.pow(1-h,1.45))*mix(.84,1,sstep(.15,.36,y))} // one sweep each way: a second curve anywhere shows up as a second bulge
 const EVO1={...EVO3,e1:1,fl:[.148,.142],well:[.302,.354]};
 const HATCH={L:2.0,W:.86,edge:[[2.1,.70],[1.8,.80],[1.0,.92],[.6,.95],[-1.2,.98],[-2.1,.99]],
   roof:[[1.16,.89],[1.0,.96],[.6,1.17],[.25,1.35],[.0,1.41],[-.4,1.43],[-1.2,1.41],[-1.62,1.35],[-1.82,1.15],[-1.93,.97]],zA:1.16,zD:-1.93,glassR:[-1.64,-1.9],
