@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="976b3bc4bd";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="300d878bb3";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -818,7 +818,7 @@ function carBody(D,wing,q=0){
   // big round exhaust, right-hand side
   for(const [x,R] of D.c33?[[.36,1.02]]:D.e1?[[.50,1.12]]:D.wing===3?[[.44,.70],[.55,.70]]:[[D.tail?-.55:-.52,D.tail?1.32:1]]){const y=D.c33?.232:.275-(R<1?.035:0),zb=-L+(D.tail?.005:.045),c=(r,z,g,sw,r2,z2,ref)=>m.grid(g,ref,swUV(sw),24,1,(u,v)=>{const a=u*Math.PI*2,q=mix(r,r2,v);return [x+Math.cos(a)*q*(D.tail?1.28:1),y+Math.sin(a)*q,mix(z,z2,v)]});
     c(.062*R,zb,'x1'+x,'chrome',.058*R,-L+.2,[x,y,-L]);c(.062*R,zb,'x2'+x,D.tail?'metal':'chrome',(D.tail?.047:.052)*R,zb+(D.tail?.05:0),[x,y,0]);c((D.tail?.0475:.052)*R,zb+(D.tail?.012:.004),'x3'+x,'plastic',D.tail?.03:0,zb+(D.tail?.10:.03),[x,y,0]);if(D.tail)c(.032,zb+.09,'x4'+x,'tyre',0,zb+.10,[x,y,-L])}
-  if(D.e1&&q<=0)m.box('stop',-.11,.11,.985,1.010,-1.42,-1.40);else if(D.wing===3)tallWing(m,edge,q);else if(D.c33)c33Lip(m,edge,q);else if(wing)rearWing(m,edge,q);
+  if(D.e1)m.box('stop',-.11,.11,.985,1.010,-1.42,-1.40);else if(D.wing===3)tallWing(m,edge,q);else if(D.c33)c33Lip(m,edge,q);else if(wing)rearWing(m,edge,q);
   else m.hex('paint',[[-.60,1.36,-1.58],[.60,1.36,-1.58],[.58,1.36,-1.86],[-.58,1.36,-1.86],[-.60,1.41,-1.58],[.60,1.41,-1.58],[.58,1.395,-1.86],[-.58,1.395,-1.86]]);
   return m.build();
 }
@@ -1215,8 +1215,8 @@ function c33Skin(m,{W,L,n,edge,pt,wAt,lAt,xc,zc}){
 }
 const C33LOW={'#e9e5d6':'#9c8d72'}; // colours that come with a second one below the rubbing strip
 const y33=y=>(y-.600)/.135;
-// boot spoiler: a broad blade standing on two rounded ends, off the white car. the plain factory boot has none, so it only appears once you ask for more wing
-function c33Lip(m,edge,q){if(q<=0)return;const H=.034+q*.022,pw=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e),yb=x=>edge(-2.05)+.030*(1-x*x/.64);
+// boot spoiler: a broad blade standing on two rounded ends, off the white car. the plain factory boot has none, so it only appears with Wing right up, never from a one-tap setup
+function c33Lip(m,edge,q){if(q<2)return;const H=.034+q*.022,pw=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e),yb=x=>edge(-2.05)+.030*(1-x*x/.64);
   m.tube('wl',swUV('paint'),40,18,(p,t)=>{const u=p*2-1,a=t*Math.PI*2,c=pw(Math.cos(a),.7),s=pw(Math.sin(a),.7),g=Math.sqrt(Math.max(0,1-Math.pow(Math.abs(u),18))),e=sstep(.80,1,Math.abs(u));
     return [u*.755,mix(yb(0)+H,yb(.75)+H*.62,e)+(1-c)*.008+s*mix(.016,.006,(c+1)/2)*g,-2.105+c*.090*g+.030*u*u]});
   for(const s of [1,-1])m.grid('we'+s,[s*.70,yb(.7),-2.09],swUV('paint'),24,4,(t,v)=>{const a=t*Math.PI*2,k=mix(1.12,.92,v);return [s*.700+pw(Math.sin(a),.6)*.042*k,mix(yb(.7)-.012,yb(.7)+H*.80,v),-2.080+pw(Math.cos(a),.6)*.082*k]})}
