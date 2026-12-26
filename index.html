@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="ba19d18e3c";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="44392f097c";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -505,7 +505,7 @@ const S=340,SK=790,AT=2048;
 const UV={L:p=>[(2.25-p[2])*S,(1.45-p[1])*S],R:p=>[(p[2]+2.25)*S,452+(1.45-p[1])*S],T:p=>[(2.25-p[2])*S,906+(p[0]+.95)*S],
   F:p=>[(p[0]+.95)*S,1556+(1.1-p[1])*S],B:p=>[650+(.95-p[0])*S,1556+(1.1-p[1])*S],
   K:p=>[1534+(1.07-p[1])*SK,8+(p[0]+.95)*SK]};
-const SW={paint:0,plastic:1,tyre:2,rim:3,metal:4,caliper:5,glass:6,chrome:7,lamp:8,flap:9,blue:10,stop:11,white:12,steel:13,wall:14};
+const SW={paint:0,plastic:1,tyre:2,rim:3,metal:4,caliper:5,glass:6,chrome:7,lamp:8,flap:9,blue:10,stop:11,white:12,steel:13,wall:14,suit:15};
 const swUV=k=>()=>[SW[k]*64+32,1970];
 function curve(tab,z){if(z>=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++)if(z>=tab[i][0]){const a=tab[i-1],b=tab[i];return mix(b[1],a[1],(z-b[0])/(a[0]-b[0]))}return tab[tab.length-1][1]}
 class Mesh{
@@ -769,9 +769,20 @@ function carInside(D){const m=new Mesh(),h=Math.max(...D.roof.map(r=>r[1]))-1.40
     m.hex('plastic',[[x-.25,.62,-.46],[x+.25,.62,-.46],[x+.24,.62,-.34],[x-.24,.62,-.34],[x-.23,1.02+h,-.62],[x+.23,1.02+h,-.62],[x+.22,1.02+h,-.53],[x-.22,1.02+h,-.53]]);
     m.hex('caliper',[[x-.13,.66,-.475],[x+.13,.66,-.475],[x+.13,.66,-.46],[x-.13,.66,-.46],[x-.12,1.0+h,-.632],[x+.12,1.0+h,-.632],[x+.12,1.0+h,-.61],[x-.12,1.0+h,-.61]]);
     m.hex('plastic',[[x-.13,1.0+h,-.60],[x+.13,1.0+h,-.60],[x+.13,1.0+h,-.53],[x-.13,1.0+h,-.53],[x-.10,1.18+h,-.65],[x+.10,1.18+h,-.65],[x+.10,1.18+h,-.59],[x-.10,1.18+h,-.59]]);
-    // crew: race suit, helmet, visor. the driver sits on the right
-    const c=s<0?'blue':'white',y=1.155+h,z=-.36;ball(x,.86+h*.5,-.34,.185,.22,.12,c);bar([[x-.12,1.0+h,-.40],[x+.12,1.0+h,-.40]],.065,c);ball(x,y,z,.118,.130,.138,s<0?'white':'caliper',18);ball(x,y+.012,z+.030,.106,.052,.118,'glass',16);
-    if(s<0)for(const k of [1,-1])bar([[x+k*.19,.99+h,-.36],[x+k*.21,.80+h,-.12],[x+k*.12,.89+h,.24]],.042,c);else{bar([[x-.18,.97+h,-.36],[x-.17,.76+h,-.14],[x-.05,.80+h,.02]],.042,c);bar([[x+.18,.97+h,-.36],[x+.17,.76+h,-.14],[x+.05,.80+h,.02]],.042,c);m.hex('white',[[x-.12,.80+h,.0],[x+.12,.80+h,.0],[x+.12,.81+h,.02],[x-.12,.81+h,.02],[x-.12,.93+h,.10],[x+.12,.93+h,.10],[x+.12,.94+h,.12],[x-.12,.94+h,.12]])}
+    // crew: race suit with shoulders, belts, neck brace, and a rally helmet with an eye port, chin bar and peak. the driver sits on the right
+    const drv=s<0,hc=drv?'white':'caliper',sc=drv?'caliper':'white',Y=y=>y+h,ln=(a,n,t)=>{const f=clamp(t*(n-1),0,n-1.001),i=Math.floor(f);return a[i]+(a[i+1]-a[i])*(f-i)};
+    const TY=[.66,.76,.87,.95,.995,1.02,1.09],TZ=[-.21,-.25,-.32,-.37,-.385,-.39,-.375],TW=[.165,.158,.185,.205,.165,.075,.055],TD=[.115,.10,.112,.10,.085,.06,.055];
+    m.tube('to'+s,swUV('suit'),20,18,(a,t)=>{const q=a*Math.PI*2,c=Math.cos(q),e=Math.sin(q);return [x+Math.sign(c)*Math.pow(Math.abs(c),.8)*ln(TW,7,t),Y(ln(TY,7,t)),ln(TZ,7,t)+Math.sign(e)*Math.pow(Math.abs(e),.8)*ln(TD,7,t)]});
+    ball(x,Y(1.035),-.395,.098,.034,.082,'plastic');
+    for(const k of [1,-1]){bar([[x+k*.088,Y(1.0),-.335],[x+k*.080,Y(.94),-.262],[x+k*.060,Y(.86),-.205],[x+k*.030,Y(.75),-.142]],.019,'caliper');
+      const P=[[x+k*.185,Y(.945),-.37],[x+k*.225,Y(.79),-.17],drv?[x+k*.158,Y(.872),.255]:[x+k*.125,Y(.855),.035]];ball(...P[0],.062,.062,.062,'suit',10);ball(...P[1],.047,.047,.047,'suit',10);bar(P.slice(0,2),.047,'suit');bar(P.slice(1),.039,'suit');ball(...P[2],.034,.043,.040,'plastic',10);
+      bar([[x+k*.085,Y(.68),-.14],[x+k*.115,Y(.73),.16],[x+k*.11,Y(.62),.42]],.070,'suit')}
+    if(!drv)m.hex('white',[[x-.11,Y(.80),.0],[x+.11,Y(.80),.0],[x+.11,Y(.81),.02],[x-.11,Y(.81),.02],[x-.11,Y(.93),.10],[x+.11,Y(.93),.10],[x+.11,Y(.94),.12],[x-.11,Y(.94),.12]]);
+    {const C=[x,Y(1.165),-.345],R=Math.PI/180,E=(a,e,k=1)=>{const w=e<0?Math.pow(Math.cos(e),.5):Math.cos(e);return [C[0]+Math.sin(a)*w*.110*k,C[1]+Math.sin(e)*.124*k,C[2]+Math.cos(a)*w*.134*k]},G=(n,c,a,e0,e1,k)=>m.grid(n+s,C,swUV(c),14,4,(u,v)=>{const A=mix(-a,a,u)*R,q=typeof k==='function'?k(A,v):k;return E(A,mix(e0,e1,v)*R,q)}),ch=A=>1.005+.12*Math.max(0,Math.cos(A*1.15));
+      m.tube('hs'+s,swUV(hc),22,14,(a,t)=>E(a*Math.PI*2,mix(90,-58,t)*R));G('hf','plastic',74,-17,27,1.008);G('hv','glass',66,-12,22,1.022);
+      G('hc',hc,80,-56,-17,ch);G('hl','plastic',80,-17,-17,(A,v)=>mix(ch(A),1,v));G('hb','plastic',22,-42,-28,A=>ch(A)+.006);
+      const T=(o,t,k)=>[C[0]+o,C[1]+Math.sin(t)*.124*k,C[2]+Math.cos(t)*.134*k];m.grid('ht'+s,C,swUV(sc),2,16,(u,v)=>T((u-.5)*.052,mix(30,186,v)*R,1.012));
+      const p0=E(-50*R,30*R,1.0),p1=E(50*R,30*R,1.0),z=C[2]+.168,y=C[1]+.058;m.hex(sc,[p0,p1,[C[0]+.060,y,z],[C[0]-.060,y,z],[p0[0],p0[1]+.010,p0[2]],[p1[0],p1[1]+.010,p1[2]],[C[0]+.060,y+.007,z],[C[0]-.060,y+.007,z]])}
     // cage
     bar([[s*.62,.62,-.72],[s*.63,.95+h,-.72],[s*.53,1.315+h,-.70],[0,1.335+h,-.70]]);bar([[s*.53,1.315+h,-.70],[s*.50,1.29+h,.08],[s*.62,.93+h,.70],[s*.64,.62,.74]]);bar([[s*.50,1.29+h,-.72],[s*.48,.98+h,-1.22]])}
   bar([[-.60,.92+h,-.72],[.51,1.30+h,-.71]]);bar([[-.50,1.285+h,.08],[.50,1.285+h,.08]]);
@@ -1027,7 +1038,7 @@ two(s=>line([[s*.672,1.03],[s*.660,.980],[s*.503,.712],[s*.452,.640],[s*.436,.62
   if(D.tail)[0,1].forEach(i=>{const x=1354+i*112,y=1612,ring=(col,R,mat='head')=>circ(col,mat,x,y,R);ring('#26282a',56);ring('#8d9598',49);
     if(i){ring('#c3c9ca',45);ring('#5d6466',40);ring('#e6eaea',37);ring('#4b5254',31);ring('#aeb7ba',29);ring('#d9dfe1',22);ring('#f6f9fa',13);poly('#ffffff','head',[[x-24,y-20],[x-8,y-30],[x-4,y-25],[x-20,y-14]])} // projector: rings round a clear bowl
     else{ring('#b9c0c2',45);for(let k=0;k<12;k++){const a=k*.5236;poly(k%2?'#7c8487':'#dfe4e5','head',[[x+Math.cos(a)*14,y+Math.sin(a)*14],[x+Math.cos(a)*43,y+Math.sin(a)*43],[x+Math.cos(a+.45)*43,y+Math.sin(a+.45)*43],[x+Math.cos(a+.45)*14,y+Math.sin(a+.45)*14]])}ring('#f3f5f5',15);ring('#8f979a',10);ring('#ffffff',6)}}); // reflector bowl with a bulb
-  [[BODY,'paint'],['#141517','plastic'],['#17181a','rubber'],[opt.rim||'#f2f2ee','decal'],['#3c4045','metal'],['#d0101c','decal'],['#0e1418','glass'],['#b9bec4','metal'],['#fff','head'],[opt.flap||'#c21420','rubber'],['#1d5fa0','decal'],['#a00a14','tail'],['#f3f3f0','decal'],['#74777b','metal'],['#232427','rubber']].forEach((a,i)=>rect(a[0],a[1],i*64,1906,64,130));
+  [[BODY,'paint'],['#141517','plastic'],['#17181a','rubber'],[opt.rim||'#f2f2ee','decal'],['#3c4045','metal'],['#d0101c','decal'],['#0e1418','glass'],['#b9bec4','metal'],['#fff','head'],[opt.flap||'#c21420','rubber'],['#1d5fa0','decal'],['#a00a14','tail'],['#f3f3f0','decal'],['#74777b','metal'],['#232427','rubber'],['#263767','rubber']].forEach((a,i)=>rect(a[0],a[1],i*64,1906,64,130));
   return cv.map(c=>texFrom(c));
 }
 /* real roads: (c) OpenStreetMap contributors, ODbL. real hills: Terrain Tiles (LINZ, USGS 3DEP and others) */
