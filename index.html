@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="b4724b0db9";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="18ee260399";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1891,7 +1891,7 @@ function dragStep(dt){
     follow(c,{s:c.s,i:p.i,lat:c.lat,y:p.y,bk:1,k:0},dt);c.prog=X;{const b=a.sp.length>4&&a.v>.6?clamp((a.hd||0)/9,0,1):0;c.dive=mix(c.dive||0,b*.034,Math.min(1,dt*7));c.pitch-=c.dive*Math.min(1,dt*14);if(b>.7&&a.v>24){c.slip=Math.max(c.slip,.13);if(!i)camShake=Math.max(camShake,.05)}if(X>XT&&X<X1&&!(c===me&&DG.miss))c.delta=.30}
     // smoke off the tyres while they spin, on the line and just after it
     if(w>4&&a.x<40&&Math.random()<dt*34*clamp(w/12,.2,1)){const o=Math.random()<.5?.74:-.74,z=Math.random()<.5?1.25:-1.2;puff(c.x+o,c.y+.15,c.z+z,c.vx*.2+(Math.random()-.5),.5+Math.random()*.7,c.vz*.2-1,.30,1.5,.9+Math.random()*.6,[.82,.82,.84],.20)}});
-  if(DG.fin&&!DG.shown&&DG.t>DG.fin+.5&&(!h||h.sp.length>4||DG.t>DG.fin+5)){DG.shown=1;dragResults()}
+  if(DG.fin&&!DG.shown&&DG.t>DG.fin+.35&&(!h||h.sp.length>4||DG.t>DG.fin+3)){DG.shown=1;dragResults()}
   if(q.et!==null&&mode==='race'){record(dt)}
   if(mode==='race'){
     if(q.sp.length>4)dragEnd();
@@ -1903,11 +1903,11 @@ const VT=11.3,WALL=928.6;
 function runOff(c,dt,thr){const v0=c.v,X=c.x-DG.c0[0],B=inp.shift&&DG.rel||inp.brake;if(!(thr>0)&&c.vp!=null)c.v=Math.min(c.v,c.vp);let v=c.v;if(!inp.shift)DG.rel=1;if(thr>0)DG.held=0; // foot off the gas the clutch is in: idling must not push against the brakes
   // a finger still on Shift is not a stab at the brakes
   if(DG.hit){c.v=c.wh=0;c.x-=DG.cb*dt;DG.cb*=1-Math.min(1,dt*3.2);DG.cy=mix(DG.cy||0,DG.cs,Math.min(1,dt*4));c.hd=0;c.bk=0;if(!DG.fin&&DG.t>DG.hit+1.9)DG.fin=DG.t;return}
-  if(DG.turn){v=B?c.v-9*dt:DG.held?0:X>X1+45?c.v-2.4*dt:c.v>6.5?c.v-3*dt:Math.min(6.5,c.v+3*dt);v=Math.max(0,v);if(B&&v<.05)DG.held=1;DG.still=v<.15?(DG.still||0)+dt:0;if(!DG.fin&&(X>X1+9||DG.still>1.2))DG.fin=DG.t}
+  if(DG.turn){v=B?c.v-9*dt:DG.held?0:X>X1+6?c.v-3.4*dt:c.v>6.5?c.v-3*dt:Math.min(6.5,c.v+3*dt);v=Math.max(0,v);if(v<.05)DG.held=1;DG.still=v<.15?(DG.still||0)+dt:0;if(!DG.fin&&DG.still>.25)DG.fin=DG.t} // round the corner and stopped: that is the end of the run
   else{if(B)v=c.v-9*dt;else if(!(thr>0))v=DG.held?0:DG.miss?c.v-2*dt:c.v<10?Math.min(10,c.v+3*dt):c.v-.5*dt;v=Math.max(0,v);if(B&&v<.05)DG.held=1; // stopped stays stopped until you give it gas
     if(!DG.miss&&X>=XT-.5){if(v<=VT)DG.turn=1;else{DG.miss=1;DG.mv=v;big('Missed the turn',1500,'sm')}}
     if(DG.miss&&X>=WALL&&v>0){c.v=v;c.wh=0;DG.hit=DG.t;DG.hv=v;crash(v);DG.cb=Math.min(5,.6+v*.07);DG.cs=(Math.random()<.5?-1:1)*Math.min(.9,v*.016);c.v=0;return}
-    DG.still=v<.15?(DG.still||0)+dt:0;if(!DG.fin&&(DG.miss?DG.still>.8:DG.still>2.2))DG.fin=DG.t}
+    DG.still=v<.15?(DG.still||0)+dt:0;if(!DG.fin&&(DG.miss?DG.still>.25:DG.still>1.2))DG.fin=DG.t}
   c.bk=B||DG.held||DG.turn&&v0-v>1.2*dt;c.hd=Math.max(0,(v0-v)/dt);if(B||DG.turn||!(thr>0))c.wh=v;c.v=c.vp=v}
 function crash(v){const f=[Math.sin(me.yaw),Math.cos(me.yaw)],q=()=>Math.random()-.5;me.vx=f[0]*v;me.vz=f[1]*v;for(let i=0;i<Math.min(5,Math.ceil(v/8));i++){me.dt=-9;dent(v,f[0]*.96+(i%2?-.28:.28)*f[1],f[1]*.96-(i%2?-.28:.28)*f[0])}
   sound.thud(Math.min(1.2,.35+v*.03));if(v>12)setTimeout(()=>sound.thud(.6),130);camShake=Math.min(1,.15+v*.03);
