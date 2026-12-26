@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="dceed5fa7b";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="02fb5ea98e";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1347,10 +1347,11 @@ const WHARF=(()=>{const V=[[230,0,12],[0,0,14],[0,-112,13],[110,-105.5,70],[152,
     const s=[x+p[0]*d,y+p[1]*d],e=[x+q[0]*d,y+q[1]*d];let a0=Math.atan2(s[1]-C[1],s[0]-C[0]),da=Math.atan2(e[1]-C[1],e[0]-C[0])-a0;da=Math.atan2(Math.sin(da),Math.cos(da));const k=Math.max(3,Math.round(Math.abs(da)*r/5));
     for(let j=0;j<=k;j++){const t=a0+da*j/k;P.push([C[0]+Math.cos(t)*r,C[1]+Math.sin(t)*r])}}
   const F=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.round(l/8));for(let j=0;j<k;j++)F.push([mix(a[0],b[0],j/k),mix(a[1],b[1],j/k)])}
-  let i0=0,bd=1e9;F.forEach((p,i)=>{const d=Math.hypot(p[0]-96,p[1]);if(d<bd){bd=d;i0=i}}); // start line half way down Sturdee Street
+  F.reverse(); // the stage runs anticlockwise: up Sturdee, along Wickliffe, down Ward, back along Halsey
+  let i0=0,bd=1e9;F.forEach((p,i)=>{const d=Math.hypot(p[0]-118,p[1]);if(d<bd){bd=d;i0=i}}); // start line half way down Sturdee Street
   return [...F.slice(i0),...F.slice(0,i0)].map(p=>[-p[1],p[0]])})();
 STAGES.splice(STAGES.findIndex(s=>s.strip),0,
- {id:'wharf',name:'Dunedin',note:'Otago wharf',city:1,hw:6,wide:2.6,laps:4,rv:.03,grip:15.2,tar:1,seed:83,base:0,freq:.004,berm:0,mesa:0,strata:.2,pts:WHARF,jumps:[],
+ {id:'dunedin',name:'Dunedin',note:'Otago wharf',city:1,hw:6,wide:2.6,laps:4,rv:.03,grip:15.2,tar:1,seed:83,base:0,freq:.004,berm:0,mesa:0,strata:.2,pts:WHARF,jumps:[],
   sun:[.50,.60,.52],sunC:[4.0,3.55,2.75],hor:[.76,.85,.93],zen:[.07,.25,.62],amb:[.44,.53,.68],gnd:[.27,.26,.23],fog:.0011,
   A:'#4b4b49',B:'#66645e',rock:'#77736a',r1:'#3c3d3f',r2:'#5c5b58',hill:[.13,.21,.10],hillH:[.17,.10],cloud:.56,wet:0,grade:{sat:1,lo:[.97,1,1.03],hi:[1.03,1.01,.96],th:3.0,ray:1},dust:[.80,.79,.77],snow:0,props:'city'});
 // the overbridge road above Ward Street: u, v, height
@@ -1411,7 +1412,7 @@ function cityMesh(m,c){
       if(i)for(const s of [-1,-.35,.35,1]){const a=P[i-1],N=6;for(let j=0;j<N;j++){const y=t=>8.72-1.1*4*t*(1-t),o=al?[0,s]:[s,0],A=j/N,D=(j+1)/N,e=[a[0]+o[0],a[1]+o[1]],h=[u+o[0],v+o[1]],K=t=>[mix(e[0],h[0],t),mix(e[1],h[1],t)],X=K(A),Y=K(D);q(p3(X[0],y(A),X[1]),p3(Y[0],y(D),Y[1]),p3(Y[0],y(D)+.035,Y[1]),p3(X[0],y(A)+.035,X[1]),c('#1b1c1e'))}}})};
   run([[222,9.1],[186,9.1],[150,9.1],[112,9.1],[74,9.1],[36,9.1],[-9.4,9.3],[-46,9.3],[-84,9.3]]);run([[-9.3,-8.8],[-9.3,-38],[-9.3,-68],[-9.3,-98]]);run([[222,-60],[240,-24],[262,16],[290,60],[322,110]]);run([[-9,-122],[30,-137],[70,-140],[104,-146]]);
   // the overbridge and its grass banks, down to the kerb of Ward Street
-  const T=CITYT,N=T.N,edge=(u)=>{let b=-1e9,bi=0;for(let i=0;i<N;i++){const z=T.z[i],x=T.x[i];if(-x<-60&&Math.abs(z-u)<2.2){const e=Math.abs(z-u);if(-e>b){b=-e;bi=i}}}const o=9.0;return [T.z[bi]-T.tx[bi]*o*1,T.x[bi]+T.tz[bi]*o]}; // outside of a right-hand lap is the left
+  const T=CITYT,N=T.N,edge=(u)=>{let b=-1e9,bi=0;for(let i=0;i<N;i++){const z=T.z[i],x=T.x[i];if(-x<-60&&Math.abs(z-u)<2.2){const e=Math.abs(z-u);if(-e>b){b=-e;bi=i}}}const o=9.0;return [T.z[bi]+T.tx[bi]*o,T.x[bi]-T.tz[bi]*o]}; // outside of a left-hand lap is the right
   const G=c('#4d6330'),S=[];for(let u=12;u<=177;u+=5){const [v,h]=obAt(u),[eu,ex]=edge(u),dv=obAt(u+1)[0]-obAt(u-1)[0],l=Math.hypot(2,dv),nx=[-dv/l,2/l];S.push({top:[u+nx[0]*4.6,h,v+nx[1]*4.6],out:[u-nx[0]*4.6,h,v-nx[1]*4.6],base:[eu,0.02,-ex],far:[u-nx[0]*(4.8+h*1.7),0,v-nx[1]*(4.8+h*1.7)],h})}
   for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i],P=k=>[p3(...a[k]),p3(...b[k])];const [t0,t1]=P('top'),[b0,b1]=P('base'),[o0,o1]=P('out'),[f0,f1]=P('far'),M=(x,y,t)=>x.map((e,j)=>mix(e,y[j],t)+(j===1?.35*Math.sin(t*3.14):0)),m0=M(t0,b0,.5),m1=M(t1,b1,.5);
     q(t0,t1,m1,m0,G,8);q(m0,m1,b1,b0,G,8);q(t0,t1,o1,o0,c('#48494b'),9);q(o0,o1,f1,f0,G,8)
@@ -1429,7 +1430,7 @@ function cityProps(d,t,add,rnd){CITYT=t;add('city',0,0,0,0,1,1,.5,0);
   // concrete blocks and tyres where the side streets are closed off, on the outside of each corner
   for(let s=0;s<t.len;s+=3){const i=at(t,s,0).i,k=t.K[i];if(Math.abs(k)>.018&&s%6<3)side('tyres',s,-Math.sign(k)*9.0*1.0)}
   // wire fences round the yards on the inside
-  for(let s=0;s<t.len;s+=6){const p=at(t,s,9.9),u=p.z,v=-p.x,i=p.i;if(Math.abs(t.K[i])>.012)continue;if(v<-60&&u>10||u<30&&v<-32&&v>-70||u>195&&v<-12)add('cfence',p.x,0,p.z,p.yaw,1,1,.5)}
+  for(let s=0;s<t.len;s+=6){const p=at(t,s,-9.9),u=p.z,v=-p.x,i=p.i;if(Math.abs(t.K[i])>.012)continue;if(v<-60&&u>10||u<30&&v<-32&&v>-70||u>195&&v<-12)add('cfence',p.x,0,p.z,p.yaw,1,1,.5)}
   for(let i=0;i<70;i++){const u=-260+i*10+rnd()*7;add('tree',206+rnd()*10,0,u,rnd()*6,1.5+rnd()*1.1);if(i%2)add('bush',152+rnd()*18,0,20+rnd()*90,rnd()*6,1+rnd())}for(let i=0;i<26;i++)add('tree',-150-rnd()*40,0,-100+i*24+rnd()*10,rnd()*6,1.1+rnd()*.7);
   const man=(u,y,v,f)=>{(st_fans||[]).push([-v,y+1.5,u]);add('man',-v+(rnd()-.5)*.5,y-.05,u+(rnd()-.5)*.5,f+(rnd()-.5)*.8,.95+rnd()*.12)};
   // the crowd stands along the overbridge rail, and on the footpaths of Sturdee and Wickliffe
