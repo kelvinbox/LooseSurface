@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="18ee260399";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="3806f8fe8a";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -748,10 +748,8 @@ function carBody(D,wing,q=0){
   const MY=D===HATCH?0:.055;
   for(const s of [1,-1]){if(D.wing!==3)m.box('paint',s*.80,s*.905,.17,.245,-.80,.84);
     // mirrors
-    if(D.wing===3){m.tube('mr'+s,swUV('paint'),18,10,(a,t)=>{const p=a*Math.PI*2,q=t*Math.PI,k=Math.pow(Math.sin(q),.8),X=Math.cos(q),Z=Math.cos(p)*k;return [s*(.862+X*.088),.985+Math.sin(p)*k*.058-X*.004,.615+(Z>0?Z*.100:Math.max(-.40,Z)*.080)-X*.024]});
-      m.grid('mg'+s,[s*.862,.985,1],swUV('glass'),16,1,(u,v)=>{const a=u*Math.PI*2,k=1-v;return [s*(.862+Math.cos(a)*.070*k),.985+Math.sin(a)*.043*k,.580-Math.cos(a)*k*.020]});m.hex('paint',[[s*.70,.900,.70],[s*.80,.935,.64],[s*.80,.935,.585],[s*.70,.900,.56],[s*.70,1.000,.635],[s*.80,.985,.63],[s*.80,.985,.585],[s*.70,1.010,.56]])}
-    else if(D.tail){m.tube('mr'+s,swUV('paint'),18,10,(a,t)=>{const p=a*Math.PI*2,q=t*Math.PI,k=Math.sin(q),X=Math.cos(q),Z=Math.cos(p)*k;return [s*(.868+X*.098),1.012+Math.sin(p)*k*.060+X*.006,.590+(Z>0?Z*.085:Math.max(-.42,Z)*.075)-X*.018]});
-      m.grid('mg'+s,[s*.868,1.012,1],swUV('glass'),16,1,(u,v)=>{const a=u*Math.PI*2,k=1-v;return [s*(.868+Math.cos(a)*.080*k),1.012+Math.sin(a)*.046*k,.557-Math.cos(a)*k*.015]});m.hex('paint',[[s*.72,.940,.62],[s*.80,.965,.61],[s*.80,.965,.56],[s*.72,.940,.55],[s*.72,.985,.62],[s*.80,1.000,.61],[s*.80,1.000,.56],[s*.72,.985,.55]])}
+    if(D!==HATCH)doorMirror(m,s,D.tail?{x:.888,y:1.012,z:.500,a:.102,b:.066,d:.122,n:3.3,out:.90,up:.05,foot:[[.750,.930,.550,.056,.024],[.790,.950,.556,.050,.025],[.830,.972,.562,.044,.028]],sail:[[.640,.884],[.462,.884],[.462,1.012]]}
+      :{x:.876,y:.978,z:.515,a:.108,b:.055,d:.120,n:2.5,out:.62,up:.30,foot:[[.738,.888,.585,.052,.014],[.776,.902,.580,.036,.012],[.818,.922,.575,.032,.013],[.852,.940,.570,.030,.018]],sail:[[.745,.888],[.535,.888],[.535,1.030]]},xr);
     else m.hex('paint',[[s*.74,0.99-MY,.66],[s*.93,1.0-MY,.62],[s*.93,1.0-MY,.52],[s*.74,0.99-MY,.54],[s*.76,1.1-MY,.64],[s*.92,1.11-MY,.61],[s*.92,1.11-MY,.52],[s*.76,1.1-MY,.54]]);
     // mud flaps
     for(const w of D.wz||WZ)m.box('flap',s*(D.tail?.70:.66),s*(D.tail?.925:.87),.10,.36,w-.45,w-.435)}
@@ -762,6 +760,18 @@ function carBody(D,wing,q=0){
   else m.hex('paint',[[-.60,1.36,-1.58],[.60,1.36,-1.58],[.58,1.36,-1.86],[-.58,1.36,-1.86],[-.60,1.41,-1.58],[.60,1.41,-1.58],[.58,1.395,-1.86],[-.58,1.395,-1.86]]);
   return m.build();
 }
+// a door mirror from photos: a hollow housing with a domed front and a flat back, the glass set in behind a lip, on a foot that grows out of the painted corner of the window
+function doorMirror(m,s,o,xr){const pw=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e),C=[s*o.x,o.y,o.z+o.d*.4];
+  // around the housing (t), front to back (z), k shrinks it. the outer end is shallower and sits a little higher, as on the car
+  const at=(t,k,z,n=o.n)=>{const a=t*Math.PI*2,u=pw(Math.cos(a),2/n)*k,v=pw(Math.sin(a),2/n)*k,h=mix(1,o.out,(u+1)/2);return [s*(o.x+u*o.a),o.y+v*h*o.b+(1-h)*o.b*o.up+(u+1)*.004,z-.020*Math.max(0,u)*(z-o.z)/o.d*4*Math.abs(u)]};
+  const R=[[.965,0],[1,.007],[1.0,.030],[.985,.055],[.945,.078],[.86,.097],[.72,.110],[.50,.118],[.25,.1215],[0,.122]].map(([k,z],i)=>[k,o.z+z/.122*o.d,mix(o.n,2.3,i/9)]);
+  m.grid('mr'+s,C,swUV('paint'),40,R.length-1,(t,v)=>{const r=R[Math.round(v*(R.length-1))];return at(t,...r)});
+  m.grid('ml'+s,[s*o.x,o.y,o.z-1],swUV('plastic'),40,1,(t,v)=>at(t,mix(.968,.90,v),o.z+v*.007));
+  m.grid('mg'+s,[s*o.x,o.y,o.z+1],swUV('chrome'),40,1,(t,v)=>at(t,.905*(1-v),o.z+.006));
+  // foot
+  const F=o.foot;m.grid('mf'+s,c=>[c[0],curve(F.map(f=>[f[0],f[1]]).reverse(),Math.abs(c[0])),curve(F.map(f=>[f[0],f[2]]).reverse(),Math.abs(c[0]))],swUV('paint'),16,8,(t,v)=>{const q=v*(F.length-1),i=Math.min(F.length-2,Math.floor(q)),g=F[i].map((e,k)=>mix(e,F[i+1][k],q-i)),a=t*Math.PI*2;return [s*g[0],g[1]+Math.sin(a)*g[4],g[2]+Math.cos(a)*g[3]]});
+  // the painted corner of the window it bolts to
+  const P=(p,x)=>[s*(xr(p[1],p[0]+.07)+x),p[1],p[0]],[A,B,E]=o.sail,ref=[0,.95,.55];m.tri('ms'+s,ref,swUV('paint'),P(A,.007),P(B,.007),P(E,.007));for(const [a,b] of [[A,E],[E,B]]){m.tri('me'+s+a[1],[s*.5,.95,.55],swUV('plastic'),P(a,.007),P(b,.007),P(a,-.006));m.tri('me'+s+a[1],[s*.5,.95,.55],swUV('plastic'),P(b,.007),P(b,-.006),P(a,-.006))}}
 // what you see through the windows: dash, bucket seats, roll cage and a crew of two
 function carInside(D){const m=new Mesh(),h=Math.max(...D.roof.map(r=>r[1]))-1.405,X=.36;
   const bar=(P,r=.019,c='white')=>{for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=norm(sub(b,a)),u=norm(cross(d,Math.abs(d[1])>.8?[1,0,0]:[0,1,0])),v=cross(d,u);m.tube('b'+m.t.length,swUV(c),8,1,(s,t)=>{const q=s*Math.PI*2,k=Math.cos(q)*r,l=Math.sin(q)*r;return [0,1,2].map(j=>mix(a[j],b[j],t)+u[j]*k+v[j]*l)})}};
