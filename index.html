@@ -4,14 +4,14 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="2d7e5e7fb7";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="e7dccb6102";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
 /* from the menu, or if the game never got going; never in the middle of a race */
 setInterval(function(){if(next&&!document.hidden&&(window.canUpdate?canUpdate():performance.now()>15e3)){var v=next;next=null;location.replace(location.pathname+'?v='+v)}},700)})();
 </script>
-<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png?v=2"><link rel="icon" type="image/png" href="icon.png?v=2">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png?v=3"><link rel="icon" type="image/png" href="icon.png?v=3">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,900&display=swap" rel="stylesheet">
 <style>
@@ -644,7 +644,7 @@ function carBody(D,wing,q=0){
     const nose=(x,y)=>{const a=Math.abs(x),e=lampX(y);if(y>.576&&y<.672&&a>e+.005&&a<.757)return -.030;const b=bx(y),rim=a<b+.001&&y>.452?.010*Math.exp(-Math.pow((a-b+.010)/.012,2)):0;
       if(y>.55)return a<b+.001?.028+rim-(y>.580&&y<.638&&a<grX(y)?.058:0):fb(y);
       const f=fb(y)+(a<b+.001&&y>.452?.014*sstep(.452,.50,y)+rim:0);
-      return f-(y>.28&&y<.448&&x>-.410&&x<.193?.105:x<0&&y>.29&&y<.450&&a>du(y)+.001&&a<du(y)+.107?.090:x>0&&y>.33&&y<.445&&a>.640&&a<.734?.050:0)};
+      return f-(y>.28&&y<.448&&x>-.410&&x<.193?.105:x<0&&y>.29&&y<.450&&a>du(y)+.001&&a<du(y)+.107?.090:x>0&&y>.33&&y<.445&&a>.640&&a<.734?.140:0)};
     m.grid('b',c=>[c[0],c[1],c[2]-1],UV.F,(cols.length-1)*2,V.length-1,(u,v)=>{const i=Math.round(u*(cols.length-1)*2)-cols.length+1,j=Math.round(v*(V.length-1)),y=yf(j),a=cols[Math.abs(i)](y),x=a*(Math.sign(i)||1),z=lAt(a);return out(pt(x,z,V[j],0),x,z,nose(x,y))});
     // the lower lip: starts high at the wheel arch, sweeps down to a sharp corner and runs across the front as a shelf.
     // each station along the way: where on the car, top of the sweep, crease (height, reach), bottom (height, reach)
@@ -668,8 +668,9 @@ function carBody(D,wing,q=0){
       m.grid('fl'+s,c=>[0,c[1],c[2]],s>0?UV.L:UV.R,56,T.length-1,(u,v)=>{const [r0,d]=T[Math.round(v*(T.length-1))],k=(r0-.349)/.1015;let a1=2.4;for(let e=0;e<6;e++)a1=Math.PI-Math.asin(.30/mix(.349,FLR(a1),k));
         const a=mix(-Math.asin(.085/r0),a1,u),R=mix(.349,FLR(a),k),z=w+Math.cos(a)*R,y=.33+Math.sin(a)*R;return [s*(skin(z,y)+d),y,z]})}
     {const cx=.687,y0=.388,at=(R,d,t)=>{const a=cx-Math.cos(t)*R*.93,y=y0+Math.sin(t)*R,z=lAt(a);return out(pt(a,z,(y-.19)/(edge(z)-.19),0),a,z,fb(y)+d)},K=[[.080,-.002],[.074,.0015],[.066,.0015],[.0585,-.002],[.053,-.012],[.049,-.030],[.045,-.040]],back=c=>[c[0]-.25,c[1],c[2]-1];
-      m.grid('fr',back,swUV('paint'),30,K.length-1,(u,v)=>{const [R,d]=K[Math.round(v*(K.length-1))];return at(R,d,u*6.28318)});m.grid('fd',back,swUV('tyre'),20,1,(u,v)=>at(.046*(1-v),-.039,u*6.28318));
-      const o=at(0,-.030,0);m.grid('fl_',back,p=>[1354+(p[0]-o[0])/.029*54,1612-(p[1]-y0)/.030*50],20,2,(u,v)=>at(.031*(1-v),-.034+.007*(1-(1-v)*(1-v)),u*6.28318))}
+      m.grid('fr',back,swUV('paint'),30,K.length-1,(u,v)=>{const [R,d]=K[Math.round(v*(K.length-1))];return at(R,d,u*6.28318)});// open mouth of the air filter duct: a dark pipe running back into the bumper, a lip where the hose clamps on, nothing at the end but shadow
+      const P=[[.046,-.034],[.0445,-.050],[.0445,-.078],[.0405,-.080],[.0405,-.128]];m.grid('fd',c=>{const o=at(0,-.08,0);return [2*c[0]-o[0],2*c[1]-o[1],c[2]-.01]},swUV('tyre'),28,P.length-1,(u,v)=>{const [R,d]=P[Math.round(v*(P.length-1))];return at(R,d,u*6.28318)});
+      m.grid('fe',back,swUV('plastic'),20,1,(u,v)=>at(.041*(1-v),-.127,u*6.28318))}
     // headlights: a body-coloured surround, two raised rings, a round lamp sunk in each
     for(const s of [1,-1])LAMPS.forEach(([cx,rl],i)=>{const x=s*cx,z0=lAt(cx),y0=.6245,v=(y0-.19)/(edge(z0)-.19),o=pt(x,z0,v,0),a=s*Math.pow(cx/W,n-1)/W,b=Math.pow(z0/L,n-1)/L,l=Math.hypot(a,b),N=[a/l*.8,0,1],h=Math.hypot(N[0],N[2]),nx=N[0]/h,nz=N[2]/h;
       const at=(R,d,t)=>{const q=Math.cos(t)*R;return [o[0]+q*nz+nx*d,y0+Math.sin(t)*R,o[2]-q*nx+nz*d]},K=[[.072,-.034],[.0655,-.028],[.0605,-.017],[.0575,-.006],[.0540,.0005],[.0500,.0005],[.0465,-.005],[rl+.001,-.014],[rl,-.026]],back=c=>[c[0],c[1],c[2]-1];
