@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="b480fd9204";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="0af08ba784";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -306,11 +306,13 @@ void main(){vec3 z=p,m=n;if(uDmg.x+uDmg.y+uDmg.z+uDmS.x+uDmS.y+uDmS.w>.01){
   float t=.5+.5*sin(p.z*3.7+1.1),u=.5+.5*sin(p.z*8.3+p.y*4.);z.x-=sign(p.x)*s*(.075*t*t+.028*u);
   m=normalize(n+f*vec3(sign(p.x)*.20*co+.05*j.x,-.85*fu*fg+.06*j.y-.0,.40*cos((p.z-1.1)*5.2)*smoothstep(.70,.79,p.y)*-1.*smoothstep(1.98,1.80,p.z))+b*vec3(sign(p.x)*.22*co+.05*j.x,-.85*bu*bg+.06*j.y,0.)+s*vec3(.12*j.x,.30*j.y,.62*cos(p.z*3.7+1.1)*t+.34*cos(p.z*8.3+p.y*4.)));}
  vec4 q=uM*vec4(z,1.);w=q.xyz;N=mat3(uM)*m;L=p;uv=a;gl_Position=uVP*q;}`;
-const FS_C=COMMON+`in vec3 w,N,L;in vec2 uv;out vec4 o;uniform sampler2D uTex,uMat;uniform vec3 uTint,uDust;uniform vec4 uWell;uniform float uArch,uDirt,uBrake,uLit,uGhost,uGore,uGlass,uIn,uFlip,uEnvOn,uGy,uBy;uniform vec4 uDmg,uDmS;uniform samplerCube uEnv;uniform vec3 uCP[6],uCO;
+const FS_C=COMMON+`in vec3 w,N,L;in vec2 uv;out vec4 o;uniform sampler2D uTex,uMat;uniform vec3 uTint,uDust;uniform vec4 uWell,uVY,uVZ;uniform float uWhl,uArch,uDirt,uBrake,uLit,uGhost,uGore,uGlass,uIn,uFlip,uEnvOn,uGy,uBy;uniform vec4 uDmg,uDmS;uniform samplerCube uEnv;uniform vec3 uCP[6],uCO;
 // what the paint sees: the world around the car, shifted for where on the car we are
 vec3 seen(vec3 r,float lod){vec3 a=abs(r);int f=a.x>=a.y&&a.x>=a.z?(r.x>0.?0:1):a.y>=a.z?(r.y>0.?2:3):(r.z>0.?4:5);
  float t=r.y<-.01?min(max(w.y-uGy,.05)/-r.y,18.):18.;return min(textureLod(uEnv,w-uCO-uCP[f]+r*t,lod).rgb,vec3(7.));}
 void main(){if(w.y<uClip)discard;
+ // a tyre can turn, or the body lean, further than the wheel arch allows: whatever has gone up past the opening is behind the guard
+ if(uWhl>.5){vec2 q=vec2(dot(w,uVZ.xyz)+uVZ.w,dot(w,uVY.xyz)+uVY.w);if(q.y>uWell.z&&distance(q,vec2(q.x>0.?uWell.x:uWell.y,uWell.z))>uWell.w-.001)discard;}
  if(uDmS.z>.5){bool bm=L.z>1.62&&L.y<.505&&!(L.z<1.856&&abs(L.x)<.625)&&!(uWell.z>.32&&abs(L.x)<.21&&L.y>.445);if(uDmS.z<1.5?bm:!bm)discard;}
  float sD=L.x>0.?uDmS.x:uDmS.y,fD=L.x>0.?uDmg.x:uDmg.y;if(sD>.62&&abs(L.x)>.79&&L.y>.92&&L.z>.45&&L.z<.72)discard;if(uArch>0.&&abs(L.x)>.63){float r=min(distance(L.zy,uWell.xz),distance(L.zy,uWell.yz));if(r<uWell.w)discard;}
  vec4 t=texture(uTex,uv),m=texture(uMat,uv);bool pane=uArch>0.&&m.r>.94&&m.g<.1&&m.b<.1;if(uGlass>1.5?!pane:uGlass>.5&&pane)discard;bool back=gl_FrontFacing==(uFlip>.5);if(uGlass>1.5&&back)discard;vec3 c=pow(t.rgb,vec3(2.2));c=mix(c,c*uTint,m.g);
@@ -2298,7 +2300,7 @@ const CARS=[{id:'evo65',name:'Evo 6.5',note:'Strong and steady',D:SALOON,num:'65
  {id:'laurel',name:'Laurel C33',note:'Rear drive, loves a slide',D:LAUREL,num:'33',plate:'LAUREL',paints:[['Dark green','#0f2a1e','#1c4a37'],['White over gold','#e9e5d6','#ece8da'],['Blue black','#0a1026','#16204a'],BLK,SIL],
   rims:[['Silver','#7c8186'],['Gold','#b58a3c'],['Graphite','#44484e']],wheel:()=>wh3[save.ten?3:2],wy:.738,ex:.36,lag:.55,iz:1.62,pw:.95,spool:1.35,rear:.935,rwd:1.9,rec:'-L',tune:.96,bars:[3.5,3,4]},
  {id:'evo1',name:'Evo 1 race car',note:'Stripped out, 300 kW',D:EVO1,num:'1',plate:'EVO 1',paints:[['Primer','#8b969b','#aab3b7'],WHT,['Lime','#8fa00c','#a3b30e'],['Red','#b5080e','#cc0a12'],BLK],
-  rims:[['White','#f2f2ee'],['Graphite','#44484e'],['Gold','#b58a3c']],wheel:()=>save.ten?wh5:wh3[4],wy:.852,ex:.5,lag:1.45,iz:1.54,pw:1.0,spool:1.1,rear:.96,rec:'-1',tune:1.03,bars:[4.5,3.5,4.5]}];
+  rims:[['White','#f2f2ee'],['Graphite','#44484e'],['Gold','#b58a3c']],wheel:()=>save.ten?wh5:wh3[4],wy:.832,ex:.5,lag:1.45,iz:1.54,pw:1.0,spool:1.1,rear:.96,rec:'-1',tune:1.03,bars:[4.5,3.5,4.5]}];
 // earned in the championship
 for(const c of CARS)c.paints.push(['Champion gold','#b07a18','#cf9a2c'],['Midnight purple','#2c1063','#47209a']);
 const owned=i=>i<5||(i===5?save.won.gold:save.won.purple);
@@ -2720,7 +2722,8 @@ function opaque(eye,VP,VM,PJ,SM,CM,mirror){
     M4(m.B);gl.bindVertexArray(b.v);gl.drawArrays(gl.TRIANGLES,0,b.n);
     if(bent&&!me.dm.lost){const s=me.dm.f[0]>me.dm.f[1]?1:-1,a=s*-(.10+.03*Math.sin(T*27)*Math.min(1,c.vF/12)+.02*Math.sin(T*11)*Math.min(1,c.vF/20)),C=Math.cos(a),Z=Math.sin(a),px=-.62*s,py=.48;dmgUni(u,true,2);M4(mul(m.B,basis([C,Z,0],[-Z,C,0],[0,0,1],[px-px*C+py*Z,py-px*Z-py*C,.02])));gl.drawArrays(gl.TRIANGLES,0,b.n)}
     if(mine)dmgUni(u,false);gl.uniform1f(u.uArch,0);gl.uniform1f(u.uGlass,0);if(!mirror&&clear_(c)){const g=inside(c);gl.uniform1f(u.uIn,1);M4(m.B);gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n);gl.uniform1f(u.uIn,0)}
-    m.w.forEach((w,i)=>{const cal=(mine||c.look)&&i%2,g=cal?calMesh:mine?myWheel():c.look?c.look.wheel:whMesh;M4(w);gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n)})}
+    {const b=m.B,r=k=>[b[k],b[k+1],b[k+2],-(b[k]*b[12]+b[k+1]*b[13]+b[k+2]*b[14])];gl.uniform4fv(u.uVY,r(4));gl.uniform4fv(u.uVZ,r(8));gl.uniform1f(u.uWhl,1)}
+    m.w.forEach((w,i)=>{const cal=(mine||c.look)&&i%2,g=cal?calMesh:mine?myWheel():c.look?c.look.wheel:whMesh;M4(w);gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n)});gl.uniform1f(u.uWhl,0)}
   gl.uniform1f(u.uBy,-1000);gl.uniform1f(u.uGlass,0);gl.uniform3f(u.uCO,0,0,0);gl.uniform1f(u.uGy,me.y);
   if(debris&&!mirror){const q=debris,D=me.dm;carBits(u,me,0,1);tex(meTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,me.dirt);gl.uniform1f(u.uArch,1);gl.uniform4f(u.uDmg,D.f[0],D.f[1],0,0);gl.uniform4f(u.uDmS,0,0,2,0);const c=Math.cos(q.b),s=Math.sin(q.b),R=place(q.x,q.y,q.z,q.a);M4(mul(mul(R,basis([1,0,0],[0,c,s],[0,-s,c],[0,0,0])),place(0,-.33,-1.95)));gl.bindVertexArray(meMesh.v);gl.drawArrays(gl.TRIANGLES,0,meMesh.n);dmgUni(u,false)}
   if(mode==='podium'){tex(rivTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uArch,0);for(const p of pods){const g=podMesh[p.k];M4(p.M);gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n)}}
