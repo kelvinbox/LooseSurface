@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="5652fff063";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="085fee557b";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -512,7 +512,7 @@ const S=340,SK=790,AT=2048;
 const UV={L:p=>[(2.25-p[2])*S,(1.45-p[1])*S],R:p=>[(p[2]+2.25)*S,452+(1.45-p[1])*S],T:p=>[(2.25-p[2])*S,906+(p[0]+.95)*S],
   F:p=>[(p[0]+.95)*S,1556+(1.1-p[1])*S],B:p=>[650+(.95-p[0])*S,1556+(1.1-p[1])*S],
   K:p=>[1534+(1.07-p[1])*SK,8+(p[0]+.95)*SK]};
-const SW={paint:0,plastic:1,tyre:2,rim:3,metal:4,caliper:5,glass:6,chrome:7,lamp:8,flap:9,blue:10,stop:11,white:12,steel:13,wall:14,suit:15};
+const SW={paint:0,plastic:1,tyre:2,rim:3,metal:4,caliper:5,glass:6,chrome:7,lamp:8,flap:9,blue:10,stop:11,white:12,steel:13,wall:14,suit:15,boot:16};
 const swUV=k=>()=>[SW[k]*64+32,1970];
 function curve(tab,z){if(z>=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++)if(z>=tab[i][0]){const a=tab[i-1],b=tab[i];return mix(b[1],a[1],(z-b[0])/(a[0]-b[0]))}return tab[tab.length-1][1]}
 class Mesh{
@@ -595,14 +595,18 @@ function tallWing(m,edge,q=0){const H=q*.026,I=q*.13,E=Math.max(0,I)*.15;
   m.tube('pp',uv,20,6,(t,v)=>{const a=t*Math.PI*2,w=mix(.017,.023,v),f=mix(-1.79,-1.815,v),k=mix(-1.935,-1.975,v);return [pw(Math.sin(a),.6)*w,mix(b,1.164+H+(.045+I)*.10,v),(f+k)/2+pw(Math.cos(a),.6)*(f-k)/2]});
   m.box('stop',-.165,.165,b+.030,b+.046,-2.010,-1.990);
 }
-// drag wing for the Evo 1: one deep blade hung out over the bumper between big flat side plates, on two raked struts with a stay behind each. all black
-function dragWing(m,edge,q){const uv=swUV('plastic'),Y=1.255+q*.055,inc=.07+q*.05,zn=-1.93,ch=.37,W=.735,foil=t=>{const a=t*Math.PI*2,c=(1+Math.cos(a))/2,h=.13*5*(.2969*Math.sqrt(c)-.126*c-.3516*c*c+.2843*c*c*c-.1015*c*c*c*c)+.006;return [c,(a<Math.PI?h:-h)*(t===0||t===1?0:1)-.045*4*c*(1-c)]},top=c=>Y+inc*c*ch;
-  m.tube('dw',uv,20,30,(p,t)=>{const [c,h]=foil(t);return [(p*2-1)*W,top(c)+h*ch,zn-c*ch]});
-  m.hex('plastic',[[-W,top(1)-.004,zn-ch],[W,top(1)-.004,zn-ch],[W,top(1)-.004,zn-ch-.006],[-W,top(1)-.004,zn-ch-.006],[-W,top(1)+.032,zn-ch-.004],[W,top(1)+.032,zn-ch-.004],[W,top(1)+.032,zn-ch-.010],[-W,top(1)+.032,zn-ch-.010]]); // upright lip along the back
-  const slab=(x,t,P)=>{const n=P.length,o=[x,P.reduce((s,p)=>s+p[0],0)/n,P.reduce((s,p)=>s+p[1],0)/n];for(const s of [-1,1])for(let i=1;i<n-1;i++)m.tri('ds'+x+s,[x,o[1],o[2]],uv,...[P[0],P[i],P[i+1]].map(p=>[x+s*t,p[0],p[1]]));for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],g='de'+x+i;m.tri(g,o,uv,[x-t,...a],[x+t,...a],[x+t,...b]);m.tri(g,o,uv,[x-t,...a],[x+t,...b],[x-t,...b])}};
-  for(const s of [1,-1]){slab(s*(W+.005),.005,[[Y+.115,-1.93],[Y+.085,-1.875],[Y-.075,-1.875],[Y-.115,-1.915],[Y-.115,-2.30],[Y-.075,-2.345],[Y+.115+inc*ch,-2.345]]);
-    const b=z=>edge(z)+.018;slab(s*.36,.007,[[b(-1.70),-1.70],[top(.18)-.012,-2.000],[top(.52)-.018,-2.125],[b(-1.93),-1.93]]);m.box('plastic',s*.36-.035,s*.36+.035,b(-1.8)-.02,b(-1.8)+.006,-1.95,-1.68);
-    m.tube('dr'+s,swUV('metal'),8,1,(a,t)=>{const k=a*Math.PI*2;return [s*mix(.36,.56,t)+Math.cos(k)*.009,mix(b(-1.88)+.02,top(.30)-.02,t)+Math.sin(k)*.009,mix(-1.84,-2.05,t)]})}
+// drag wing for the Evo 1, from a photo: one flat sheet lying on the boot from the back window and carrying on out past the bumper, held up by a wedge-shaped plate down each side. all black
+function dragWing(m,edge,q){const uv=swUV('boot'),z0=-1.50,z1=-2.50-q*.04,y0=edge(z0)+.040,y1=y0+.035+q*.055,Y=z=>mix(y0,y1,(z-z0)/(z1-z0)),W=z=>mix(.655,.715,clamp((z-z0)/-.45,0,1)),zs=[z0,-1.95,z1];
+  for(let i=0;i<2;i++){const a=zs[i],b=zs[i+1],h=.007;m.hex('boot',[[-W(b),Y(b)-h,b],[W(b),Y(b)-h,b],[W(a),Y(a)-h,a],[-W(a),Y(a)-h,a],[-W(b),Y(b),b],[W(b),Y(b),b],[W(a),Y(a),a],[-W(a),Y(a),a]])}
+  m.hex('metal',[[-W(z1),Y(z1)-.012,z1-.004],[W(z1),Y(z1)-.012,z1-.004],[W(z1),Y(z1)-.012,z1],[-W(z1),Y(z1)-.012,z1],[-W(z1),Y(z1)+.003,z1-.004],[W(z1),Y(z1)+.003,z1-.004],[W(z1),Y(z1)+.003,z1],[-W(z1),Y(z1)+.003,z1]]); // folded back edge
+  m.hex('boot',[[-.65,y0-.03,z0+.02],[.65,y0-.03,z0+.02],[.655,y0-.008,z0],[-.655,y0-.008,z0],[-.65,y0-.026,z0+.02],[.65,y0-.026,z0+.02],[.655,y0,z0],[-.655,y0,z0]]);
+  const slab=(g,X,t,P)=>{const n=P.length,o=[0,1].map(k=>P.reduce((s,p)=>s+p[k],0)/n),C=[X(o[1]),...o];for(const s of [-1,1])for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];m.tri(g+s,[C[0]-s,C[1],C[2]],uv,...[o,a,b].map(p=>[X(p[1])+s*t,p[0],p[1]]))}
+    for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],h=g+'e'+i,A=[X(a[1]),...a],B=[X(b[1]),...b],v=(p,k)=>[p[0]+k*t,p[1],p[2]];m.tri(h,C,uv,v(A,-1),v(A,1),v(B,1));m.tri(h,C,uv,v(A,-1),v(B,1),v(B,-1))}};
+  // side plates: nothing at the front, deepest over the tail, the back edge raked from the boot corner up to the end of the sheet
+  const low=z=>edge(z)-.012;
+  for(const s of [1,-1]){slab('dp'+s,z=>s*(W(z)+.002),.004,[[Y(z0)+.004,z0],[Y(-1.95)+.010,-1.95],[Y(z1)+.014,z1-.004],[Y(z1)-.035,z1-.004],[low(-2.12)-.022,-2.17],[low(-2.05)-.004,-2.05],[low(-1.9),-1.9],[low(-1.7),-1.7]]);
+    slab('dk'+s,()=>s*.30,.004,[[Y(-1.70)-.006,-1.70],[Y(-2.28)-.006,-2.28],[low(-2.0)+.02,-2.02],[low(-1.8)+.02,-1.80]]);
+    for(const [x,z] of [[W(-1.6)-.05,-1.56],[W(-1.8)-.05,-1.78],[W(-2)-.05,-2.02],[W(-2.3)-.05,-2.25],[.30,-1.66],[.30,-2.2]])m.grid('rv'+s+z,c=>[c[0],c[1]-1,c[2]],swUV('metal'),8,1,(u,v)=>{const a=u*Math.PI*2,r=.009*(1-v);return [s*x+Math.cos(a)*r,Y(z)+.0015+.003*v,z+Math.sin(a)*r]})}
 }
 // Evo 3 bonnet: flat over the nose, then the middle lifts between two creases that spread towards the screen
 const crx3=z=>curve([[2.0,.330],[1.60,.400],[1.05,.520]],z);
@@ -1160,7 +1164,7 @@ two(s=>line([[s*.672,1.03],[s*.660,.980],[s*.503,.712],[s*.452,.640],[s*.436,.62
     if(i){ring('#c3c9ca',45);ring('#5d6466',40);ring('#e6eaea',37);ring('#4b5254',31);ring('#aeb7ba',29);ring('#d9dfe1',22);ring('#f6f9fa',13);poly('#ffffff','head',[[x-24,y-20],[x-8,y-30],[x-4,y-25],[x-20,y-14]])} // projector: rings round a clear bowl
     else{ring('#b9c0c2',45);for(let k=0;k<12;k++){const a=k*.5236;poly(k%2?'#7c8487':'#dfe4e5','head',[[x+Math.cos(a)*14,y+Math.sin(a)*14],[x+Math.cos(a)*43,y+Math.sin(a)*43],[x+Math.cos(a+.45)*43,y+Math.sin(a+.45)*43],[x+Math.cos(a+.45)*14,y+Math.sin(a+.45)*14]])}ring('#f3f5f5',15);ring('#8f979a',10);ring('#ffffff',6)}}); // reflector bowl with a bulb
   }
-  [[BODY,BM],['#141517','plastic'],['#17181a','rubber'],[opt.rim||'#f2f2ee','decal'],['#3c4045','metal'],['#d0101c','decal'],['#0e1418','glass'],['#b9bec4','metal'],['#fff','head'],[opt.flap||(D.c33?'#17191a':'#a8131d'),'rubber'],[D.e1?'#a3b30e':'#1d5fa0','decal'],['#a00a14','tail'],['#f3f3f0','decal'],['#74777b','metal'],['#232427','rubber'],['#263767','rubber']].forEach((a,i)=>rect(a[0],a[1],i*64,1906,64,130));
+  [[BODY,BM],['#141517','plastic'],['#17181a','rubber'],[opt.rim||'#f2f2ee','decal'],['#3c4045','metal'],['#d0101c','decal'],['#0e1418','glass'],['#b9bec4','metal'],['#fff','head'],[opt.flap||(D.c33?'#17191a':'#a8131d'),'rubber'],[D.e1?'#a3b30e':'#1d5fa0','decal'],['#a00a14','tail'],['#f3f3f0','decal'],['#74777b','metal'],['#232427','rubber'],['#263767','rubber'],['#0a0a0b','carbon']].forEach((a,i)=>rect(a[0],a[1],i*64,1906,64,130));
   return cv.map(c=>texFrom(c));
 }
 /* ---------- Nissan Laurel C33: long, low, square-edged hardtop. measured from photos of a dark green one, scaled on its 2670 mm wheelbase ---------- */
