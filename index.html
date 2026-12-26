@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="300d878bb3";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="b874122e1d";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -595,6 +595,15 @@ function tallWing(m,edge,q=0){const H=q*.026,I=q*.13,E=Math.max(0,I)*.15;
   m.tube('pp',uv,20,6,(t,v)=>{const a=t*Math.PI*2,w=mix(.017,.023,v),f=mix(-1.79,-1.815,v),k=mix(-1.935,-1.975,v);return [pw(Math.sin(a),.6)*w,mix(b,1.164+H+(.045+I)*.10,v),(f+k)/2+pw(Math.cos(a),.6)*(f-k)/2]});
   m.box('stop',-.165,.165,b+.030,b+.046,-2.010,-1.990);
 }
+// drag wing for the Evo 1: one deep blade hung out over the bumper between big flat side plates, on two raked struts with a stay behind each. all black
+function dragWing(m,edge,q){const uv=swUV('plastic'),Y=1.255+q*.055,inc=.07+q*.05,zn=-1.93,ch=.37,W=.735,foil=t=>{const a=t*Math.PI*2,c=(1+Math.cos(a))/2,h=.13*5*(.2969*Math.sqrt(c)-.126*c-.3516*c*c+.2843*c*c*c-.1015*c*c*c*c)+.006;return [c,(a<Math.PI?h:-h)*(t===0||t===1?0:1)-.045*4*c*(1-c)]},top=c=>Y+inc*c*ch;
+  m.tube('dw',uv,20,30,(p,t)=>{const [c,h]=foil(t);return [(p*2-1)*W,top(c)+h*ch,zn-c*ch]});
+  m.hex('plastic',[[-W,top(1)-.004,zn-ch],[W,top(1)-.004,zn-ch],[W,top(1)-.004,zn-ch-.006],[-W,top(1)-.004,zn-ch-.006],[-W,top(1)+.032,zn-ch-.004],[W,top(1)+.032,zn-ch-.004],[W,top(1)+.032,zn-ch-.010],[-W,top(1)+.032,zn-ch-.010]]); // upright lip along the back
+  const slab=(x,t,P)=>{const n=P.length,o=[x,P.reduce((s,p)=>s+p[0],0)/n,P.reduce((s,p)=>s+p[1],0)/n];for(const s of [-1,1])for(let i=1;i<n-1;i++)m.tri('ds'+x+s,[x,o[1],o[2]],uv,...[P[0],P[i],P[i+1]].map(p=>[x+s*t,p[0],p[1]]));for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],g='de'+x+i;m.tri(g,o,uv,[x-t,...a],[x+t,...a],[x+t,...b]);m.tri(g,o,uv,[x-t,...a],[x+t,...b],[x-t,...b])}};
+  for(const s of [1,-1]){slab(s*(W+.005),.005,[[Y+.115,-1.93],[Y+.085,-1.875],[Y-.075,-1.875],[Y-.115,-1.915],[Y-.115,-2.30],[Y-.075,-2.345],[Y+.115+inc*ch,-2.345]]);
+    const b=z=>edge(z)+.018;slab(s*.36,.007,[[b(-1.70),-1.70],[top(.18)-.012,-2.000],[top(.52)-.018,-2.125],[b(-1.93),-1.93]]);m.box('plastic',s*.36-.035,s*.36+.035,b(-1.8)-.02,b(-1.8)+.006,-1.95,-1.68);
+    m.tube('dr'+s,swUV('metal'),8,1,(a,t)=>{const k=a*Math.PI*2;return [s*mix(.36,.56,t)+Math.cos(k)*.009,mix(b(-1.88)+.02,top(.30)-.02,t)+Math.sin(k)*.009,mix(-1.84,-2.05,t)]})}
+}
 // Evo 3 bonnet: flat over the nose, then the middle lifts between two creases that spread towards the screen
 const crx3=z=>curve([[2.0,.330],[1.60,.400],[1.05,.520]],z);
 function hood3(X,z){if(z<1)return 0;const w=Math.abs(X)/crx3(z),f=sstep(1.98,1.52,z);return f*(.019*(1-sstep(.93,1.08,w))+.005*(1-w*w)*(w<1?1:0)-.006*Math.exp(-Math.pow((w-1.18)/.12,2)))*sstep(1.0,1.10,z)}
@@ -818,7 +827,7 @@ function carBody(D,wing,q=0){
   // big round exhaust, right-hand side
   for(const [x,R] of D.c33?[[.36,1.02]]:D.e1?[[.50,1.12]]:D.wing===3?[[.44,.70],[.55,.70]]:[[D.tail?-.55:-.52,D.tail?1.32:1]]){const y=D.c33?.232:.275-(R<1?.035:0),zb=-L+(D.tail?.005:.045),c=(r,z,g,sw,r2,z2,ref)=>m.grid(g,ref,swUV(sw),24,1,(u,v)=>{const a=u*Math.PI*2,q=mix(r,r2,v);return [x+Math.cos(a)*q*(D.tail?1.28:1),y+Math.sin(a)*q,mix(z,z2,v)]});
     c(.062*R,zb,'x1'+x,'chrome',.058*R,-L+.2,[x,y,-L]);c(.062*R,zb,'x2'+x,D.tail?'metal':'chrome',(D.tail?.047:.052)*R,zb+(D.tail?.05:0),[x,y,0]);c((D.tail?.0475:.052)*R,zb+(D.tail?.012:.004),'x3'+x,'plastic',D.tail?.03:0,zb+(D.tail?.10:.03),[x,y,0]);if(D.tail)c(.032,zb+.09,'x4'+x,'tyre',0,zb+.10,[x,y,-L])}
-  if(D.e1)m.box('stop',-.11,.11,.985,1.010,-1.42,-1.40);else if(D.wing===3)tallWing(m,edge,q);else if(D.c33)c33Lip(m,edge,q);else if(wing)rearWing(m,edge,q);
+  if(D.e1){if(q>0)dragWing(m,edge,q);m.box('stop',-.11,.11,.985,1.010,-1.42,-1.40)}else if(D.wing===3)tallWing(m,edge,q);else if(D.c33)c33Lip(m,edge,q);else if(wing)rearWing(m,edge,q);
   else m.hex('paint',[[-.60,1.36,-1.58],[.60,1.36,-1.58],[.58,1.36,-1.86],[-.58,1.36,-1.86],[-.60,1.41,-1.58],[.60,1.41,-1.58],[.58,1.395,-1.86],[-.58,1.395,-1.86]]);
   return m.build();
 }
