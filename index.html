@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="b2e19a4d29";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="2d7e5e7fb7";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1440,7 +1440,7 @@ const DSPEC={
   evo3:{m:1330,T:314,R:.306,Ie:.17,g:[2.750,1.684,1.160,.862,.617],f:5.443,lim:7550,best:7000,win:[4800,5900],sw:[6750,7450],cda:.68,spool:2.4,
     c:[[8000,.50],[7500,.72],[7000,.85],[6200,.96],[5200,1],[3400,1],[2700,.86],[2000,.60],[1000,.40]]}};
 // Kelvin's own 6.5: 736 hp at the wheels. Big turbo, so nothing much below 4,500; boost held back in first; drag tyres. The other lane gets one to match
-DSPEC.evo65x={...DSPEC.evo65,T:865,Tl:560,Ie:.20,hold:[4900,1200,2600],bg:[.66,.80,1,1,1],bs:[.43,.72,.90,1,1],fs:1.52,mu:1.28,st:.88,tl:.52,lc:5600,fall:1.66,nos:[2.4,.16],lim:9000,best:8600,win:[5150,5800],sw:[8250,8900],spool:.95,
+DSPEC.evo65x={...DSPEC.evo65,T:865,Tl:560,Ie:.20,hold:[4900,1200,2600],bg:[.66,.80,1,1,1],bs:[.43,.72,.90,1.065,1.065],fs:1.52,mu:1.28,st:.88,tl:.52,lc:5600,fall:1.66,nos:[2.4,.16],lim:9000,best:8600,win:[5150,5800],sw:[8250,8900],spool:.95,
     c:[[9400,.60],[9000,.76],[8500,.83],[8000,.86],[7000,.95],[6200,1],[5000,1],[4400,.85],[3600,.52],[2800,.34],[1000,.25]]};
 DSPEC.evo3x={...DSPEC.evo65x,m:1380};
 const DMU=1.10,MILE=402.336,SPL=[['60 ft',18.288],['330 ft',100.584],['1/8 mile',201.168],['1000 ft',304.8],['1/4 mile',MILE]],RPM=30/Math.PI;
@@ -1509,7 +1509,10 @@ function dragStep(dt){
   // the other lane
   const h=DG.him;if(h&&DG.ph>0){const home=h.sp.length>4;if(!h.go&&DG.ph>=2&&DG.t>=DG.green+h.rt-.24)h.go=true;dragPhys(h,dt,home?0:h.go?1:h.w*RPM<h.rev?1:0,h.go&&!home&&h.lk&&h.w*RPM>h.up)}
   [q,h].forEach((c,i)=>{if(!c)return;if(DG.rt[i]===null&&c.x>=.30){DG.rt[i]=DG.ph>=2?DG.t-DG.green+AMB:-9;if(DG.rt[i]<AMB){DG.foul[i]=1;if(!i){big(DG.rt[0]>0?'Red light '+DG.rt[0].toFixed(3):'Red light',1800,'sm');sound.beep(220,.5)}}else if(!i)big('Reaction '+DG.rt[0].toFixed(3),1500,'sm')}
-    if(c.sp.length>4){const v=c.x>X1+70?Math.max(0,c.v-3.2*dt):Math.max(Math.min(c.v,19+i*.6),Math.min(c.v-.35*dt,Math.sqrt(380+2*5.4*Math.max(0,742-c.x))));c.bk=c.v-v>1.2*dt;c.v=v;c.wh=v}else if(mode==='done'&&!i)c.v=Math.max(0,c.v-(c.v>1?7.2:1.5)*dt),c.wh=c.v; // brakes on past the line
+    if(c.sp.length>4){ // hard on the brakes from the line, ease off, then slow again for the left turn
+      let v=c.x>X1+45?c.v-2.4*dt:c.v>26?c.v-8.2*dt:c.v-.5*dt;v=Math.max(v,c.x>X1+45?0:6);v=Math.min(v,Math.sqrt(38+2*4.6*Math.max(0,XT-4-c.x)));
+      const o=i?q:h;if(o&&c.x>560&&(o.x>c.x||o.x===c.x&&i))v=Math.min(v,Math.max(0,o.v+(o.x-c.x-9)*.6)); // one behind the other through the gap
+      v=Math.max(v,c.v-9.5*dt,0);c.bk=c.v-v>1.2*dt;c.hd=(c.v-v)/dt;c.v=v;c.wh=v}else if(mode==='done'&&!i)c.v=Math.max(0,c.v-(c.v>1?7.2:1.5)*dt),c.wh=c.v; // brakes on past the line
     if(c.sp.length>4&&c.g>0&&c.w*RPM<2600&&!c.sh){c.g--}});
   if(DG.foul[0]&&DG.ph<3){DG.ph=3;DG.green=Math.max(DG.green||0,DG.t);DG.n=5}
   if(DG.foul[1]&&DG.ph<3&&DG.him){DG.ph=3;DG.green=DG.t;DG.n=6}
@@ -1519,7 +1522,7 @@ function dragStep(dt){
   cars.forEach((c,i)=>{const a=c.q,X=a.x-DG.c0[c.i],w=Math.max(0,a.wh-a.v),pr=X;const p=dragAt(t,X,c.lat);
     c.lat=c.base+Math.sin(X*.045+c.i*2)*.10*sstep(5,60,X);c.wig=mix(c.wig||0,clamp(w/14,0,1)*Math.sin(DG.t*17+c.i)*.030,Math.min(1,dt*9));c.x=p.x;c.z=p.z;c.yaw=p.yaw+c.wig;c.vF=a.v;c.vx=p.tx*a.v;c.vz=p.tz*a.v;c.vL=0;c.yr=0;c.delta=-c.wig*2.2;
     c.slip=c.vF>2?clamp(w/Math.max(a.v,5)*.8,0,.62):0;c.rpm=a.w*RPM;c.boost=a.b;c.gear=a.g+1;c.brk=a.sp.length>4&&a.bk||DG.ph===0&&a.v<.6||!a.go&&DG.ph>0?1:0;c.spin+=w/WR*dt;c.prog=X;c.s=p.z<0?p.z+t.len:Math.min(p.z,MILE+520);
-    follow(c,{s:c.s,i:p.i,lat:c.lat,y:p.y,bk:1,k:0},dt);c.prog=X;
+    follow(c,{s:c.s,i:p.i,lat:c.lat,y:p.y,bk:1,k:0},dt);c.prog=X;{const b=a.sp.length>4&&a.v>.6?clamp((a.hd||0)/9,0,1):0;c.dive=mix(c.dive||0,b*.034,Math.min(1,dt*7));c.pitch-=c.dive*Math.min(1,dt*14);if(b>.7&&a.v>24){c.slip=Math.max(c.slip,.13);if(!i)camShake=Math.max(camShake,.05)}if(X>XT&&X<X1)c.delta=.30}
     // smoke off the tyres while they spin, on the line and just after it
     if(w>4&&a.x<40&&Math.random()<dt*34*clamp(w/12,.2,1)){const o=Math.random()<.5?.74:-.74,z=Math.random()<.5?1.25:-1.2;puff(c.x+o,c.y+.15,c.z+z,c.vx*.2+(Math.random()-.5),.5+Math.random()*.7,c.vz*.2-1,.30,1.5,.9+Math.random()*.6,[.82,.82,.84],.20)}});
   if(q.et!==null&&mode==='race'){record(dt)}
@@ -1563,7 +1566,8 @@ const CIR=[
   [6,[-40,62],[-1,42],[27,30],[59,17],[96,11],[142,5],[200,3]],
   [5.5,[59,17],[67,42],[78,71],[77,106],[93,132],[130,150]],
   [5.5,[530,164],[554,128],[540,102],[544,81],[559,72],[581,75],[624,99],[668,121],[715,128]],
-  [2.6,[872,-4],[851,-12],[828,-18],[780,-20],[700,-20],[480,-19],[380,-24],[60,-26]],
+  [3.3,[848,-3.5],[853,-4.8],[856,-9],[856,-14.4],[853,-18.6],[848,-20],[780,-20]],
+  [2.6,[848,-20],[780,-20],[700,-20],[480,-19],[380,-24],[60,-26]],
   [3.4,[928,-90],[945,-43],[963,77],[980,190]]];
 const seg=(s,r,a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],k=clamp(((s-a[0])*x+(r-a[1])*y)/(x*x+y*y),0,1);return Math.hypot(s-a[0]-x*k,r-a[1]-y*k)};
 const boxd=(s,r,s0,s1,r0,r1)=>{const a=Math.max(s0-s,s-s1),b=Math.max(r0-r,r-r1);return a>0&&b>0?Math.hypot(a,b):Math.max(a,b)};
@@ -1572,10 +1576,11 @@ function stripMap(){const W=256,H=1024,u=new Uint8Array(W*H*4);for(let j=0;j<H;j
     u[k]=clamp(Math.round(128+stripSd(r,s)*10),0,255);u[k+1]=pale*255;u[k+2]=q<48&&q>40&&s>796?255:0;u[k+3]=boxd(s,r,906,934,-14,14)<0?255:0}
   const t=gl.createTexture();gl.activeTexture(gl.TEXTURE10);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,u);
   for(const [n,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,n,v);return t}
-// where a car is after rolling X metres: down the strip, then round the last corner the wrong way and onto the back straight
-const A1=3.02,X1=804+52*A1;
-function dragAt(t,X,lat){if(X<700)return at(t,X,lat);let s,r,a;if(X<804){const u=(X-700)/104;s=X;r=10*u*u*(3-2*u);a=Math.atan(60*u*(1-u)/104)}else if(X<X1){a=(X-804)/52;s=804+52*Math.sin(a);r=62-52*Math.cos(a)}else{a=A1;s=804+52*Math.sin(a)+(X-X1)*Math.cos(a);r=62-52*Math.cos(a)+(X-X1)*Math.sin(a)}
-  const tx=-Math.sin(a),tz=Math.cos(a),x=-r-tz*lat,z=s+tx*lat;return {x,z,y:0,bk:1,tx,tz,i:clamp(Math.round(z/t.ds),0,t.gap-3),yaw:Math.atan2(tx,tz)}}
+// where a car is after rolling X metres: down the strip, then hard left through the gap in the wall and back up the return road
+const XT=848,RT=8.25,X1=XT+Math.PI*RT;
+function dragAt(t,X,lat){if(X<680)return at(t,X,lat);const k=sstep(680,815,X);let s=X,r=mix(lat,-LANE,k),a=lat>0?Math.atan((-LANE-lat)*6*((X-680)/135)*(1-Math.min(1,(X-680)/135))/135):0;
+  if(X>XT){a=-Math.min(Math.PI,(X-XT)/RT);s=XT-RT*Math.sin(a)-Math.max(0,X-X1);r=-LANE-RT*(1-Math.cos(a))}
+  const tx=-Math.sin(a),tz=Math.cos(a);return {x:-r,z:s,y:0,bk:1,tx,tz,i:clamp(Math.round(s/t.ds),0,t.gap-3),yaw:Math.atan2(tx,tz)}}
 const PRAD={tyres:4,garage:14,club:16,tower:8,wallc:4,pine:8,tree:6,stand:12,shed:14,poplar:12,board:5};
 function stripMesh(k,m,c){const con='#a9a69d',bx=(a,b,y0,y1,e,f,q,M=0)=>m.box(a,b,y0,y1,e,f,c(q),M);
   if(k==='wallc'){bx(-.30,.30,0,.28,-2.98,2.98,con);bx(-.15,.15,.28,1.0,-2.98,2.98,'#b7b4aa');bx(-.17,.17,.95,1.03,-2.98,2.98,'#8d8a82')}
@@ -1592,7 +1597,7 @@ function stripMesh(k,m,c){const con='#a9a69d',bx=(a,b,y0,y1,e,f,q,M=0)=>m.box(a,
 }
 const BANK=[[24,236],[0,0]],bankTop=(t,p,l)=>{const s=(p.z),r=BANK[l<0?0:1],k=Math.floor((Math.abs(l)-t.d.hw-6.2)/1.1);return s>r[0]&&s<r[1]&&k>=0&&k<6?.35+k*.42:0};
 function stripProps(d,t,add){const L=-1,side=(k,s,l,n=1)=>{const p=at(t,s,l);add(k,p.x,p.y-.02,p.z,p.yaw+(l>0?Math.PI:0),n)},w=d.hw+1.7; // l below zero is the left of the run
-  for(let s=-84;s<825;s+=6)for(const e of [-1]){const p=at(t,s+3,e*w);add('wallc',p.x,p.y,p.z,p.yaw,1,1,.5);if(e<0&&s>8&&s<MILE+210)add('fence',p.x,p.y,p.z,p.yaw,1,1,.5)}
+  for(let s=-84;s<843;s+=6)for(const e of [-1]){const p=at(t,s+3,e*w);add('wallc',p.x,p.y,p.z,p.yaw,1,1,.5);if(e<0&&s>8&&s<MILE+210)add('fence',p.x,p.y,p.z,p.yaw,1,1,.5)}
   side('xtree',6.2,0);{const p=at(t,6.2,0);p}
   side('tower',14,-19);side('club',402,-34);side('tower',483,-34);for(let i=0;i<7;i++)side('garage',516+i*21,-28);side('shed',688,-44);side('shed',422,-84);side('shed',196,-70);
   for(let s=30;s<230;s+=13)side('bank',s,-(w+4.5));
