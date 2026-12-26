@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="44a386ec7c";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="2db22021fd";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -841,11 +841,13 @@ function carBody(D,wing,q=0){
     for(const w of D.wz||WZ){if(D.e1)continue;if(D===HATCH){m.box('flap',s*.66,s*.87,.10,.36,w-.45,w-.435);continue}
       // hung off the back lip of the arch, close behind the tyre and as wide as it, leaning back a touch towards the road
       const a=s*(D.tail?.700:.665),b=s*(D.tail?(w>0?.905:.893):.843),P=[[.40,.328],[.27,.337],[.095,.366]];for(let i=0;i<2;i++){const [y1,z1]=P[i],[y0,z0]=P[i+1],h=.0085;m.hex('flap',[[a,y0,w-z0-h],[b,y0,w-z0-h],[b,y0,w-z0],[a,y0,w-z0],[a,y1,w-z1-h],[b,y1,w-z1-h],[b,y1,w-z1],[a,y1,w-z1]])}}}
-  // Evo 6.5: a round 4 inch tip with a rolled edge, sitting in the bumper's cut-out. the muffler itself is up out of sight
-  if(D.tail){const x=-.55,y=.283,zb=-L-.012,tube=(g,sw,ref,P)=>m.grid(g,ref,swUV(sw),36,P.length-1,(u,v)=>{const a=u*Math.PI*2,[q,z]=P[Math.round(v*(P.length-1))];return [x+Math.cos(a)*q,y+Math.sin(a)*q,zb+z]});
+  // Evo 6.5: a round 4 inch tip with a rolled edge, sitting in the bumper's cut-out, with the end of the muffler just showing behind it
+  if(D.tail){const x=-.55,y=.283,zb=-L-.030,tube=(g,sw,ref,P)=>m.grid(g,ref,swUV(sw),36,P.length-1,(u,v)=>{const a=u*Math.PI*2,[q,z]=P[Math.round(v*(P.length-1))];return [x+Math.cos(a)*q,y+Math.sin(a)*q,zb+z]});
     tube('x1','steel',c=>[x,y,c[2]+.01],[[.0490,.34],[.0490,.034],[.0496,.020],[.0508,.011],[.0512,.005],[.0506,.001],[.0492,-.0005]]);
     tube('x2','steel',c=>[x+(c[0]-x)*2,y+(c[1]-y)*2,c[2]+.02],[[.0492,-.0005],[.0474,.001],[.0464,.006],[.0460,.014],[.0460,.040]]);
-    tube('x3','tyre',c=>[x+(c[0]-x)*2,y+(c[1]-y)*2,c[2]+.03],[[.0460,.040],[.0455,.16],[0,.165]])}
+    tube('x3','tyre',c=>[x+(c[0]-x)*2,y+(c[1]-y)*2,c[2]+.03],[[.0460,.040],[.0455,.16],[0,.165]]);
+    const mx=x+.006,my=y+.004;m.grid('x5',[mx,my,-L+.5],swUV('metal'),40,6,(u,v)=>{const a=u*Math.PI*2,[q,z]=[[.050,.0535],[.066,.0540],[.0745,.0560],[.0790,.0605],[.0805,.0680],[.0805,.20],[.0805,.42]][Math.round(v*6)];return [mx+Math.cos(a)*q*1.12,my+Math.sin(a)*q,zb+z]});
+    tube('x6','steel',c=>[x,y,c[2]+.02],[[.0550,.058],[.0545,.050],[.0520,.0460],[.0490,.0445]])}
   // big round exhaust, right-hand side
   if(!D.tail)for(const [x,R] of D.c33?[[.36,1.02]]:D.e1?[[.50,1.12]]:D.wing===3?[[.44,.70],[.55,.70]]:[[-.52,1]]){const y=D.c33?.232:.275-(R<1?.035:0),zb=-L+(D.tail?.005:.045),c=(r,z,g,sw,r2,z2,ref)=>m.grid(g,ref,swUV(sw),24,1,(u,v)=>{const a=u*Math.PI*2,q=mix(r,r2,v);return [x+Math.cos(a)*q*(D.tail?1.28:1),y+Math.sin(a)*q,mix(z,z2,v)]});
     c(.062*R,zb,'x1'+x,'chrome',.058*R,-L+.2,[x,y,-L]);c(.062*R,zb,'x2'+x,D.tail?'metal':'chrome',(D.tail?.047:.052)*R,zb+(D.tail?.05:0),[x,y,0]);c((D.tail?.0475:.052)*R,zb+(D.tail?.012:.004),'x3'+x,'plastic',D.tail?.03:0,zb+(D.tail?.10:.03),[x,y,0]);if(D.tail)c(.032,zb+.09,'x4'+x,'tyre',0,zb+.10,[x,y,-L])}
