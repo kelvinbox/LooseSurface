@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="14d937303e";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="063c477d94";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -881,7 +881,7 @@ function paintAtlas(D,opt){
     if(k3){
       if(rally){poly('#16181c','decal',[[-2.02,.30],[-1.55,.30],[-.62,.90],[-1.04,.93]]);poly('#ffffff','decal',[[-1.47,.30],[-1.36,.30],[-.44,.895],[-.55,.90]]);poly('#16181c','decal',[[-1.28,.30],[-1.21,.30],[-.30,.888],[-.37,.89]]);}
     }else if(D.tail){ // the 6.5's stripe, from photos: white over black over silver along the doors. ahead of the mirror the white sweeps up to the bonnet and the black swells into a flame on the wing
-      const wh=[[-2.3,.901],[.46,.8405],[.54,.8395],[.62,.843],[.71,.851],[.80,.8625],[.88,.8735],[.96,.885]],bt=[[-2.3,.896],[.46,.8355],[.62,.831],[.76,.829],[.86,.834],[.95,.848],[1.04,.872]],lo=[[-2.3,.873],[.46,.810],[.62,.8055],[.80,.798],[.96,.7885],[1.10,.7835],[1.24,.784],[1.38,.7945],[1.50,.812]];
+      const wh=[[-2.3,.901],[.46,.8405],[.54,.8395],[.62,.843],[.71,.8495],[.80,.8575],[.88,.8640],[.955,.8685]],bt=[[-2.3,.896],[.46,.8355],[.62,.831],[.76,.829],[.86,.834],[.95,.848],[1.04,.872]],lo=[[-2.3,.873],[.46,.810],[.62,.8055],[.80,.798],[.96,.7885],[1.10,.7835],[1.24,.784],[1.38,.7945],[1.50,.812]];
       const lw=sm(lo),fr=lw.filter(p=>p[0]>.56),dn=p=>[p[0],p[1]-.0075-.012*sstep(.95,1.30,p[0])*(1-sstep(1.40,1.56,p[0]))];poly('#c9ced2','decal',[[-2.3,.873],...lw,[1.62,.812],...lw.map(dn).reverse()]);
       poly('#121316','decal',[...sm(bt),[1.04,.92],[1.50,.92],...lw.slice().reverse()]);
       for(let i=0;i<9;i++){const z=1.16+i*.036;poly(`rgba(201,206,210,${(.13+.035*i).toFixed(2)})`,'decal',[[z+.10,.92],[1.62,.92],[1.62,.80],...fr.filter(p=>p[0]>z-.06).reverse(),[z-.06,.784]])}
@@ -947,7 +947,7 @@ function paintAtlas(D,opt){
         const f=P=>P.map(p=>[p[0],s*p[1]]),bk=sm([[.985,.97],[1.015,.835],[1.06,.782],[1.13,.758],[1.22,.757],[1.32,.768],[1.42,.788],[1.52,.815],[1.60,.845]]);
         poly('#121316','decal',f([...bk,[1.60,.97]]));for(let i=0;i<9;i++){const z=1.16+i*.036;poly(`rgba(201,206,210,${(.13+.035*i).toFixed(2)})`,'decal',f([[z,.97],...bk.filter(p=>p[0]>z+.10*(.97-p[1])/.27),[1.60,.97]]))}
         for(const [a,b,c,d] of [[1.13,.800,1.30,.782],[1.17,.822,1.36,.800],[1.23,.842,1.41,.818]])line(f([[a,b],[c,d]]),.0035,'rgba(214,218,221,.75)','decal');
-        line(f(sm([[.800,.99],[.868,.880],[.915,.815],[.962,.762],[1.007,.727],[1.055,.707],[1.11,.701],[1.30,.706],[1.60,.716]])),.014,'#ffffff','decal')});
+        line(f(sm([[.925,.99],[.934,.875],[.948,.812],[.972,.765],[1.007,.727],[1.055,.707],[1.11,.701],[1.30,.706],[1.60,.716]])),.014,'#ffffff','decal')});
       poly('#0a0a0b','plastic',[[1.27,.500],[1.17,.470],[1.155,.530]]);
       line([[-1.70,-.68],[-1.67,0],[-1.70,.68]],.007);two(s=>line([[-1.70,s*.68],[-2.12,s*.66]],.007));}
     else if(sal){ // bonnet: two big side vents, a small inlet and creases
