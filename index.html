@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="52cd5590da";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="ae56dad506";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2433,7 +2433,7 @@ const E4G=[{id:'2.0',t:'Standard 4G63'},
 const engs=c=>c.id==='laurel'?ENG:E4G,engOf=(c,q)=>{const L=engs(c);return q&&q.eng!=null&&L[q.eng]?L[q.eng]:c.id==='laurel'?ENG[4]:E4G[0]};
 // cams: a, how far up the revs everything moves; b, what is lost low down
 const CAMS=[{id:'Standard',t:'Smooth and strong from low revs',a:0,b:0},{id:'264°',t:'A mild step up. A little more top end, hardly any lost low down',a:.025,b:.05},
- {id:'272°',t:'Fast road and rally. Pulls harder up top and revs further',a:.055,b:.11},{id:'280°',t:'Race cams. Lumpy idle, lazy low down, screams up top',a:.09,b:.20}];
+ {id:'272°',t:'Fast road and rally. Pulls harder up top and revs further',a:.055,b:.11},{id:'280°',t:'Race cams. Lumpy idle, lazy low down, screams up top',a:.09,b:.20},{id:'290°',t:'Drag cams. Hardly idles, nothing low down, all of it at the top',a:.12,b:.31}];
 const camOf=q=>CAMS[q&&q.cam]||CAMS[0];
 // compression, as built: the ratio each engine left the factory with, or was put together with
 const CRE={RB20E:9.5,RB20DE:10,RB20DET:8.5,RB25DE:10,RB25DET:9,RB26DETT:8.5,RB30E:9,RB30ET:8.3,RB30DETT:8.5};
