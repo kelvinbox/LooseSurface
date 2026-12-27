@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="de88ea5ece";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="3e4fdcd715";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1736,7 +1736,7 @@ function paintK30(D,opt,h){const {both,poly,rect,line,circ,text,sm,clip,setT,BOD
     poly('#0b0c0e','plastic',[[2.6,.602],[1.985,.602],[1.978,ys(.714)],[2.0,ys(.724)],[2.6,ys(.728)]]);poly('#1b1d1f','plastic',[[-2.5,.645],[-2.105,.645],[-2.095,.852],[-2.5,.852]]);poly('#a50c17','tail',[[-2.5,.655],[-2.120,.655],[-2.110,.764],[-2.5,.764]]);poly('#7a4a48','tail',[[-2.5,.770],[-2.110,.770],[-2.102,.842],[-2.5,.842]]);
     both('#101113','plastic',c=>{for(const w of D.wz){c.lineWidth=.018;c.beginPath();c.ellipse(w,D.well[0],D.well[1],D.well[1],0,0,7);c.stroke()}});rect('#161616','plastic',-2.6,.13,5.2,.065);
     // the firm's name on the front doors. it isn't a real one
-    {const px=UV[s]([0,0,.30*LK])[0],Y=y=>UV[s]([0,y,0])[1],ink=/^#(0b0b0d|565a3a|9c0f16|2c1063)$/.test(opt.paint)?'#f1f1ea':'#16181c';if(low||rally)text(ink,'decal','LOOSE CABS',px,Y(.690),32,'italic 900');if(rally)text(ink,'decal',opt.num,UV[s]([0,0,-.60*LK])[0],Y(.675),46)}
+    {const px=UV[s]([0,0,.30*LK])[0],Y=y=>UV[s]([0,y,0])[1],ink=/^#(0b0b0d|565a3a|9c0f16|2c1063|071338)$/.test(opt.paint)?'#f1f1ea':'#16181c';if(low||rally)text(ink,'decal','LOOSE CABS',px,Y(.690),32,'italic 900');if(rally)text(ink,'decal',opt.num,UV[s]([0,0,-.60*LK])[0],Y(.675),46)}
   }
   /* top */
   {const o=UV.T([0,0,0]);setT([-S2,0,0,S,o[0],o[1]]);rect(BODY,'paint',-2.4,-.95,4.8,1.9);if(rf)rect(rf,'decal',-1.55,-.80,2.62,1.6);const two=f=>{f(1);f(-1)},W0=[.975,.93,.83,0,0,.345],scr=SCR(D,W0);
@@ -2827,7 +2827,7 @@ const dragTune=(c,q)=>{const v=k=>(q[k]||0)/2,big=c===CAR()&&DBIG(),B=boostOf(c,
 const RIVAL=()=>DG&&DG.him&&DG.him.net?DG.him.net.c:MATE(); // whoever is in the other lane
 // the other car wears its own paint and wheels
 function mateLook(o){const c=o?o.c:MATE(),g=o?{paint:o.paint,rim:o.rim,plate:o.plate,setup:{wing:o.wing}}:save.garage[c.id],ral=o?o.rally:save.rally,k=[c.id,g.paint,g.rim,g.plate,g.setup.wing,ral,!!o].join();if(looks.k!==k){if(looks.tex)looks.tex.forEach(t=>gl.deleteTexture(t));
-    const m=bodies[c.id+g.setup.wing]||(bodies[c.id+g.setup.wing]=carBody(c.D,true,g.setup.wing)),p=c.paints[o||owned(g.paint)?g.paint:0]||c.paints[0];looks={k,c,D:c.D,mesh:m,wheel:c.wheel(),tex:paintAtlas(c.D,{paint:p[1],plate:g.plate||' ',rally:ral,num:c.num,rim:(c.rims[g.rim]||c.rims[0])[1],scale:.5})}}
+    const m=bodies[c.id+g.setup.wing]||(bodies[c.id+g.setup.wing]=carBody(c.D,true,g.setup.wing)),p=c.paints[o||owned(g.paint,c)?g.paint:0]||c.paints[0];looks={k,c,D:c.D,mesh:m,wheel:c.wheel(),tex:paintAtlas(c.D,{paint:p[1],plate:g.plate||' ',rally:ral,num:c.num,rim:(c.rims[g.rim]||c.rims[0])[1],scale:.5})}}
   looks.wheel=c.wheel();return looks}
 function dragGrid(){
   CR=null;
@@ -3111,13 +3111,13 @@ const CARS=[{id:'evo65',psi:[17,10,45,30,32.5],name:'Evo 6.5',note:'Strong and s
   rims:[['Silver','#8d9296'],['White','#f2f2ee'],['Gold','#b58a3c']],wheel:()=>wh3[save.ten?0:1],wy:.728,ex:.5,lag:1.35,iz:1.56,pw:.985,spool:1.15,rear:.965,rec:'-3',tune:1.055,bars:[4,3.5,4.5]},
  {id:'laurel',rb:1,psi:[14,7,40,24,25.5],name:'Laurel C33',note:'Rear drive, loves a slide',D:LAUREL,num:'33',plate:'LAUREL',paints:[['Dark green','#0f2a1e','#1c4a37'],['White over gold','#e9e5d6','#ece8da'],['Blue black','#0a1026','#16204a'],BLK,SIL],
   rims:[['Silver','#7c8186'],['Gold','#b58a3c'],['Graphite','#44484e']],wheel:()=>wh3[save.ten?3:2],wy:.738,ex:.36,lag:.55,iz:1.62,pw:.95,spool:1.35,rear:.935,rwd:1.9,rec:'-L',tune:.96,bars:[3.5,3,4]},
- {id:'crew',rb:1,psi:[14,7,40,24,25.5],name:'Nissan Crew',note:'Tokyo taxi, light on',D:CREWK,num:'30',plate:'TAXI',paints:[['Olive green','#565a3a','#74784e'],SIL,['Red','#9c0f16','#b3121c'],['Taxi yellow','#f2a500','#f5ad0c'],BLK],
+ {id:'crew',rb:1,psi:[14,7,40,24,25.5],name:'Nissan Crew',note:'Tokyo taxi, light on',D:CREWK,num:'30',plate:'TAXI',paints:[['Olive green','#565a3a','#74784e'],SIL,['Red','#9c0f16','#b3121c'],['Taxi yellow','#f2a500','#f5ad0c'],BLK,['Deep blue','#071338','#0e2259']],
   rims:[['Silver','#9aa0a5'],['Gunmetal','#3a3e43'],['Gold','#b58a3c']],wheel:()=>wh3[save.ten?3:5],wy:.738,ex:.36,lag:.55,iz:1.58,pw:.965,spool:1.35,rear:.925,rwd:1.95,low:.034,rec:'-C',tune:.96,bars:[3.5,2.5,4]},
  {id:'evo1',psi:[28,16,55,38,40.5],name:'Evo 1 race car',note:'Stripped out, 300 kW',D:EVO1,num:'1',plate:'EVO 1',paints:[['Primer','#8b969b','#aab3b7'],WHT,['Lime','#8fa00c','#a3b30e'],['Red','#b5080e','#cc0a12'],BLK],
   rims:[['White','#f2f2ee'],['Graphite','#44484e'],['Gold','#b58a3c']],wheel:()=>save.ten?wh5:wh3[4],wy:.832,ex:.586,lag:1.45,iz:1.54,pw:1.0,spool:1.1,rear:.96,rec:'-1',tune:1.03,bars:[4.5,3.5,4.5]}];
 // earned in the championship
 for(const c of CARS)c.paints.push(['Champion gold','#b07a18','#cf9a2c'],['Midnight purple','#2c1063','#47209a']);
-const owned=i=>i<5||(i===5?save.won.gold:save.won.purple);
+const owned=(i,c=CAR())=>{const n=c.paints.length-2;return i<n||(i===n?save.won.gold:save.won.purple)}; // the last two are the championship ones
 const CAR=()=>CARS.find(c=>c.id===save.car)||CARS[0],MY=()=>save.garage[CAR().id],PAINT=()=>CAR().paints[MY().paint]||CAR().paints[0];
 /* ---------- car setup ---------- */
 // every setting runs -2..2 and 0 is the car as it always was
