@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="9b2df96ed9";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="632f71f4ef";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2334,8 +2334,8 @@ const sound={cl:[],clip(i){return this.cl[i]||(this.cl[i]=new Promise((ok,no)=>{
   for(const l of old.concat(this.tw2||[]))try{l.s.stop();l.v.disconnect()}catch(e){}this.tw2=this.two?[this.two]:[]},
  upd(){if(!this.a||!this.ok)return;const C=CAR();if(!!C.rb!==this.rb)this.bank(C.rb);const dead=EN.b?1:0;const n=this.a.currentTime,dt=clamp(n-this.t0,0,.1),s=(p,v,k=.05)=>p.setTargetAtTime(v,n,k),on=mode!=='menu'&&!paused&&document.body.dataset.v==='hud'?1:0,v=Math.abs(me.vF),gas=PV.on?PV.gas:mode==='done'&&!(DG&&DG.ret)?0:gasNow(),pv=PV.on,DS=pv?pvSpec().S:DG?DG.me.S:TU.tb?TU.S:null,cb=(DS?DS.cb:TU.cb)||0,rl=DG||pv,r0=Math.max(pv?PV.rpm:me.rpm,850+cb*1500),rpm=r0*(cb&&r0<1900?1+cb*.16*(Math.sin(n*4.3)*.6+Math.sin(n*7.1)*.4):1),eo=on||(pv?1:0);this.t0=n;
   // spool lags the throttle; anti-lag keeps it lit while the exhaust is popping
-  const bp=bpK(),tb=DS&&DS.tb,p0=this.sp,tg=gas*(tb?bcAt(DS,rpm*(rl?1:TU.rs)):clamp((rpm-1500)/3300,0,1)),was=this.sp;this.sp+=(tg-this.sp)*Math.min(1,dt*(tg>this.sp?tb?1.35*tb.in_:1.9:me.al>0?.7:2.6));
-  if(this.pg>.5&&gas<.3&&was>.5&&eo&&!TU.na&&!dead&&n-(this.fT||-9)>.7){this.fT=n;this.play(this.ft,(.20+.26*was)*bp,(.94+Math.random()*.14)*(tb?.45+.55*tb.wp:1))}this.pg=gas;
+  const bp=bpK(),tb=DS&&DS.tb,ovs=tb&&DS.run&&DS.run.ov>1?(DS.run.ov-1)*this.sp:0,p0=this.sp,tg=(EN.tb&&!pv?0:1)*gas*(tb?bcAt(DS,rpm*(rl?1:TU.rs)):clamp((rpm-1500)/3300,0,1)),was=this.sp;this.sp+=(tg-this.sp)*Math.min(1,dt*(tg>this.sp?tb?1.35*tb.in_:1.9:me.al>0?.7:2.6));
+  if(this.pg>.5&&gas<.3&&was>.5&&eo&&!(EN.tb&&!pv)&&!TU.na&&!dead&&n-(this.fT||-9)>.7){this.fT=n;this.play(this.ft,(.20+.26*was)*bp,(.94+Math.random()*.14)*(tb?.45+.55*tb.wp:1))}this.pg=gas;
   this.ld=mix(this.ld||0,gas,Math.min(1,dt*(gas>(this.ld||0)?16:11)));const LR=this.LR,nl=LR.length-1,tune=C.rb?rl?1.05:1.15*(.35+.65*TU.lim/7500):C.tune*(rl?1:TU.rf),rs=rpm*(C.rb?tune:1),xs=Math.log(rs),w=LR.map((r,i)=>{const l=Math.log(r),a=i?Math.log(LR[i-1]):-9,b=i<nl?Math.log(LR[i+1]):99;return xs<l?(i?clamp((xs-a)/(l-a),0,1):1):(i<nl?clamp((b-xs)/(b-l),0,1):1)});
   // sitting on the two-step: the recorded launch hold takes over
   const hold=C.rb&&!TU.na&&!dead&&gas>.5&&(pv?PV.hold>0&&PV.k==='ts':DG?DG.ph>0&&!DG.me.go&&DG.me.S.lc&&me.rpm>DG.me.S.lc-500:mode==='count'&&TS()&&me.rpm>TS()-500)?1:0;this.hd=mix(this.hd||0,hold,Math.min(1,dt*(hold?14:30)));if(this.two){s(this.two.v.gain,this.hd*(1-dead),.02);s(this.two.s.playbackRate,clamp(rpm/5480,.72,1.32),.05)}
@@ -2346,7 +2346,7 @@ const sound={cl:[],clip(i){return this.cl[i]||(this.cl[i]=new Promise((ok,no)=>{
   const xr=rl&&DS?rpm/DS.lim:rpm/7500,oc=sstep(.55,.85,xr),of=1-sstep(.30,.58,xr);s(this.ck.gain,clamp((TU.cd||0)*2.6+cb*16*oc-cb*9*of*this.ld,-8,8),.08);s(this.bd.gain,clamp((DS&&DS.li!=null?DS.li:TU.L||0)*6-(TU.cd||0)*.8,-6,6),.1);
   for(const l of this.ly){const i=LR.indexOf(l.r);s(l.s.playbackRate,rpm/l.r*tune,.018);s(l.v.gain,Math.sqrt(w[i]*(l.on?this.ld:1-this.ld))*(1-.85*this.hd)*Math.sqrt(1-.9*lw),.03)}
   const cab=save.cam===2?.55:1;s(this.lp.frequency,(750+rpm*.34+this.ld*2300)*(C.rb?1+1.1*this.ld:1)*(1+cb*.9*oc-cb*.5*of*this.ld+.04*(TU.cd||0))*cab,.04);s(this.eg.gain,n<this.cut?.05:(1-dead)*eo*(.13+.27*this.ld+.08*clamp(rpm/7000,0,1)+cb*.22*lw)*(1+cb*.3*oc),n<this.cut?.008:.025);
-  const f=(1300+2900*Math.pow(this.sp,1.25)+rpm*.16)*(tb?tb.wp:1);for(const t of this.tw)s(t.o.frequency,f*t.k,.05);s(this.ta.b.frequency,f*.93,.05);s(this.ta.v.gain,.55);s(this.tg.gain,(1-dead)*eo*bp*(tb?tb.wh:C.rb?TU.wh:C.lag)*Math.pow(this.sp,1.5)*(.013+.022*clamp((this.sp-p0)/Math.max(dt,.001)*1.4,0,1))*(.45+.55*gas),.07);
+  const f=(1300+2900*Math.pow(this.sp,1.25)+rpm*.16)*(tb?tb.wp:1)*(1+1.6*ovs);for(const t of this.tw)s(t.o.frequency,f*t.k,.05);s(this.ta.b.frequency,f*.93,.05);s(this.ta.v.gain,.55);s(this.tg.gain,(1-dead)*eo*bp*(1+4*ovs)*(tb?tb.wh:C.rb?TU.wh:C.lag)*Math.pow(this.sp,1.5)*(.013+.022*clamp((this.sp-p0)/Math.max(dt,.001)*1.4,0,1))*(.45+.55*gas),.07);
   s(this.wa.v.gain,on*(me.wd>.03?clamp(v/25,.1,1)*.75:0),.06);{const q=DG&&DG.ph<0?DG.me:null,ws=q?clamp(q.wh/17,0,1):0,k=q&&q.wet?on*Math.min(1,.35+(q.wt||0))*(.30+.70*ws):0;[.075,.075,.13].forEach((a,i)=>s(this.wr[i].v.gain,k*a,.16));s(this.wr[0].b.frequency,2500+1300*ws,.2);s(this.wr[1].b.frequency,1250+700*ws,.2)} // wet road: a steady hiss off the tread that rises with the wheels
   const g=me.air>.05?0:1;const lit=inLit(me),tar=!lit&&st.d.tar&&Math.abs(me.lat)<st.d.hw+.2,slp=Math.abs(me.slip||0),bn=DG&&DG.ph<0?clamp((DG.me.wh-DG.me.v)/16,0,1):0,bw=bn&&DG.me.wet?1:0;s(this.rn.v.gain,on*(st.d.rain?.085:0),.3);s(this.rl.v.gain,on*(st.d.rain||st.d.bliz?.12:0),.3);this.sq.forEach((q,i)=>{s(q.v.gain,on*g*(tar&&!st.d.rain?clamp((slp-.10)*3.2,0,1)*clamp(v/11,0,1)*(i?.5:.85):0)+on*bn*(1-bw)*(i?.34:.6),.06);s(q.b.frequency,(i?1340:980)*(.86+.10*clamp(v/35,0,1)+.12*slp),.08)});s(this.gr.v.gain,on*g*(lit?clamp(v/14,0,1)*.62:clamp(v/40,0,1)*(tar?.09:.24)));s(this.gr.b.frequency,260+v*14);s(this.sk.v.gain,on*g*(tar?.25:1)*clamp((Math.abs(me.slip||0)-.12)*1.3,0,.5)*clamp(v/12,0,1)*.5);s(this.wi.v.gain,on*clamp(v/55,0,1)*.05);s(this.tn.v.gain,on*trVol*.85,.15);s(this.tr.v.gain,on*trVol*.16,.15);s(this.tr.b.frequency,480+trVol*420,.2)},
  // the goods train: a three-note air horn, one long and one short, and wheels over the rail joints
@@ -2362,6 +2362,8 @@ const sound={cl:[],clip(i){return this.cl[i]||(this.cl[i]=new Promise((ok,no)=>{
  thunder(k){if(!this.ok)return;this.burst(95,.6,2.6,1.1*clamp(k,.5,1.3));this.burst(260,.4,1.2,.5*clamp(k,.4,1.2))},
  // the big one: a deep boom, tearing metal, then bits coming back down and steam
  boom(){if(!this.ok)return;this.burst(70,.8,1.5,2.2);this.burst(210,.5,.7,1.4);this.burst(1900,.6,.35,1.0,'bandpass');this.bang(1);for(const [t,k] of [[60,.95],[150,.8],[260,.6],[420,.45]])setTimeout(()=>this.bang(k),t);for(const t of [40,130,210,340,520])setTimeout(()=>this.clink(.5+Math.random()*.5),t);setTimeout(()=>this.hiss(1.6),350)},
+ // blades against the housing: a shriek that slides down as it stops
+ grind(){if(!this.ok)return;const A=this.a,t=A.currentTime,o=A.createOscillator(),b=A.createBiquadFilter(),g=A.createGain();o.type='sawtooth';o.frequency.setValueAtTime(5200,t);o.frequency.exponentialRampToValueAtTime(260,t+.75);b.type='bandpass';b.frequency.setValueAtTime(5200,t);b.frequency.exponentialRampToValueAtTime(420,t+.75);b.Q.value=2.2;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.30,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.85);o.connect(b);b.connect(g);g.connect(this.cp);o.start(t);o.stop(t+.9);this.burst(3400,1.2,.5,.55,'bandpass')},
  clink(k){if(!this.ok)return;this.play(this.jt[Math.random()*6|0],.35*k,1.7+Math.random()*1.1,.25);this.burst(4200+Math.random()*2200,14,.16,.30*k,'bandpass')},
  thud(k){this.burst(170,1,.32,clamp(k,.2,1.2)*1.5)},shift(){if(this.a)this.cut=this.a.currentTime+.075;this.burst(3200,.7,.12,.10,'highpass')},
  // gas venting: comes on hard, holds, then snaps shut
@@ -2462,8 +2464,8 @@ const fuB=(c,big)=>big||c.id==='evo1'?1:0,fuI=(q,c,big)=>q&&q.fuel!=null&&FU[q.f
 const fuK=(q,c,big,psi)=>{const i=fuI(q,c,big);return FU[i].k/FU[fuB(c,big)].k*(i?1:1-.006*Math.max(0,psi-18))};
 const fuW=(q,c,big)=>{const i=fuI(q,c,big);return i?FU[i].w-FU[fuB(c,big)].w:fuB(c,big)?big?-15:-9:0};
 const P0=(c,q,big)=>{const e=engOf(c,q,big),P=big?BIGPSI:c.id==='laurel'?e.psi||null:c.psi;const x=(e.dp||0)-(big?E4G[KB.eng].dp:0)-3.2*(crOf(c,q,big)-crDef(c,q,big))+fuW(q,c,big);return P&&x?[...P.slice(0,4),P[4]+x]:P};
-// a chosen turbo cannot be asked for more pressure than its map goes to
-const psiSpec=(c,q,big)=>{const P=P0(c,q,big),t=tbOf(c,q,big);return t?[P[0],P[1],Math.min(P[2],Math.floor((t.su[t.su.length-1][0]-1)*14.7)),P[3],P[4]*(big?.94:1)]:P};
+// a chosen turbo can be asked for a good bit more pressure than its map goes to, at its own risk
+const psiSpec=(c,q,big)=>{const P=P0(c,q,big),t=tbOf(c,q,big);return t?[P[0],P[1],Math.min(P[2],Math.floor((t.su[t.su.length-1][0]*1.25-1)*14.7)),P[3],P[4]*(big?.94:1)]:P};
 const specs={};
 // cams and compression worked into whichever engine is fitted
 function specM(S,c,q,big){const m=camOf(q,big),z=CAMS[big?KB.cam:0],d=crOf(c,q,big)-crDef(c,q,big);const F=FU[fuI(q,c,big)],F0=FU[fuB(c,big)];if(m===z&&!d&&F===F0)return S;const k=[c.id,big?1:0,engOf(c,q,big).id,q.cam,q.cr,q.fuel,'m'].join();if(specs[k])return specs[k];
@@ -2484,10 +2486,11 @@ const TS=()=>{const q=MY().setup;return q.ts===0?0:tsOf(CAR(),q,CAR().id==='evo6
 
 // wear: under what it will stand an engine lasts for ever. over it, time on full boost counts, and faster the further over. every engine is a little different
 const EN={h:0,tol:1,max:99,b:0};
-function enNew(){const c=CAR(),q=MY().setup,P=psiSpec(c,q,!!DG&&DBIG()),r=()=>Math.random();Object.assign(EN,{h:0,tol:.75+r()*.5,max:P?P[4]+r()*1.6-.6:999,p:P?psiOf(c,q,!!DG&&DBIG()):0,b:0,t:0,w:0,sm:0,end:0,cin:0,fire:0,fa:0});BM=[]}
+function enNew(){const c=CAR(),q=MY().setup,P=psiSpec(c,q,!!DG&&DBIG()),r=()=>Math.random();Object.assign(EN,{h:0,tol:.75+r()*.5,max:P?P[4]+r()*1.6-.6:999,p:P?psiOf(c,q,!!DG&&DBIG()):0,b:0,t:0,w:0,sm:0,end:0,tb:0,th:0,tl:.8+r()*.45,mx:(t=>t?t.su[t.su.length-1][0]:0)(tbOf(c,q,!!DG&&DBIG())),cin:0,fire:0,fa:0});BM=[]}
 function enStep(dt,gas,b){
   if(EN.b){EN.t+=dt;enSmoke(dt);return}
   if(mode!=='race'&&!(DG&&DG.ph>0&&mode!=='done')||!EN.p)return;
+  if(EN.mx&&!EN.tb)tbWear(dt,gas,1+EN.p*b/14.7);
   const o=EN.p*(DG?b:Math.min(1,b*1.3))-EN.max;if(o>0&&gas>.5){EN.h+=dt*(.05+.075*o);
     if(EN.h>EN.tol*.45&&(EN.w-=dt)<0){EN.w=.10+Math.random()*.35;sound.bang(.10+Math.random()*.2);const f=[Math.sin(me.yaw),Math.cos(me.yaw)];puff(me.x-f[0]*2.3,me.y+.3,me.z-f[1]*2.3,me.vx*.7,.4,me.vz*.7,.18,1.6,.9,[.30,.32,.36],.30)}
     if(EN.h>EN.tol)enBlow()}
@@ -2533,14 +2536,14 @@ const CAP={RB20DET:235,RB25DET:330,RB26DETT:460,RB30ET:265,RB30DETT:760,evo65:33
 const capF=(c,q,big)=>{const e=engOf(c,q),h=big?736:c.id==='laurel'?crankHp(specE(c,q,false)):c.id==='evo1'?402:crankHp(DSPEC[c.id]);return (CAP[big?'big':c.id==='laurel'?e.id:c.id]||h*1.3)/h};
 // the whole rev range on one turbo at one boost setting: b is the share of the asked-for boost that turns up, T the torque were it all there
 function tbRun(S,e,t,psi,big,c,q){
-  const L=LITRE[e.id]||2,k=S.lim/7500,[kf,vb]=FUEL(e,c,big),pr=1+psi/14.7,mx=t.su[t.su.length-1][0],R=[];
-  const flow=(r,p)=>.0027*(L/2)*r*upT(VE,r/1000/k/7.5)*vb*p*.97*dens(p,.74),full=(1+.35*(S.cb||0))*t.r0*Math.pow(2/L,.85)*Math.pow(Math.max(psi,6)/23.5,.20),mc=t.ch.reduce((a,b)=>b[1]>a[1]?b:a),lim=p=>p<mc[0]?mix(upT(t.ch,p),mc[1],.85):upT(t.ch,p); // past the edge the pressure drops away but the air keeps coming
+  const L=LITRE[e.id]||2,k=S.lim/7500,[kf,vb]=FUEL(e,c,big),pr=1+psi/14.7,m0=t.su[t.su.length-1][0],ov=Math.max(1,pr/m0),mx=m0*ov,R=[]; // ov: spun past the top of its map, everything stretches a little and gets hotter
+  const flow=(r,p)=>.0027*(L/2)*r*upT(VE,r/1000/k/7.5)*vb*p*.97*dens(p,.74),full=(1+.35*(S.cb||0))*t.r0*Math.pow(2/L,.85)*Math.pow(Math.max(psi,6)/23.5,.20),mc=t.ch.reduce((a,b)=>b[1]>a[1]?b:a),lim=q=>{const p=q/ov;return (p<mc[0]?mix(upT(t.ch,p),mc[1],.85):upT(t.ch,p))*(1+.45*(ov-1))}; // past the edge the pressure drops away but the air keeps coming
   let dn=0;for(let r=1000;r<=S.lim+600;r+=250){
     let p=1+(Math.min(pr,mx)-1)*Math.min(1,Math.pow(r/full,3.6)),su=0,ch=0;const p0=p; // what the exhaust can drive at these revs
-    while(p>1.35&&flow(r,p)<upT(t.su,p)*.97)p-=.02;su=p0-p>.2?1:0; // left of the surge line it cannot hold that much
+    while(p>1.35&&flow(r,p)<upT(t.su,p/ov)*.97)p-=.02;su=p0-p>.2?1:0; // left of the surge line it cannot hold that much
     while(p>1.05&&flow(r,p)>lim(p)){p-=.02;ch=1} // past the choke line there is no more air to be had
-    const w=flow(r,p),E=effAt(t,p,w);R.push({r,p,w,E,su,ch,b:pr>1?clamp((p-1)/(pr-1),0,1):1,T:kf*flow(r,pr)*7121/r*(1-(S.cb||0)*(1-sstep(.30,.68,r/S.lim)))*dens(p,E)/dens(p,.74)*(1+.021*(S.crd||0))*fuK(q,c,big,psi)*(1-.09*Math.pow(w/mc[1],2))})} // the harder a small turbine is worked, the more it holds the exhaust back
-  return {R,pr,full}}
+    const w=flow(r,p),E=Math.max(.45,effAt(t,p/ov,w)-(ov-1)*.7);R.push({r,p,w,E,su,ch,b:pr>1?clamp((p-1)/(pr-1),0,1):1,T:kf*flow(r,pr)*7121/r*(1-(S.cb||0)*(1-sstep(.30,.68,r/S.lim)))*dens(p,E)/dens(p,.74)*(1+.021*(S.crd||0))*fuK(q,c,big,psi)*(1-.09*Math.pow(w/mc[1],2))})} // the harder a small turbine is worked, the more it holds the exhaust back
+  return {R,pr,full,ov}}
 function tbSpec(S,c,q,big){const t=tbOf(c,q,big),e=engOf(c,q,big),psi=psiOf(c,q,big),run=tbRun(S,e,t,psi,big,c,q),T=Math.max(...run.R.map(o=>o.T)),d=run.R.slice().reverse(),pw=o=>o.T*(1/run.pr+(1-1/run.pr)*o.b)*o.r;
   const top=run.R.filter(o=>o.r<=S.lim-250).reduce((a,b)=>pw(b)>pw(a)?b:a),best=clamp(top.r+700*S.lim/7500,S.best-500,S.lim-350);
   return {...S,T,psi,run,tb:t,nb:1/run.pr,c:d.map(o=>[o.r,o.T/T]),bc:d.map(o=>[o.r,o.b]),spool:t.in_*Math.pow((LITRE[e.id]||2)/2,.6)*(S.sm||1),best,sw:[best-250,S.lim-100]}}
@@ -2549,13 +2552,23 @@ const bcAt=(S,r)=>S.bc?curve(S.bc,r):clamp((r-1900)/1900,0,1);
 // where full boost arrives, in words, and whether the map gets in the way
 function tbTalk(S){const R=S.run.R.filter(o=>o.r<=S.lim),pk=Math.max(...R.map(o=>o.b)),on=R.find(o=>o.b>pk*.96)||R[R.length-1],psi=Math.round(pk*(S.run.pr-1)*14.7),su=R.some(o=>o.su&&o.r>=3000),end=R[R.length-1];
   const lost=Math.round((pk-end.b)*(S.run.pr-1)*14.7);
-  return `Full boost from about ${on.r.toLocaleString()} rpm.`+(psi<Math.round((S.run.pr-1)*14.7)?` ${psi} psi is all it can make here.`:'')+(lost>1?` Off the edge of its map up top: boost drops ${lost} psi by the limiter.`:su?' Low down it is against the surge line.':'')}
+  return (S.run.ov>1.001?'Past the top of its map, so it is overspinning. ':'')+`Full boost from about ${on.r.toLocaleString()} rpm.`+(psi<Math.round((S.run.pr-1)*14.7)?` ${psi} psi is all it can make here.`:'')+(lost>1?` Off the edge of its map up top: boost drops ${lost} psi by the limiter.`:su?' Low down it is against the surge line.':'')}
 // the compressor map with this engine's own line drawn over it
-function tbMap(S){const t=S.tb,W=300,H=150,mw=130,m0=1,m1=4.8,X=w=>(26+w/mw*(W-32)).toFixed(1),Y=p=>(H-18-(p-m0)/(m1-m0)*(H-26)).toFixed(1),pt=a=>a.map(([p,w])=>X(w)+','+Y(p)).join(' ');
+function tbMap(S){const t=S.tb,W=300,H=150,mw=130,m0=1,m1=Math.max(4.8,S.run.pr+.2),X=w=>(26+w/mw*(W-32)).toFixed(1),Y=p=>(H-18-(p-m0)/(m1-m0)*(H-26)).toFixed(1),pt=a=>a.map(([p,w])=>X(w)+','+Y(p)).join(' ');
   const isl=f=>{const a=[],b=[];for(let i=0;i<=8;i++){const lo=t.su[0][0]+.12+f*.25,hi=t.su[t.su.length-1][0]-.15-f*.5,p=lo+(hi-lo)*i/8,s=upT(t.su,p),c=upT(t.ch,p),z=Math.sin(Math.PI*(i+.35)/8.7)*(.44-f*.26);a.push([p,s+(c-s)*(.55-z)]);b.unshift([p,s+(c-s)*(.55+z)])}return pt(a.concat(b))};
   const L=S.run.R.filter(o=>o.r>=2000&&o.r<=S.lim);
-  return `<svg class="cmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Compressor map for the ${t.id} with this engine's airflow drawn over it">`+[0,30,60,90,120].map(w=>`<path class="g" d="M${X(w)} ${Y(m0)}V${Y(m1)}"/><text x="${X(w)}" y="${H-6}" text-anchor="middle">${w}</text>`).join('')+[1,2,3,4].map(p=>`<path class="g" d="M${X(0)} ${Y(p)}H${X(mw)}"/><text x="20" y="${+Y(p)+4}" text-anchor="end">${p}</text>`).join('')+
+  return `<svg class="cmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Compressor map for the ${t.id} with this engine's airflow drawn over it">`+[0,30,60,90,120].map(w=>`<path class="g" d="M${X(w)} ${Y(m0)}V${Y(m1)}"/><text x="${X(w)}" y="${H-6}" text-anchor="middle">${w}</text>`).join('')+[1,2,3,4,5].filter(p=>p<m1).map(p=>`<path class="g" d="M${X(0)} ${Y(p)}H${X(mw)}"/><text x="20" y="${+Y(p)+4}" text-anchor="end">${p}</text>`).join('')+
   `<polygon class="m" points="${pt(t.su.concat(t.ch.slice().reverse()))}"/><polygon class="i" points="${isl(0)}"/><polygon class="i" points="${isl(1)}"/><polyline class="l" points="${L.map(o=>X(o.w)+','+Y(o.p)).join(' ')}"/><circle class="d" r="4" cx="${X(L[L.length-1].w)}" cy="${Y(L[L.length-1].p)}"/></svg><p class="cap">Airflow in lb/min across, pressure ratio up. The red line is this engine from 2,000 rpm to the limiter.</p>`}
+
+/* a turbo spun past its map: it screams, throws a few sparks, then the wheels touch and it is gone. the engine carries on without it */
+function tbWear(dt,gas,pr){const o=pr/EN.mx-1;if(o>.002&&gas>.5){EN.th+=dt*(.03+2.6*o);if(EN.th>EN.tl*.55&&Math.random()<dt*7){const [x,y,z]=exAt();for(let i=0;i<5;i++)puff(x,y,z,me.vx*.8+(Math.random()-.5)*3,.5+Math.random()*2,me.vz*.8+(Math.random()-.5)*3,.018,0,.3+Math.random()*.3,[7,4,1.4],-1);sound.clink(.25)}if(EN.th>EN.tl)tbBlow()}else EN.th=Math.max(0,EN.th-dt*.01)}
+const exAt=()=>{const f=[Math.sin(me.yaw),Math.cos(me.yaw)],l=Math.max(2.22,bodyOf(me).L+.05),e=CAR().ex;return [me.x-f[0]*l+f[1]*e,me.y+.30,me.z-f[1]*l-f[0]*e]};
+function tbBlow(){EN.tb=1;EN.tq=0;EN.tt=0;if(DG)DG.me.tbd=1;me.al=0;const [x,y,z]=exAt(),f=[Math.sin(me.yaw),Math.cos(me.yaw)],r=()=>Math.random()-.5;
+  sound.bang(1);sound.grind();for(const t of [70,160,300,480])setTimeout(()=>sound.clink(.4+Math.random()*.5),t);big('Turbo blown',2200,'sm');camShake=Math.max(camShake,.4);
+  for(let i=0;i<16;i++)puff(x,y,z,me.vx*.8-f[0]*(1+Math.random()*4)+r()*2,.3+Math.random()*1.6,me.vz*.8-f[1]*(1+Math.random()*4)+r()*2,.10+Math.random()*.14,1.4,.18+Math.random()*.3,[4,1.3,.2],-1);
+  for(let i=0;i<22;i++)puff(x,y,z,me.vx*.85-f[0]*Math.random()*6+r()*5,1+Math.random()*3.5,me.vz*.85-f[1]*Math.random()*6+r()*5,.02+Math.random()*.03,0,.5+Math.random()*.7,[7,4,1.4],-1)}
+// oil through the broken turbo: thick blue-white smoke out of the exhaust, thinning in time
+function tbSmoke(dt){EN.tt+=dt;const k=clamp(1.2-EN.tt*.05,.2,1)*(.45+.55*(inp.gas||0));EN.tq+=dt*34*k;const [x,y,z]=exAt(),f=[Math.sin(me.yaw),Math.cos(me.yaw)],r=()=>Math.random()-.5;while(EN.tq>1){EN.tq--;puff(x,y,z,me.vx*.45-f[0]*2+r()*.7,.35+Math.random()*.6,me.vz*.45-f[1]*2+r()*.7,.20,1.7,1.5+Math.random()*1.1,[.74,.77,.84],.42)}}
 /* ---------- rev counter: a half dial drawn for whichever engine is fitted, gear and speed in the middle ---------- */
 const TA={k:'',n:0};
 // o.zone: [from,to] in green. o.ts: two-step mark. o.best: shift light comes on
@@ -2596,7 +2609,7 @@ function dragPhys(c,dt,thr,up){
     c.th+=((cut?0:thr)-c.th)*Math.min(1,h*(thr>c.th?14:20));
     const al=S.lc&&!c.go&&c.th>.6&&rpm>S.lc-700; // launch control: spark cut in bursts, the fuel lights in the manifold and drives the turbo
     if(al){if(!c.lct&&rpm>S.lc){c.lct=1;c.pop=(c.pop||0)+1}else if(c.lct&&rpm<S.lc-270)c.lct=0}else c.lct=0;
-    const lift=c.dead||c.lct||rpm>S.lim?0:c.th,load=c.go&&!cut?1:al?.70:cut&&S.lc?.95:.45,NO=c.tu.nos===undefined?S.nos:c.tu.nos,bt=(S.lc&&c.go?thr:c.th)*(S.bc?Math.max(al?.75:0,curve(S.bc,rpm*(c.nos?1.12:1))):clamp((rpm-1900)/1900,0,1))*load,nos=S.nos&&NO&&c.go&&!cut&&c.th>.75&&rpm>2600&&(c.b<(c.nos?.97:.86)||c.g>0&&c.wh-c.v<c.v*(c.nos?.13:.09));c.nos=nos;if(nos)c.nt=(c.nt||0)+h; // the computer feeds nitrous in while the turbo is behind, and after that whenever the tyres have grip to spare
+    const lift=c.dead||c.lct||rpm>S.lim?0:c.th,load=c.go&&!cut?1:al?.70:cut&&S.lc?.95:.45,NO=c.tu.nos===undefined?S.nos:c.tu.nos,bt=(S.lc&&c.go?thr:c.th)*(c.tbd?0:1)*(S.bc?Math.max(al?.75:0,curve(S.bc,rpm*(c.nos?1.12:1))):clamp((rpm-1900)/1900,0,1))*load,nos=S.nos&&NO&&c.go&&!cut&&c.th>.75&&rpm>2600&&(c.b<(c.nos?.97:.86)||c.g>0&&c.wh-c.v<c.v*(c.nos?.13:.09));c.nos=nos;if(nos)c.nt=(c.nt||0)+h; // the computer feeds nitrous in while the turbo is behind, and after that whenever the tyres have grip to spare
     if(S.na)c.b=1;else c.b+=(bt-c.b)*h*(bt>c.b?(al?2.6:S.spool)*c.tu.spool*(nos?NO[0]:1):cut?.8:2.4);
     const Te=lift*S.T*(S.bg?(c.tu.drag?S.bg:S.bs)[c.g]:1)*c.k*c.tu.T*curve(S.c,rpm)*((S.nb||.40)+((c.tu.bf||1)-(S.nb||.40))*c.b+(nos?NO[1]:0))-(1-lift)*(26+rpm*.004);
     if(cut){c.sh-=h;if(c.sh<.12&&c.sh+h>=.12){c.g++}if(c.sh<=0)c.sh=0}
@@ -2745,7 +2758,7 @@ function dragResults(){if(mode!=='done'||RP.on)return;if(rpWant(dragResults))ret
   const mt=done?DG.rt[0]+q.sp[4]:99,ht=hd?DG.rt[1]+h.sp[4]:99,win=h?F[0]&&!F[1]?false:F[1]&&!F[0]?true:mt<ht:null,gap=Math.abs(mt-ht);
   $('rh').textContent=!done?EN.b?hd&&!F[1]?'Engine blown. '+name+' wins':'Engine blown':'No time':F[0]?'Disqualified':h&&h.net&&!hd&&!F[1]?h.net.gone?'You win. '+name+' left':h.out?'You win. '+name+' didn’t finish':'You’re home first':h?(F[1]?name+' disqualified. You win':(win?'You win':'Beaten')+(hd&&done?' by '+gap.toFixed(3):'')):q.sp[4].toFixed(3)+' s';
   const row=(a,b,c,k='')=>`<tr${k?` class="${k}"`:''}><td>${a}</td><td>${b}</td>${h?`<td>${c}</td>`:''}</tr>`,k=v=>v?Math.round(v)+' km/h':'';
-  const B=save.best[dKey()],tip=EN.b?'The engine let go. That was more boost than it could take.':!done?(DG.out&&!q.go?'Tap Launch when the last amber lights.':'Hold the gas all the way and shift up when the bar turns green.'):F[0]?'Red light: a reaction under 0.400 is an automatic disqualification. Go as the last amber lights, not before.':q.spin>(q.S.lc&&!q.tu.drag?3:.35)?'Too much wheelspin off the line. Launch with fewer revs, or lift for a moment.':q.bog>.35?'It bogged off the line. Launch with the revs in the green.':q.late>1?'You hit the rev limiter. Shift a little sooner.':q.early>1?'You shifted early. Hold each gear until the bar turns green.':DG.rt[0]>.75?'Good run, slow reaction. Go as the last amber lights.':(q.H||0)>1.2?'You cooked the tyres in the burnout. Let go of the gas in the green.':(q.H||0)<.5?'Good run on cold tyres. A burnout before the line gives them more grip.':DG.nb?'New best. Clean run.':'Clean run.';
+  const B=save.best[dKey()],tip=EN.b?'The engine let go. That was more boost than it could take.':EN.tb?'The turbo let go. It was spinning faster than it could stand.':!done?(DG.out&&!q.go?'Tap Launch when the last amber lights.':'Hold the gas all the way and shift up when the bar turns green.'):F[0]?'Red light: a reaction under 0.400 is an automatic disqualification. Go as the last amber lights, not before.':q.spin>(q.S.lc&&!q.tu.drag?3:.35)?'Too much wheelspin off the line. Launch with fewer revs, or lift for a moment.':q.bog>.35?'It bogged off the line. Launch with the revs in the green.':q.late>1?'You hit the rev limiter. Shift a little sooner.':q.early>1?'You shifted early. Hold each gear until the bar turns green.':DG.rt[0]>.75?'Good run, slow reaction. Go as the last amber lights.':(q.H||0)>1.2?'You cooked the tyres in the burnout. Let go of the gas in the green.':(q.H||0)<.5?'Good run on cold tyres. A burnout before the line gives them more grip.':DG.nb?'New best. Clean run.':'Clean run.';
   $('rt').className='slip';$('rt').innerHTML=!done&&!hd?`<tr class="un"><td>${tip}</td></tr>`:(h?row('','You',name,'hd'):'')+row('Reaction',rr(0),h?rr(1):'')+SPL.filter((_,i)=>i!==1&&i!==3).map((s,i)=>row(s[0],n3(q.sp[i*2]),h?n3(h.sp[i*2]):'',i===2?'me':'')+(i===1?row('',k(q.kph8),h?k(h.kph8):'','sm'):'')).join('')+row('Speed',k(q.kph),h?k(h.kph):'')+(B?`<tr><td>Best</td><td>${n3(B)}</td>${h?'<td></td>':''}</tr>`:'')+`<tr class="un"><td colspan="3">${DG.hit?`Into the tyre wall at ${Math.round(DG.hv*3.6)} km/h.`:DG.miss?`Missed the turn: slow to 40 km/h.`:tip}</td></tr>`;
   $('next').hidden=true;$('again').hidden=false;$('again').textContent='Run again';$('again').disabled=false;nAgainUI();lbNote()}
 // start lights: on the pole between the lanes, and the same set drawn on the screen
@@ -3000,7 +3013,7 @@ function drive(c,dt,I){
   const t=trk(c),d=st.d,DK=d.drift?DRF:0;const f=[Math.sin(c.yaw),Math.cos(c.yaw)],r=[-f[1],f[0]];
   let vF=c.vx*f[0]+c.vz*f[1],vL=c.vx*r[0]+c.vz*r[1];const sp=Math.hypot(vF,vL),off=Math.abs(c.lat)>d.hw+.3;
   c.st+=(I.steer-c.st)*Math.min(1,dt*TU.rate);
-  c.boost+=((I.gas>.3&&!TU.na?TU.tb&&c===me?bcAt(TU.S,c.rpm*TU.rs):1:0)-c.boost)*dt*(I.gas>.3?TU.sp*TU.spool:5);
+  c.boost+=((I.gas>.3&&!TU.na&&!(EN.tb&&c===me)?TU.tb&&c===me?bcAt(TU.S,c.rpm*TU.rs):1:0)-c.boost)*dt*(I.gas>.3?TU.sp*TU.spool:5);
   const slip=sp>1.5?Math.atan2(vL,Math.max(vF,1.5)):0,ab=Math.abs(slip);
   // steering: modest lock turning in, full lock when steering into the slide
   const into=clamp(c.st*Math.sign(slip)*4,0,1)*sstep(.05,.22,ab),lock=mix(.60*TU.lock/(1+Math.max(0,vF)/(DK?DK.sl:15)),DK?DK.lk:.62,into);
@@ -3589,7 +3602,7 @@ function tick(dt){
   if(RP.on){rpTick(dt);sound.upd();return}
   if(mode==='menu'){wingT=Math.max(0,wingT-dt);wingF+=((wingT>0?1:0)-wingF)*Math.min(1,dt*4);if(wingT>0){const w=me.yaw+Math.PI-.62-menuA;menuA+=Math.atan2(Math.sin(w),Math.cos(w))*Math.min(1,dt*4)}else if(!grab.size){idle+=dt;const back=idle>8;turnV+=((back?.16:0)-turnV)*Math.min(1,dt*(back?.8:2.6));menuA+=turnV*dt;if(back){const k=Math.min(1,dt*.7);tilt-=tilt*k;zoom+=(1-zoom)*k}}T+=dt;scene(dt)}
   else if(mode==='podium'){T+=dt;effects(dt)}
-  else if(!paused){const n=Math.max(1,Math.ceil(dt/HZ-.001));for(let i=0;i<n;i++)step(dt/n);effects(dt);bmStep(dt);camera(dt);bmCam(dt);hud();rpRec()}
+  else if(!paused){const n=Math.max(1,Math.ceil(dt/HZ-.001));for(let i=0;i<n;i++)step(dt/n);effects(dt);bmStep(dt);if(EN.tb&&!EN.b)tbSmoke(dt);camera(dt);bmCam(dt);hud();rpRec()}
   if(PV.on)pvStep(dt);sound.upd()}
 function boot(){
   if(!gl){$('load').textContent='This game needs WebGL 2. Update iOS or try Safari.';return}
