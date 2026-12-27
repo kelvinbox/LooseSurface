@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="008ea0e25a";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="06dfe828fd";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3389,7 +3389,7 @@ function surroundings(SM){if(!HDR)return;if(!envT)initEnv();envN=(envN+1)%2;cons
   gl.bindFramebuffer(gl.FRAMEBUFFER,envF);gl.viewport(0,0,ENVN,ENVN);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.depthFunc(gl.LESS);
   for(let n=all?6:1;n>0;n--){envK=(envK+1)%6;const [d,u]=CUBE[envK];gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_CUBE_MAP_POSITIVE_X+envK,envT,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const V=look(p,[p[0]+d[0],p[1]+d[1],p[2]+d[2]],u);opaque(p,mul(PJ,V),V,PJ,SM,[],true);gl.depthFunc(gl.LESS);envP.set(p,envK*3)}
   envPass=false;gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_CUBE_MAP,envT);gl.generateMipmap(gl.TEXTURE_CUBE_MAP);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
-const insides={};const bodyOf=c=>c===me||c.own?CAR().D:c.look?c.look.D:HATCH,inside=c=>{const k=c===me?save.car:c.look?c.look.c.id:'rival';return insides[k]||(insides[k]=carInside(bodyOf(c)))},clear_=c=>HDR&&Math.hypot(c.x-me.x,c.z-me.z)<45;
+const insides={};const bodyOf=c=>c===me||c.own?CAR().D:c.look?c.look.D:HATCH,inside=c=>{const k=c===me?save.car:c.look?c.look.c.id:'rival';return insides[k]||(insides[k]=carInside(bodyOf(c)))},clear_=c=>Math.hypot(c.x-me.x,c.z-me.z)<45; // see-through glass with the driver behind it, whatever the graphics have been turned down to
 function cabins(eye,VP,SM,CM){const L=CM.filter(([c])=>clear_(c)&&!(c===me&&(inCar||mode!=='menu'&&mode!=='podium'&&save.cam===2))).sort((a,b)=>Math.hypot(b[0].x-eye[0],b[0].z-eye[2])-Math.hypot(a[0].x-eye[0],a[0].z-eye[2]));if(!L.length)return; // glass goes on last, over whatever is behind it
   const u=common(P.c,eye,VP,SM);gl.uniform1i(u.uTex,2);gl.uniform1i(u.uMat,3);gl.uniform3fv(u.uDust,st.d.dust.map(v=>v*.6));gl.uniform1f(u.uLit,0);gl.uniform1f(u.uGhost,0);gl.uniform1f(u.uGore,0);gl.uniform1f(u.uBrake,0);gl.uniform1f(u.uArch,1);gl.uniform1f(u.uGlass,2);
   for(const [c,m] of L){const mine=c===me,t=mine?meTex:c.look?c.look.tex:rivTex,b=mine?meMesh:c.look?c.look.mesh:rivMesh;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t[0]);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t[1]);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,mine?me.dirt:.35);dmgUni(u,mine);carBits(u,c,0,mine);gl.uniform1f(u.uGy,c.y);gl.uniform3f(u.uCO,mine?0:c.x-me.x,mine?0:c.y-me.y,mine?0:c.z-me.z);gl.uniformMatrix4fv(u.uM,false,m.B);gl.bindVertexArray(b.v);gl.drawArrays(gl.TRIANGLES,0,b.n)}}
@@ -3410,7 +3410,7 @@ function opaque(eye,VP,VM,PJ,SM,CM,mirror){
   gl.uniform1f(u.uBy,-1000);gl.uniform1f(u.uGlass,0);gl.uniform3f(u.uCO,0,0,0);gl.uniform1f(u.uGy,me.y);
   if(debris&&!mirror){const q=debris,D=me.dm;carBits(u,me,0,1);tex(meTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,me.dirt);gl.uniform1f(u.uArch,1);gl.uniform4f(u.uDmg,D.f[0],D.f[1],0,0);gl.uniform4f(u.uDmS,0,0,2,0);const c=Math.cos(q.b),s=Math.sin(q.b),R=place(q.x,q.y,q.z,q.a);M4(mul(mul(R,basis([1,0,0],[0,c,s],[0,-s,c],[0,0,0])),place(0,-.33,-1.95)));gl.bindVertexArray(meMesh.v);gl.drawArrays(gl.TRIANGLES,0,meMesh.n);dmgUni(u,false)}
   if(mode==='podium'){tex(rivTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uArch,0);for(const p of pods){const g=podMesh[p.k];M4(p.M);gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n)}}
-  if(st.d.strip&&!envPass&&DG){tex(rivTex);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uBrake,0);const put=g=>{gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n)};qDraw(u,M4,put,eye);if(eye[2]<150)crDraw(u,M4,put)}
+  if(st.d.strip&&!envPass&&DG){tex(rivTex);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uBrake,0);const put=g=>{gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n)};const F=planes(VP);qDraw(u,M4,put,eye,F);if(eye[2]<150)crDraw(u,M4,put,F)}
   if(st.d.strip&&!mirror){boards(eye,VP,SM);u=common(P.c,eye,VP,SM);gl.uniform1i(u.uTex,2);gl.uniform1i(u.uMat,3)}
   if(seatB){ckDials(eye,VP,SM,seatB);u=common(P.c,eye,VP,SM);gl.uniform1i(u.uTex,2);gl.uniform1i(u.uMat,3)}
   if(EN.b&&mode!=='menu'){tex(rivTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uArch,0);const b=CM.find(q=>q[0]===me);bmDraw(M4,u,b&&b[1].B)}
@@ -3445,7 +3445,7 @@ function render(){
   let u=common(P.sc,eye,SM,SM);const M4=m=>gl.uniformMatrix4fv(u.uM,false,m);
   M4(place(0,0,0));gl.bindVertexArray(st.sign.v);gl.drawArrays(gl.TRIANGLES,0,st.sign.n);
   for(const [c,m] of CM){if(Math.hypot(c.x-me.x,c.z-me.z)>80)continue;const b=c===me?meMesh:c.look?c.look.mesh:rivMesh;M4(m.B);gl.bindVertexArray(b.v);gl.drawArrays(gl.TRIANGLES,0,b.n);const wm=c===me?myWheel():c.look?c.look.wheel:whMesh;gl.bindVertexArray(wm.v);const s=c===me||c.look?2:1;for(let i=0;i<m.w.length;i+=s){M4(m.w[i]);gl.drawArrays(gl.TRIANGLES,0,wm.n)}}
-  if(st.d.strip&&DG){const put=g=>{gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n)};if(eye[2]<60){const f3=u.uTint;crShadow(M4,put)}}
+  if(st.d.strip&&DG){const put=g=>{gl.bindVertexArray(g.v);gl.drawArrays(gl.TRIANGLES,0,g.n)};if(eye[2]<60)crShadow(M4,put,SP)}
   if(EN.b)bmDraw(M4,u,null);gl.disable(gl.POLYGON_OFFSET_FILL);
   {const N=CM.map(q=>q[0]).sort((a,b)=>Math.hypot(a.x-eye[0],a.z-eye[2])-Math.hypot(b.x-eye[0],b.z-eye[2])).slice(0,5);CN=0;for(const c of N){const g=clamp(1-(c.y-(c.gh??c.y))*1.6,0,1);CYa[CN]=c.gh??c.y;CSa.set([c.x,c.z,Math.sin(c.yaw)*g,Math.cos(c.yaw)*g],CN++*4)}}
   surroundings(SM);
@@ -3631,12 +3631,13 @@ function step(dt){
   else for(const c of cars)if(c!==me)c.vF=0;
   rules(dt);
 }
-let last=0,slow=0,fr=0;const HZ=1/120;
+let last=0,slow=0,fr=0,capd=0;const HZ=1/120;
 function frame(n){
   requestAnimationFrame(frame);const dt=Math.min(.1,(n-last)/1000||.016);last=n;
   if(document.hidden||window.HOLD)return;
   // drop resolution if the phone cannot hold the frame rate
-  if(mode==='race'&&!paused){fr++;slow+=dt>.024?1:0;if(fr===90){if(slow>45){if(ql<2)ql++;else if(HDR&&!save.fast)HDR=false;else if(ql<3)ql++}fr=slow=0}}
+  if(mode==='race'&&!paused){fr++;slow+=dt>.024?1:0;capd+=dt>.031&&dt<.036?1:0;if(fr===90){const cap=capd>76;capd=0;if(slow>45&&cap&&(ql||quality.lp)&&!save.fast){ql=0;quality.lp=1} // held at a steady 30 by the phone itself, as in Low Power Mode: turning things down gains nothing
+    else if(slow>45){if(ql<2)ql++;else if(HDR&&!save.fast)HDR=false;else if(ql<3)ql++}fr=slow=0}}
   tick(dt);render()}
 function tick(dt){
   if(WS>0&&!paused){WS-=dt;if(!NT.live)dt*=mix(1,.28,Math.min(1,WS*1.6))}
@@ -3810,8 +3811,8 @@ function pitProps(d,t,add){const R=rnd,put=(k,s,l,yaw=0,n=1)=>add(k,-l,.0,s,yaw,
 /* ---------- the two cars waiting behind, the crew on the line and the time boards ---------- */
 let CR=null,tbC=null,tbX=null,tbT=null,tbV=null,tbK='';
 const QCAR=[[-43.6,-1,0],[-43.9,1,4],[-51.4,-1,5],[-51.2,1,1]];
-function qDraw(u,M4,put,eye){if(!DG||eye[2]>120)return;gl.uniform1f(u.uArch,1);const D=HATCH,a=D.wz||WZ,b=D.well||[.33,.348];gl.uniform4f(u.uWell,a[0],a[1],b[0],b[1]);for(const [s,e,c] of QCAR){gl.uniform3fv(u.uTint,lin(RIVC[c]));const B=place(-e*LANE,0,s,0);M4(B);put(rivMesh)}
-  gl.uniform1f(u.uArch,0);gl.uniform3f(u.uTint,1,1,1);for(const [s,e] of QCAR)for(const x of [1,-1])for(const z of (D.wz||WZ)){M4(mul(place(-e*LANE,0,s,0),x>0?place(.76,WR,z):mul(place(-.76,WR,z),place(0,0,0,Math.PI))));put(whMesh)}}
+function qDraw(u,M4,put,eye,F){const QC=QCAR.filter(([s,e])=>!F||vis(F,[-e*LANE,.7,s],2.6));if(!QC.length)return;if(!DG||eye[2]>120)return;gl.uniform1f(u.uArch,1);const D=HATCH,a=D.wz||WZ,b=D.well||[.33,.348];gl.uniform4f(u.uWell,a[0],a[1],b[0],b[1]);for(const [s,e,c] of QC){gl.uniform3fv(u.uTint,lin(RIVC[c]));const B=place(-e*LANE,0,s,0),nr=Math.hypot(-e*LANE-eye[0],s-eye[2])<40;gl.uniform1f(u.uGlass,nr?1:0);M4(B);put(rivMesh);if(nr){gl.uniform1f(u.uGlass,0);gl.uniform1f(u.uArch,0);gl.uniform1f(u.uIn,1);gl.uniform3f(u.uTint,1,1,1);put(insides.rival||(insides.rival=carInside(HATCH)));gl.uniform1f(u.uIn,0);gl.uniform1f(u.uArch,1)}}gl.uniform1f(u.uGlass,0);
+  gl.uniform1f(u.uArch,0);gl.uniform3f(u.uTint,1,1,1);for(const [s,e] of QC)for(const x of [1,-1])for(const z of (D.wz||WZ)){M4(mul(place(-e*LANE,0,s,0),x>0?place(.76,WR,z):mul(place(-.76,WR,z),place(0,0,0,Math.PI))));put(whMesh)}}
 /* the boards past the finish: one for each lane, amber on black, winner flashing */
 const TBS=MILE+62;
 function tbDraw(){if(!tbC){tbC=document.createElement('canvas');tbC.width=1024;tbC.height=256;tbX=tbC.getContext('2d')}
@@ -4005,9 +4006,9 @@ function crPose(p,m){const t=CR.T+p.k*7,M=new Array(CRN),J=m.J,go=p.wk>0,X=CRW[p
   const {V,N,B,o}=m,q=new Float32Array(12);for(let i=0,n=m.n;i<n;i++){const i3=i*3,a=B[i3]*12,b=B[i3+1]*12,w=B[i3+2],u=1-w,x=V[i3],y=V[i3+1],z=V[i3+2],nx=N[i3],ny=N[i3+1],nz=N[i3+2],d=i*8;let r=R,A=a;if(w>0){for(let k=0;k<12;k++)q[k]=R[a+k]*u+R[b+k]*w;r=q;A=0}
     for(let k=0;k<3;k++){const c0=r[A+k],c1=r[A+3+k],c2=r[A+6+k];o[d+k]=c0*x+c1*y+c2*z+r[A+9+k];o[d+3+k]=c0*nx+c1*ny+c2*nz}}
   gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,o)}
-function crEach(M4,f){if(!CR||!DG)return;if(!crG)crGear();for(const p of [...CR.m,CR.st]){if(p.off)continue;const m=crG[p.k];if(p.dn!==CR.n||m.who!==p){crPose(p,m);p.dn=CR.n;m.who=p}M4(place(-p.l,0,p.s,p.f,p.h));if(f)f(m);gl.bindVertexArray(m.v);gl.drawElements(gl.TRIANGLES,m.ni,gl.UNSIGNED_SHORT,0)}}
-function crDraw(u,M4,put){gl.uniform3f(u.uTint,1,1,1);crEach(M4,m=>{gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,m.tx[0]);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,m.tx[1])})}
-function crShadow(M4,put){crEach(M4);for(const [s,e] of QCAR){M4(place(-e*LANE,0,s,0));put(rivMesh)}}
+function crEach(M4,f,F){if(!CR||!DG)return;if(!crG)crGear();for(const p of [...CR.m,CR.st]){if(p.off||F&&!vis(F,[-p.l,1,p.s],1.3))continue;const m=crG[p.k];if(p.dn!==CR.n||m.who!==p){crPose(p,m);p.dn=CR.n;m.who=p}M4(place(-p.l,0,p.s,p.f,p.h));if(f)f(m);gl.bindVertexArray(m.v);gl.drawElements(gl.TRIANGLES,m.ni,gl.UNSIGNED_SHORT,0)}}
+function crDraw(u,M4,put,F){gl.uniform3f(u.uTint,1,1,1);crEach(M4,m=>{gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,m.tx[0]);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,m.tx[1])},F)}
+function crShadow(M4,put,F){crEach(M4,null,F);for(const [s,e] of QCAR){if(F&&!vis(F,[-e*LANE,.7,s],2.6))continue;M4(place(-e*LANE,0,s,0));put(rivMesh)}}
 /* ---------- photo finish: when two cars reach the line together, show it again slowly before the results ---------- */
 const RP={on:0,buf:[],done:0,fin:0};
 const rpNew=()=>{Object.assign(RP,{on:0,buf:[],done:0,fin:0,t:0});$('rp').hidden=true};
