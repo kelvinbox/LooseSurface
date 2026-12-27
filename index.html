@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="06dfe828fd";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="45688a22b9";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2627,12 +2627,13 @@ DSPEC.evo1={...DSPEC.evo3,m:1255,T:520,Ie:.17,mu:1.26,st:.97,fs:1.55,fall:1.60,l
     c:[[8800,.60],[8200,.78],[7500,.90],[6800,.98],[5000,1],[4100,.90],[3300,.62],[2500,.42],[1000,.28]]};DSPEC.evo1x={...DSPEC.evo65x,m:1300};
 DSPEC.laurelx={...DSPEC.evo65x,m:1500};
 DSPEC.evo3x={...DSPEC.evo65x,m:1380};
+const SHT=.22,SHD=.08; // how long a gear change takes, and the share of the revs let go during it
 const DMU=1.10,MILE=402.336,SPL=[['60 ft',18.288],['330 ft',100.584],['1/8 mile',201.168],['1000 ft',304.8],['1/4 mile',MILE]],RPM=30/Math.PI;
 const dragCar=(id,tu,k=1)=>({S:(S=>tu.lc==null||tu.lc===(S.lc||0)?S:{...S,lc:tu.lc})(tu.S||DSPEC[id]),tu,k,w:110,wh:0,v:0,x:0,b:0,g:0,cl:0,go:false,sh:0,th:0,et:null,sp:[],kph8:0,kph:0,tr:0,spin:0,bog:0,late:0,early:0,shifts:[],lo:0,lk:0,g1:0});
 // one step of the car. thr 0..1; go: the clutch has been let out; up: change gear now
 function dragPhys(c,dt,thr,up){
   const S=c.S,n=16,h=dt/n,mu=DMU*c.tu.mu*(S.mu?c.tu.drag?S.mu:S.st:1),H=S.hold||[4100,1400,2600],Tl=S.Tl?S.Tl*Math.min(1,c.k)*(c.tu.drag?1:S.tl):S.T;
-  if(up&&c.go&&!c.sh&&c.lk&&c.g<4){c.lk=0;c.g1=1;const r=c.w*RPM;c.shifts.push(r);if(r>S.lim-120)c.late++;else if(r<S.best-900)c.early++;c.sh=.25}
+  if(up&&c.go&&!c.sh&&c.lk&&c.g<4){c.lk=0;c.g1=1;const r=c.w*RPM;c.shifts.push(r);if(r>S.lim-120)c.late++;else if(r<S.best-900)c.early++;c.sh=SHT;c.sr=c.w;c.sd=c.wh-c.v>3?0:SHD}
   for(let i=0;i<n;i++){
     const rpm=c.w*RPM,rat=S.g[c.g]*S.f*c.tu.fin,cut=c.sh>0;
     c.th+=((cut?0:thr)-c.th)*Math.min(1,h*(thr>c.th?14:20));
@@ -2645,7 +2646,7 @@ function dragPhys(c,dt,thr,up){
     const want=c.go&&!cut&&!c.dead?1:0;c.cl+=(want-c.cl)*Math.min(1,h*(want?(c.x<3?13:30):90));
     const dw=c.w-c.wh/S.R*rat;if(want&&c.cl>.9&&Math.abs(dw)<9)c.lk=1; // the clutch is slipped off the line, then stays home
     const Tc=c.cl*(c.lk||c.g1||cut?2.25*S.T:Tl*clamp(1+(rpm-H[0])/(rpm>H[0]?H[1]:H[2]),.12,2.6))*Math.tanh(dw/10);
-    c.w=Math.max(80,c.w+(Te-Tc)/S.Ie*h);
+    c.w=Math.max(80,c.w+(Te-Tc)/S.Ie*h);if(cut)c.w=Math.min(c.w,c.sr*(1-c.sd*(1-c.sh/SHT))); // between gears the revs ease down: with the clutch out they must never climb. a change made on spinning tyres keeps the revs up, or it bogs
     const sl=(c.wh-c.v)/Math.max(c.v,4),F=mu*S.m*9.81*Math.sin((S.mu?c.tu.drag?S.fall:S.fs:1.72)*Math.atan(9.5*sl)),mw=46+(c.go?14:0);
     c.wh=Math.max(0,c.wh+(Tc*rat*.86/S.R-F)/mw*h);
     if(c.x>-.5)c.v=Math.max(0,c.v+(F-.5*1.2*S.cda*c.tu.cda*c.v*c.v-(c.v>.05?S.m*9.81*.013:0))/S.m*h);
@@ -2715,7 +2716,7 @@ function dragStep(dt){
   if(DG.ph===2){const n=Math.floor((DG.t-DG.at)/.5)+1;if(n>DG.n&&n<4){DG.n=n;sound.beep(440,.10)}if(DG.t>=DG.green){DG.ph=3;DG.n=4;sound.beep(880,.28)}}
   // you
   const hold=save.auto&&!q.go?(q.S.lc||q.w*RPM<(q.S.win[0]+q.S.win[1])/2?1:0):I.gas,thr=mode==='done'?(DG.ro&&!DG.turn&&!DG.hit&&!save.auto&&document.body.dataset.v==='hud'?I.gas*(I.shift&&DG.rel||I.brake?0:1):0):hold;if(DG.ro&&q.lk&&!q.sh&&q.g<4&&q.w*RPM>q.S.best)up=true;
-  if(DG.ph>0){dragPhys(q,dt,thr,up);if(up&&q.sh>.24){sound.shift();if(q.b>.5)me.crack=.40+Math.random()*.25;DG.say=q.shifts[q.shifts.length-1]}}
+  if(DG.ph>0){dragPhys(q,dt,thr,up);if(up&&q.sh>SHT-.012){sound.shift();if(q.b>.5)me.crack=.40+Math.random()*.25;DG.say=q.shifts[q.shifts.length-1]}}
   else if(DG.ph===0){const g=save.auto&&DG.t<ROLL?0:thr,to=(850+g*4200)/RPM;DG.g=g;q.w=to<q.w?runDown(q.w,850+g*4200,dt):q.w+(to-q.w)*Math.min(1,dt*6)}
   // the other lane
   const h=DG.him;if(h&&h.net){if(DG.ph>0)nHim(h,dt)}else if(h&&DG.ph>0){const home=h.sp.length>4;if(!h.go&&DG.ph>=2&&DG.t>=DG.green+h.rt-.24)h.go=true;dragPhys(h,dt,home?0:h.go?1:h.w*RPM<h.rev?1:0,h.go&&!home&&h.lk&&h.w*RPM>h.up)}
