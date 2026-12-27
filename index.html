@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="3e4fdcd715";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="9dbe19b407";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3702,7 +3702,7 @@ function hub(){const dr=DR(),cup=save.mode===1,C=save.champ,S=STAGES[save.stage]
   else if(cup){const r=C?C.round:0,[s,k]=CUP[Math.min(r,CUP.length-1)];put('hr','Championship',`Round ${r+1} of ${CUP.length}: ${STAGES[s].name}, ${skyName(STAGES[s],k)}`)}
   else put('hr',S.name,(save.mode===2?['Time trial',skyName(S,save.sky)]:['Single race',skyName(S,save.sky),DIFF[save.diff][0]]).join(', '));
   const q=MY().setup,p=presetOf(q);put('hc',CAR().name,CAR().paints[MY().paint][0]+', '+(p<0?'your own setup':PRESETS[p][0]+' setup'));
-  $('go').textContent=dr&&onl?'Find someone':cup?(C&&C.round?'Start round '+(C.round+1):'Start championship'):dr?'Go to the line':DF()?'Start drifting':save.mode===2?'Start time trial':'Start race'}
+  $('go').textContent=dr&&onl?NT.re?'Rematch '+NT.re.n:'Find someone':cup?(C&&C.round?'Start round '+(C.round+1):'Start championship'):dr?'Go to the line':DF()?'Start drifting':save.mode===2?'Start time trial':'Start race'}
 function menu(){
   const seg=(id,a,v,off)=>$(id).innerHTML=a.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===v}"${off?' disabled':''}>${t}</button>`).join('');
   const df=DF();if(save.mode<3)save.rm=save.mode;const kd=save.mode<3?0:df?2:onl?3:1;seg('kinds',LB.on?['Rally','Drag','Drift','Online']:['Rally','Drag','Drift'],kd);$('kinds').classList.toggle('four',LB.on);seg('modes',['Single','Championship','Time trial'],save.mode);$('modes').hidden=save.mode>2;const cup=save.mode===1,C=save.champ,dr=DR();document.body.classList.toggle('drag',dr);$('stages').hidden=dr;$('dinfo').hidden=!dr&&!df;$('free').hidden=cup;$('cup').hidden=!cup;$('diffs').hidden=save.mode===2||df||dr&&onl;if(dr){seg('diffs',DLEV.map(d=>d[0]),save.drv);seg('skies',['Day','Night'],save.dnight?1:0);seg('power',['736 hp','Standard'],save.big===0?1:0)}else{seg('diffs',DIFF.map(d=>d[0]),cup&&C?C.diff:save.diff,cup&&C);seg('skies',[0,1,2,3].map(k=>skyName(STAGES[stageI()],k)),save.sky)}nList();$('power').hidden=!dr||save.car!=='evo65';$('diffs').classList.toggle('four',dr);$('skies').classList.toggle('four',!dr);$('skies').classList.toggle('two',dr);
@@ -3722,7 +3722,7 @@ pick('stages',i=>{if(DF()){if(i!==(save.dt|0)){save.dt=i;loadStage(dfI())}}else 
 const toRound=()=>{if(save.mode===1){const [s,k]=CUP[save.champ?save.champ.round:0];if(s!==save.stage||k!==save.sky){save.stage=s;save.sky=k;loadStage(s);return}}if(st.d.id!==STAGES[stageI()].id||(st.d.sky||0)!==skyI()){loadStage(stageI());return}resetGrid()};
 pick('modes',i=>{if(i!==save.mode){save.mode=i;toRound()}});$('cupx').addEventListener('click',()=>{if($('cupx').dataset.sure){save.champ=null;delete $('cupx').dataset.sure;$('cupx').textContent='Start over';store();toRound();menu()}else{$('cupx').dataset.sure=1;$('cupx').textContent='Tap again to clear';setTimeout(()=>{delete $('cupx').dataset.sure;$('cupx').textContent='Start over'},3500)}});
 const tab=n=>{$('menu').dataset.p=n;for(const p of document.querySelectorAll('.tp'))p.classList.toggle('on',p.id===n)};
-for(const b of document.querySelectorAll('.bk'))b.addEventListener('click',()=>tab('t0'));$('hr').addEventListener('click',()=>tab('t1'));$('hc').addEventListener('click',()=>tab('t2'));$('cog').addEventListener('click',()=>tab('t3'));
+for(const b of document.querySelectorAll('.bk'))b.addEventListener('click',()=>{nOff();tab('t0');hub()});$('hr').addEventListener('click',()=>tab('t1'));$('hc').addEventListener('click',()=>tab('t2'));$('cog').addEventListener('click',()=>tab('t3'));
 pick('kinds',i=>{const m=[save.rm||0,3,4,3][i];onl=i===3;if(m!==save.mode){save.mode=m;toRound()}});
 const carStep=d=>{save.car=CARS[(CARS.indexOf(CAR())+d+CARS.length)%CARS.length].id;if(!owned(MY().paint))MY().paint=0;setupMenu.h='';repaint();resetGrid();store();menu()};$('cp').addEventListener('click',()=>carStep(-1));$('cx').addEventListener('click',()=>carStep(1));
 {let x=null;$('car').addEventListener('pointerdown',e=>x=e.clientX);addEventListener('pointerup',e=>{if(x!==null&&Math.abs(e.clientX-x)>40)carStep(e.clientX<x?1:-1);x=null});addEventListener('pointercancel',()=>x=null)} // swipe the name to change car
@@ -3744,10 +3744,10 @@ $('ask').addEventListener('submit',e=>{e.preventDefault();if($('aska').value.tri
 const tog=(id,k,f)=>$(id).addEventListener('click',()=>{save[k]=!save[k];store();menu();f&&f()});
 tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad;ql=save.fast?2:0;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{if(sound.m)sound.m.gain.value=save.sound?.85:0});tog('flip','flip');
 $('plate').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7);MY().plate=e.target.value;store();clearTimeout(menu.t);menu.t=setTimeout(repaint,250)});
-$('go').addEventListener('click',()=>onl&&DR()?nLobby():begin());$('again').addEventListener('click',()=>nAgain());$('re').addEventListener('click',begin);$('res2').addEventListener('click',()=>pause(false));
-const home=()=>{wstEnd();nLeave();mode='menu';paused=false;lens=0;toRound();show('menu');tab('t0');menu();$('tune').hidden=false};
+$('go').addEventListener('click',()=>onl&&DR()?NT.re?nRematch(NT.re):nLobby():begin());$('again').addEventListener('click',()=>nAgain());$('re').addEventListener('click',begin);$('res2').addEventListener('click',()=>pause(false));
+const home=()=>{wstEnd();nLeave();nOff();mode='menu';paused=false;lens=0;toRound();show('menu');tab('t0');menu();$('tune').hidden=false};
 // straight from the results into the setup, with the same race waiting behind it
-$('tune').addEventListener('click',()=>{const y=$('sbox').scrollTop||tuneY;home();tab('t2');setupMenu.h='';carTab('s3');setupMenu();$('sbox').scrollTop=y});let tuneY=0;const btN=()=>$('tune').parentNode.classList.toggle('b4',!$('next').hidden&&!$('again').hidden);for(const k of ['next','again'])new MutationObserver(btN).observe($(k),{attributes:true,attributeFilter:['hidden']});btN();$('sbox').addEventListener('scroll',()=>{if($('sbox').offsetParent)tuneY=$('sbox').scrollTop});$('quit').addEventListener('click',home);$('home').addEventListener('click',home);
+$('tune').addEventListener('click',()=>{const y=$('sbox').scrollTop||tuneY,l=DG&&DG.him&&DG.him.net?NT.last:null;home();if(l){NT.re=l;onl=true;hub()}tab('t2');setupMenu.h='';carTab('s3');setupMenu();$('sbox').scrollTop=y});let tuneY=0;const btN=()=>$('tune').parentNode.classList.toggle('b4',!$('next').hidden&&!$('again').hidden);for(const k of ['next','again'])new MutationObserver(btN).observe($(k),{attributes:true,attributeFilter:['hidden']});btN();$('sbox').addEventListener('scroll',()=>{if($('sbox').offsetParent)tuneY=$('sbox').scrollTop});$('quit').addEventListener('click',home);$('home').addEventListener('click',home);
 $('next').addEventListener('click',()=>{if(save.mode===1){if(table&&table.last){podium()}else begin();return}if(DF()){save.dt=((save.dt|0)+1)%DFS.length;store();loadStage(dfI());begin();return}save.stage=(save.stage+1)%STRIP;store();loadStage(save.stage);begin()});
 $('pz').addEventListener('click',()=>pause(true));$('cam').addEventListener('click',nextCam);
 
@@ -4240,10 +4240,10 @@ function nSock(up,down){const ws=new WebSocket(NURL),S={ch:{},ref:0};let hb=0,de
     else if(m.event==='phx_close'||m.event==='phx_error')c.h.fail&&c.h.fail()};
   return S}
 
-const NT={id:lbId(),s:null,peers:[],sent:'',ts:-1e9,back:2000,room:null,live:false,out:null,inv:null,mute:{},want:0};
+const NT={id:lbId(),s:null,peers:[],sent:'',ts:-1e9,back:2000,room:null,live:false,out:null,inv:null,mute:{},want:0,last:null,re:null,tk:0,look:0};
 const nMine=()=>({c:dId(save.car),p:MY().paint|0,r:MY().rim|0,w:MY().setup.wing|0,d:MY().setup.tyre===2?1:0,s:save.rally?1:0});
 const nCar=o=>{const c=(o&&(o.c==='evo65x'||CARS.some(k=>k.id===o.c)))?o.c:'evo65',C=CARS.find(k=>k.id===c.replace('x',''));o=o||{};return {id:c,C,p:C.paints[o.p|0]?o.p|0:0,r:C.rims[o.r|0]?o.r|0:0,w:num(o.w,-2,2)|0,d:o.d?1:0,s:!!o.s}};
-const nFree=()=>mode==='menu'&&document.body.dataset.v==='menu'&&!NT.room&&!NT.out;
+const nFree=()=>!NT.room&&!NT.out&&(mode==='menu'&&document.body.dataset.v==='menu'||mode==='done'&&document.body.dataset.v==='res');
 const nBest=()=>{let b=0;for(const c of CARS)for(const x of ['','+736'])for(const n of ['','@2']){const v=save.best['ruapuna'+c.rec+x+n];if(v&&(!b||v<b))b=v}return Math.round(b*1000)};
 const nOK=()=>LB.on&&!!save.lb&&!document.hidden&&typeof WebSocket==='function';
 function nUp(){if(NT.s||!nOK()||now_()<NT.want)return;const S=NT.s=nSock(()=>{if(NT.s===S)S.join('lobby',{ready(){NT.back=2000;NT.sent='';NT.ts=-1e9;nTick()},msg:nMsg,fail(){nDown()},peers:nPeers},NT.id)},()=>{if(NT.s===S)nDown()})}
@@ -4263,18 +4263,23 @@ let nCard=null;const nShut=()=>{$('inv').hidden=true;nCard=null;clearTimeout(nSh
 function nBox(t,a,fa,b,fb){$('invm').textContent=t;$('invn').hidden=!a;$('invn').textContent=a||'';$('invy').hidden=!b;$('invy').textContent=b||'';nCard={fa,fb};$('inv').hidden=false}
 const nSay=t=>{NT.out=null;nBox(t,null,null,'OK',nShut)};
 const nSend=(e,p)=>NT.s&&NT.s.send('lobby',e,{...p,f:NT.id});
-function nAsk(p){if(!nFree())return;sound.start();const room=lbId();NT.out={to:p.k,n:p.n,room,o:nMine()};nSend('inv',{to:p.k,n:save.lb.n,room,o:nMine(),dn:save.dnight?1:0});NT.out.dn=save.dnight?1:0;nBox('Waiting for '+p.n,'Cancel',nCancel);clearTimeout(nShut.t);nShut.t=setTimeout(()=>{if(NT.out&&NT.out.room===room){nSend('can',{to:p.k,room});nSay(p.n+' didn’t answer.')}},25000)}
+function nAsk(p,re){if(!nFree())return;sound.start();const room=lbId();NT.out={to:p.k,n:p.n,room,o:nMine(),re};nSend('inv',{to:p.k,n:save.lb.n,room,o:nMine(),dn:save.dnight?1:0,re:re?1:0});NT.out.dn=save.dnight?1:0;nBox('Waiting for '+p.n,'Cancel',nCancel);clearTimeout(nShut.t);nShut.t=setTimeout(()=>{if(NT.out&&NT.out.room===room){nSend('can',{to:p.k,room});nSay(p.n+' didn’t answer.')}},25000)}
+// the same person again. if the line between you has closed, find them on the list and ask; they get a card wherever they are in the game
+function nRematch(l,t0=now_()){if(!l||NT.room||NT.out)return;const tk=++NT.tk,stop=()=>{NT.tk++;NT.look=0;nShut()};NT.look=l.f;nBox('Getting '+l.n+' back','Cancel',stop);NT.want=0;NT.back=2000;
+  const go=()=>{if(tk!==NT.tk||NT.room)return;nTick();const c=NT.s&&NT.s.ch.lobby,on=c&&c.ok,p=on&&NT.peers.find(q=>q.k===l.f);if(p){NT.look=0;nAsk(p,{l,t0});return}
+    if(now_()-t0>14000){NT.look=0;nSay(on?l.n+' isn’t online right now.':'Couldn’t get online. Check your signal and try again.');return}setTimeout(go,300)};go()}
+const nOff=()=>{NT.re=null;NT.look=0;NT.tk++};
 function nCancel(){if(NT.out)nSend('can',{to:NT.out.to,room:NT.out.room});NT.out=null;nShut()}
 function nMsg(e,m){if(m.to!==NT.id)return;const f=nId(m.f),r=nId(m.room);if(!f||!r)return;
-  if(e==='inv'){const n=nName(m.n);if(NT.out&&NT.out.to===f){if(NT.id<f)return;NT.out=null;nShut();nJoin(false,f,n,m.o,r,m.dn);return} // asked each other at the same moment
+  if(e==='inv'){const n=nName(m.n);if(!NT.room&&!NT.out&&NT.look===f){NT.look=0;NT.tk++;nShut();nJoin(false,f,n,m.o,r,m.dn);return}if(NT.out&&NT.out.to===f){if(NT.id<f)return;NT.out=null;nShut();nJoin(false,f,n,m.o,r,m.dn);return} // asked each other at the same moment
     if((NT.mute[f]||0)>now_()){nSend('no',{to:f,room:r,b:0});return}if(!nFree()||NT.inv||!$('nick').hidden||!$('ask').hidden){nSend('no',{to:f,room:r,b:1});return}
     NT.inv={f,r};sound.beep&&sound.a&&(sound.beep(880,.12),sound.beep(1175,.2,.14));const done=()=>{NT.inv=null;nShut()};
-    nBox(`${n} wants to race`,'Not now',()=>{done();NT.mute[f]=now_()+60000;nSend('no',{to:f,room:r,b:0})},'Race',()=>{done();sound.start();nJoin(false,f,n,m.o,r,m.dn)});clearTimeout(nShut.t);nShut.t=setTimeout(done,24000)}
+    nBox(m.re?`${n} wants a rematch`:`${n} wants to race`,'Not now',()=>{done();NT.mute[f]=now_()+60000;nSend('no',{to:f,room:r,b:0})},'Race',()=>{done();sound.start();nJoin(false,f,n,m.o,r,m.dn)});clearTimeout(nShut.t);nShut.t=setTimeout(done,24000)}
   else if(e==='can'){if(NT.inv&&NT.inv.r===r){NT.inv=null;nShut()}}
-  else if(NT.out&&NT.out.room===r&&NT.out.to===f){const o=NT.out;if(e==='no')nSay(o.n+(m.b?' is busy right now.':' can’t race right now.'));else if(e==='acc'){NT.out=null;nShut();nJoin(true,f,o.n,m.o,r,o.dn)}}}
+  else if(NT.out&&NT.out.room===r&&NT.out.to===f){const o=NT.out;if(e==='no'&&m.b&&o.re&&now_()-o.re.t0<22000){NT.out=null;const tk=++NT.tk;nBox('Waiting for '+o.n,'Cancel',()=>{NT.tk++;nShut()});setTimeout(()=>tk===NT.tk&&nRematch(o.re.l,o.re.t0),1600)}else if(e==='no')nSay(o.n+(m.b?' is busy right now.':' can’t race right now.'));else if(e==='acc'){NT.out=null;nShut();nJoin(true,f,o.n,m.o,r,o.dn)}}}
 
 /* the two of you, on a channel of your own */
-function nJoin(host,f,n,o,room,dn){if(NT.room||!NT.s)return;if(!host)nSend('acc',{to:f,room,o:nMine()});
+function nJoin(host,f,n,o,room,dn){if(NT.room||!NT.s)return;NT.tk++;NT.look=0;if(!host)nSend('acc',{to:f,room,o:nMine()});
   const R=NT.room={t:'race-'+room,host,f,n,car:nCar(o),dn:dn?1:0,rn:0,off:0,rtt:1e9,got:0,k:0,mine:false,theirs:false,last:now_(),wait:1};
   nBox('Off to the line with '+n,'Cancel',()=>{nLeave();nShut()});$('lob').hidden=true;
   R.fail=setTimeout(()=>{if(NT.room===R&&R.wait){nLeave();nSay('Couldn’t connect to '+n+'.')}},25000);
@@ -4283,7 +4288,7 @@ const nTo=(R,e,p)=>NT.s&&NT.s.send(R.t,e,p);
 // say hello until both cars are ready. the guest also works out how far apart the two clocks are
 function nMeet(R){clearInterval(R.iv);R.iv=setInterval(()=>{if(NT.room!==R||!R.wait){clearInterval(R.iv);return}if(!R.host&&R.k<8)nTo(R,'pi',{a:now_()});else nTo(R,'rdy',{rn:R.rn});if(R.host&&R.mine&&R.theirs)nGo(R)},220)}
 function nGo(R){if(!R.wait)return;const rn=R.rn+1,at=now_()+1300,sd=Math.random();for(const d of [0,200,450])setTimeout(()=>NT.room===R&&nTo(R,'go',{rn,at,sd}),d);nSet(R,rn,at,sd)}
-function nSet(R,rn,at,sd){if(rn<=R.rn)return;R.rn=rn;R.sd=sd;R.wait=0;clearInterval(R.iv);clearTimeout(R.fail);setTimeout(()=>{if(NT.room!==R)return;nShut();$('lob').hidden=true;R.mine=R.theirs=false;R.st=null;R.last=now_();save.mode=3;save.dnight=R.dn;NT.live=true;begin()},Math.max(0,at-now_()))}
+function nSet(R,rn,at,sd){if(rn<=R.rn)return;R.rn=rn;R.sd=sd;R.wait=0;clearInterval(R.iv);clearTimeout(R.fail);setTimeout(()=>{if(NT.room!==R)return;nShut();$('lob').hidden=true;R.mine=R.theirs=false;R.st=null;R.last=now_();save.mode=3;save.dnight=R.dn;NT.live=true;NT.last={f:R.f,n:R.n};NT.re=null;begin()},Math.max(0,at-now_()))}
 function nGot(R,e,m){if(NT.room!==R)return;R.last=now_();
   if(e==='pi'){if(R.host)nTo(R,'po',{a:num(m.a,0,1e13),b:now_()})}
   else if(e==='po'){const t=now_(),q=t-num(m.a,0,1e13);R.k++;if(q>=0&&q<R.rtt){R.rtt=q;R.off=num(m.b,0,1e13)-(num(m.a,0,1e13)+t)/2}}
@@ -4304,10 +4309,10 @@ function nHim(h,dt){const R=NT.room,s=R&&R.st;if(R&&now_()-R.last>7000)nGone('lo
   if(DG.shown&&!DG.upd&&!DG.had&&h.sp.length>4){DG.upd=1;dragResults()}}
 const nLook=R=>{const k=R.car;return mateLook({c:k.C,paint:k.p,rim:k.r,wing:k.w,plate:R.n.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7),rally:k.s})};
 // gone: they left or the line dropped. your run carries on
-function nGone(why){const R=NT.room;if(!R)return;const S=NT.s;NT.room=null;clearInterval(R.iv);clearTimeout(R.fail);if(S)S.leave(R.t);const live=NT.live;NT.live=false;if(live&&DG&&DG.him&&DG.him.net){DG.him.net.gone=1;if(mode!=='done')big(R.n+(why==='left'?' left':' dropped out'),1600,'sm')}else if(R.wait&&document.body.dataset.v==='menu')nSay(R.n+(why==='left'?' pulled out.':' dropped out.'));nAgainUI()}
+function nGone(why){const R=NT.room;if(!R)return;const S=NT.s;NT.room=null;clearInterval(R.iv);clearTimeout(R.fail);if(S)S.leave(R.t);const live=NT.live;NT.live=false;if(live&&DG&&DG.him&&DG.him.net){DG.him.net.gone=1;if(mode!=='done')big(R.n+(why==='left'?' left':' dropped out'),1600,'sm')}else if(R.wait)nSay(R.n+(why==='left'?' pulled out.':' dropped out.'));nAgainUI();if(live&&(R.asked||R.wait)&&document.body.dataset.v==='res')nRematch({f:R.f,n:R.n})}
 function nLeave(){const R=NT.room;if(!R)return;nTo(R,'bye',{});NT.room=null;NT.live=false;clearInterval(R.iv);clearTimeout(R.fail);const S=NT.s;setTimeout(()=>S&&S.leave(R.t),150);if(DG&&DG.him&&DG.him.net)DG.him.net.gone=1}
-function nAgainUI(){if(document.body.dataset.v!=='res'||!DG||!DG.him||!DG.him.net)return;const R=NT.room,b=$('again');b.disabled=!!(R&&R.asked);b.textContent=!R?'Run again':R.asked?'Waiting':R.again?'Yes, again':'Race again'}
-function nAgain(){const R=NT.room;if(!R)return begin();if(R.asked)return;R.asked=1;const say=()=>{if(NT.room===R&&R.asked){nTo(R,'ag',{rn:R.rn});setTimeout(say,900)}};say();nAgainUI();if(R.again)nRe(R)}
+function nAgainUI(){if(document.body.dataset.v!=='res'||!DG||!DG.him||!DG.him.net)return;const R=NT.room,b=$('again');b.disabled=!!(R&&R.asked);b.textContent=!R?'Race again':R.asked?'Waiting':R.again?'Yes, again':'Race again'}
+function nAgain(){const R=NT.room;if(!R)return DG&&DG.him&&DG.him.net&&NT.last?nRematch(NT.last):begin();if(R.asked)return;R.asked=1;const say=()=>{if(NT.room===R&&R.asked){nTo(R,'ag',{rn:R.rn});setTimeout(say,900)}};say();nAgainUI();if(R.again)nRe(R)}
 function nRe(R){R.asked=R.again=0;$('again').disabled=false;for(const d of [0,300])setTimeout(()=>NT.room===R&&nTo(R,'ag',{rn:R.rn}),d);R.wait=1;R.mine=true;R.theirs=false;nMeet(R)}
 
 const nLobby=()=>{if(!save.lb){lbForm();return}$('lob').hidden=false;NT.want=0;nTick();nList()};$('lox').addEventListener('click',()=>$('lob').hidden=true);
