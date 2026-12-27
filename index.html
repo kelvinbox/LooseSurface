@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="02c03c46fa";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="cc2b436143";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2442,7 +2442,7 @@ const E4G=[{id:'2.0',t:'Standard 4G63'},
  {id:'2.1',t:'Destroked 4G64 block: loves revs, wakes up later',rf:1.08,tf:1.02,sf:.90,dp:3},
  {id:'2.4',t:'Stroked 4G64: big torque, early boost, fewer revs',rf:.89,tf:1.19,sf:1.32,dp:-2.5},
  {id:'2.3',t:'Stroked 4G63: more torque everywhere and boost sooner',rf:.94,tf:1.12,sf:1.2,dp:-1.5}];
-// the 736 hp 6.5 as Kelvin built it: 2.3 stroker, 272 cams, GT4046R. unset parts mean these on that tune, and standard ones everywhere else
+// the 736 hp 6.5 as Kelvin built it: 2.3 stroker, 272 cams, GT4094R. unset parts mean these on that tune, and standard ones everywhere else
 const KB={eng:3,cam:2,tb:9};
 const engs=c=>c.id==='laurel'?ENG:[E4G[0],E4G[1],E4G[3],E4G[2]],engOf=(c,q,big)=>{const L=c.id==='laurel'?ENG:E4G;return q&&q.eng!=null&&L[q.eng]?L[q.eng]:c.id==='laurel'?ENG[4]:E4G[big?KB.eng:0]};
 // cams: a, how far up the revs everything moves; b, what is lost low down
@@ -2499,12 +2499,12 @@ function enBlow(){EN.b=1;EN.t=0;if(DG)DG.me.dead=1;me.al=0;me.pg=0;const f=[Math
 // steam and oil smoke pouring out of the bonnet, thinning as it cools
 function enSmoke(dt){const k=clamp(1.25-EN.t*.06,.25,1);EN.sm+=dt*42*k;const f=[Math.sin(me.yaw),Math.cos(me.yaw)],r=()=>Math.random()-.5;while(EN.sm>1){EN.sm--;const w=Math.random()<.45,z=1.2+r()*.8,s=r()*1.1;puff(me.x+f[0]*z+f[1]*s,me.y+.82,me.z+f[1]*z-f[0]*s,me.vx*.55+r()*.8,1.3+Math.random()*1.4,me.vz*.55+r()*.8,.28,1.9,1.3+Math.random()*1.2,w?[.88,.89,.90]:[.10,.10,.11],w?.26:.36)}}
 /* ---------- turbo choice: how much air the engine swallows, laid over what each compressor can deliver ---------- */
-// su, ch: the left (surge) and right (choke) edges of the compressor map as [pressure ratio, lb/min]. The GT4202R, G35 and G42 are read off their published maps.
+// su, ch: the left (surge) and right (choke) edges of the compressor map as [pressure ratio, lb/min]. The GT4202R, GT4094R, G35 and G42 are read off their published maps.
 // The others are those shapes scaled to the flow each one is rated for. pk: best efficiency. r0: revs for 1.6 bar on a two-litre. in_: how quickly it spins up. wh, wp: whistle loudness and pitch
 const M42={su:[[1.45,16],[1.73,24],[2.03,29],[2.45,34],[3.07,45],[3.75,60],[4.52,70]],ch:[[1.28,40],[1.45,50],[1.62,61],[1.9,73],[2.25,85],[2.68,93],[3.3,96.5],[4,92],[4.52,80]]},
  M35={su:[[1.33,10],[1.63,15],[2.07,21],[2.57,27],[3,36],[3.5,48],[4.07,51]],ch:[[1.17,33],[1.3,47],[1.52,62],[1.77,77],[2.03,85],[2.33,94],[2.6,100],[3,97],[3.5,93],[3.9,82],[4.07,74]]},
  MG4={su:[[1.3,13],[1.47,17],[1.77,21],[2.08,28],[2.5,34],[2.93,40],[3.5,47],[3.85,62],[4.15,74]],ch:[[1.13,38],[1.3,63],[1.44,75],[1.62,87],[1.8,97],[2.02,106],[2.27,113],[3,110],[3.3,107],[3.6,101],[4,88],[4.15,79]]},
- M40={su:[[1.4,12],[1.62,17],[1.97,22],[2.42,30],[3.03,46],[3.7,56],[4.35,61]],ch:[[1.25,38],[1.35,49],[1.5,60],[1.73,69],[2.1,75.5],[2.5,80],[3.15,82],[3.7,79],[4.2,70],[4.35,66]]}, // the GT4094R's map, the nearest published one to a GT4046R
+ M40={su:[[1.4,12],[1.62,17],[1.97,22],[2.42,30],[3.03,46],[3.7,56],[4.35,61]],ch:[[1.25,38],[1.35,49],[1.5,60],[1.73,69],[2.1,75.5],[2.5,80],[3.15,82],[3.7,79],[4.2,70],[4.35,66]]}, // the GT4094R's map
  mapX=(m,a,b=a)=>({su:m.su.map(([p,w])=>[p,w*a]),ch:m.ch.map(([p,w])=>[p,w*b])});
 const TB=[null,
  {id:'G25-660',t:'54 mm. Small and sharp: on boost early, out of breath up top',...mapX(M35,.63),pk:.79,r0:3550,in_:1.95,wh:.7,wp:1.25},
@@ -2515,7 +2515,7 @@ const TB=[null,
  {id:'G42-1200',t:'73 mm. Wide map, huge top end, wants revs',...MG4,pk:.79,r0:5650,in_:1.08,wh:1.25,wp:.94},
  {id:'GT4202R',t:'76 mm. Old-school big single: nothing, nothing, everything',...M42,pk:.78,r0:6050,in_:.88,wh:1.35,wp:.90},
  {id:'T51R SPL',t:'76 mm. The legend. Laggy, and it howls',...mapX(M42,.90,1.02),pk:.76,r0:6250,in_:.84,wh:2.3,wp:.80},
- {id:'GT4046R',t:'GT40 frame. What the 736 hp 6.5 was built with',...M40,pk:.78,r0:4850,in_:1.2,wh:1.25,wp:.95}];
+ {id:'GT4094R',t:'94 mm wheel. What the 736 hp 6.5 was built with',...M40,pk:.78,r0:4850,in_:1.2,wh:1.25,wp:.95}];
 const TBO=[0,1,2,3,4,5,9,6,7,8],tbI=(q,big)=>big?q&&q.tb||KB.tb:q&&q.tb|0; // smallest to biggest
 const tbOf=(c,q,big)=>{const i=tbI(q,big);return i&&TB[i]&&P0(c,q,big)?TB[i]:null};
 // table lookup for tables that go up
