@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="19adc51c27";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="008ea0e25a";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2476,7 +2476,9 @@ const specs={};
 function specM(S,c,q,big){const m=camOf(q,big),z=CAMS[big?KB.cam:0],d=crOf(c,q,big)-crDef(c,q,big);const F=FU[fuI(q,c,big)],F0=FU[fuB(c,big)];if(m===z&&!d&&F===F0)return S;const k=[c.id,big?1:0,engOf(c,q,big).id,q.cam,q.cr,q.fuel,'m'].join();if(specs[k])return specs[k];
   const ka=(1+m.a)/(1+z.a),up=v=>Math.round(v*ka/50)*50,R=specs[k]={...S,T:S.T*(1+.021*d)*F.k/F0.k,lim:up(S.lim),best:up(S.best),win:S.win.map(up),sw:S.sw.map(up),c:S.c.map(([r,v])=>{const l=1-sstep(.30,.68,r/S.lim);return [r*ka,v*(1-m.b*l)/(1-z.b*l)]}),cb:m.b,crd:d,sm:(1-.5*(m.b-z.b))*(1+.03*d)*F.sp/F0.sp};
   R.spool=(S.spool||2)*R.sm;if(S.lc)R.lc=up(S.lc);if(S.hold)R.hold=[up(S.hold[0]),S.hold[1],S.hold[2]];return R}
-function specOf(c,q,big){const S=specM(specE(c,q,big),c,q,big);if(!tbOf(c,q,big))return S;const k=[c.id,big?1:0,engOf(c,q,big).id,q.tb,q.cam,q.cr,q.fuel,psiOf(c,q,big)].join();return specs[k]||(specs[k]=tbSpec(S,c,q,big))}
+// the strokers on the 736 hp tune are limited at 9,000 and changed at 8,500, whatever cams are in them. lb is still where the head wants to stop breathing
+const STR=(c,q,big)=>big&&/2\.[34]/.test(engOf(c,q,big).id);
+function specOf(c,q,big){let S=specM(specE(c,q,big),c,q,big);if(STR(c,q,big))S={...S,lb:S.lim,lim:9000};if(!tbOf(c,q,big))return S;const k=[c.id,big?1:0,engOf(c,q,big).id,q.tb,q.cam,q.cr,q.fuel,psiOf(c,q,big)].join();return specs[k]||(specs[k]=STR(c,q,big)?{...tbSpec(S,c,q,big),best:8500,sw:[8400,8900]}:tbSpec(S,c,q,big))}
 function specE(c,q,big){const e=engOf(c,q,big),o=big?E4G[KB.eng]:{},b=DSPEC[big?c.id+'x':c.id],k=c.id+big+e.id;if(specs[k])return specs[k];
   if(c.id==='laurel')return specs[k]={...DSPEC.laurel,fs:1.44,fall:1.44,...e,na:!e.psi,psi:e.psi?e.psi[0]:0,spool:e.ds||DSPEC.laurel.spool};if(!e.rf&&!big)return specs[k]={...b,li:0};
   const g=n=>(e[n]||1)/(o[n]||1),f=v=>Math.round(v*g('rf')/50)*50,S=specs[k]={...b,cb:big?CAMS[KB.cam].b:0,li:(LITRE[e.id]||2)-2,T:b.T*g('tf'),lim:f(b.lim),best:f(b.best),win:b.win.map(f),sw:b.sw.map(f),c:b.c.map(([r,v])=>[r*g('rf'),v]),spool:b.spool*g('sf')};if(b.lc)S.lc=f(b.lc);if(b.hold)S.hold=[f(b.hold[0]),b.hold[1],b.hold[2]];return S}
@@ -2542,7 +2544,7 @@ const CAP={RB20DET:235,RB25DET:330,RB26DETT:460,RB30ET:265,RB30DETT:760,evo65:33
 const capF=(c,q,big)=>{const e=engOf(c,q),h=big?736:c.id==='laurel'?crankHp(specE(c,q,false)):c.id==='evo1'?402:crankHp(DSPEC[c.id]);return (CAP[big?'big':c.id==='laurel'?e.id:c.id]||h*1.3)/h};
 // the whole rev range on one turbo at one boost setting: b is the share of the asked-for boost that turns up, T the torque were it all there
 function tbRun(S,e,t,psi,big,c,q){
-  const L=LITRE[e.id]||2,k=S.lim/7500,[kf,vb]=FUEL(e,c,big),pr=1+psi/14.7,m0=t.su[t.su.length-1][0],ov=Math.max(1,pr/m0),mx=m0*ov,R=[]; // ov: spun past the top of its map, everything stretches a little and gets hotter
+  const L=LITRE[e.id]||2,k=(S.lb||S.lim)/7500,[kf,vb]=FUEL(e,c,big),pr=1+psi/14.7,m0=t.su[t.su.length-1][0],ov=Math.max(1,pr/m0),mx=m0*ov,R=[]; // ov: spun past the top of its map, everything stretches a little and gets hotter
   const flow=(r,p)=>.0027*(L/2)*r*upT(VE,r/1000/k/7.5)*vb*p*.97*dens(p,.74),full=(1+.35*(S.cb||0))*t.r0*Math.pow(2/L,.85)*Math.pow(Math.max(psi,6)/23.5,.20),mc=t.ch.reduce((a,b)=>b[1]>a[1]?b:a),lim=q=>{const p=q/ov;return (p<mc[0]?mix(upT(t.ch,p),mc[1],.85):upT(t.ch,p))*(1+.45*(ov-1))}; // past the edge the pressure drops away but the air keeps coming
   let dn=0;for(let r=1000;r<=S.lim+600;r+=250){
     let p=1+(Math.min(pr,mx)-1)*Math.min(1,Math.pow(r/full,3.6)),su=0,ch=0;const p0=p; // what the exhaust can drive at these revs
@@ -3925,51 +3927,68 @@ function crPaint(o,seed){const c=document.createElement('canvas');c.width=1024;c
   for(let i=0;i<220;i++){const [X,Y]=CW(5);rc(X-40+R()*80,Y-38,1,76,i%2?'rgba(0,0,0,.18)':'rgba(255,230,190,.12)')}
   const m=document.createElement('canvas');m.width=256;m.height=128;const q=m.getContext('2d');q.fillStyle='rgb(38,0,0)';q.fillRect(0,0,256,128);q.fillStyle='rgb(56,0,0)';q.fillRect(160,0,96,64);for(const [k,v] of [['lens',120],['black',110],['radio',105],['boot',75],['skin',56],['hand',o.glove?50:56],['metal',190]]){const [X,Y]=CW(CWN[k]);q.fillStyle=`rgb(${v},0,0)`;q.fillRect((X-42)/4,(Y-40)/4,21,20)}
   return [c,m].map(s=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t})}
-let crG=null;
+let crG=null,crW=null;
+/* walking: thigh from upright, knee bend and foot tilt in degrees, for each part of one stride, from measured human gait. 0 is the heel landing */
+const GT=[[0,24,5,-17],[.06,23,12,-6],[.12,20,17,0],[.2,12,15,0],[.3,3,8,0],[.4,-6,5,3],[.48,-12,8,13],[.54,-13,18,28],[.6,-8,36,46],[.66,3,54,52],[.72,14,62,42],[.78,22,56,26],[.84,27,40,8],[.9,28,20,-8],[.95,26,7,-16],[1,24,5,-17]].map(k=>[k[0],k[1]*Math.PI/180,k[2]*Math.PI/180,k[3]*Math.PI/180]);
+// one leg at this point of its stride: ankle from the hip, foot tilt, and the heel, sole and ball under it
+function crLeg(u,m){u-=Math.floor(u);const [a,k,f]=crK(GT,u),t=a*m,n=k*(.25+.75*m),p=f*m,z=.425*Math.sin(t)+.415*Math.sin(t-n),y=-.425*Math.cos(t)-.415*Math.cos(t-n),c=Math.cos(p),s=Math.sin(p),q=(Z,Y)=>[z+Z*c+Y*s,y-Z*s+Y*c];return {u,z,y,p,h:q(-.055,-.09),b:q(.135,-.09),t}}
+// the hips glide at an even speed; the planted foot is held to the ground beneath them and the measured gait fills in the rest
+function crFoot(u,m){if(!crW){let n=0,a=0,b=0,c=0,d=0;for(let x=.08;x<.52;x+=.01){const z=crLeg(x,1).b[0];n++;a+=x;b+=z;c+=x*x;d+=x*z}const k=(n*d-a*b)/(n*c-a*a);crW={L:-k,z:(b-k*a)/n}}
+  u-=Math.floor(u);const hy=v=>.912-.013*Math.cos((v-.05)*Math.PI*4)*m,dz=v=>(crW.z-crW.L*v)*m-crLeg(v,m).b[0],dy=v=>{const q=crLeg(v,m);return -hy(v)-Math.min(q.h[1],q.b[1])},q=crLeg(u,m),e=crS(.6,.97,u),Z=u<.07?dz(.07):u<.6?dz(u):mix(dz(.6),dz(.07),e),Y=u<.6?dy(u):mix(dy(.6),dy(0),e),lo=hy(u)+Math.min(q.h[1],q.b[1])+Y;
+  return {u,z:q.z+Z,y:hy(u)+q.y+Y+Math.max(0,.010-lo)*(u>.6?Math.sin((u-.6)/.4*Math.PI):0),p:q.p,hy:hy(u)}}
 function crGear(){return crG=CRW.map((o,i)=>{const m=crMesh(o);m.tx=crPaint(o,i);m.J=crJof(o);m.v=gl.createVertexArray();gl.bindVertexArray(m.v);m.b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferData(gl.ARRAY_BUFFER,m.o.byteLength,gl.DYNAMIC_DRAW);[[0,3,0],[1,3,12],[2,2,24]].forEach(([l,n,f])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,32,f)});const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.I,gl.STATIC_DRAW);gl.bindVertexArray(null);for(let k=0;k<m.n;k++){m.o[k*8+6]=m.U[k*2];m.o[k*8+7]=m.U[k*2+1]}return m})}
 const rX=a=>{const c=Math.cos(a),s=Math.sin(a);return basis([1,0,0],[0,c,s],[0,-s,c],[0,0,0])},rZ=a=>{const c=Math.cos(a),s=Math.sin(a);return basis([c,s,0],[-s,c,0],[0,0,1],[0,0,0])},rY=a=>place(0,0,0,a);
 /* what the arms can do. wrist place (out from the middle, up, forward), where the elbow points, then roll, wrist, fingers, pointing */
 const CP={rest:[.245,.915,.055, .35,0,-1, -.35,.12,.42,0],hip:[.235,1.045,.045, 1,.12,-.75, -.5,-.55,.55,0],stop:[.23,1.43,.43, .5,-1,-.1, -1.45,-.95,.06,0],foldA:[-.035,1.205,.215, .9,-.75,.05, .1,.25,.5,0],foldB:[-.055,1.165,.265, .9,-.75,.05, .1,.25,.6,0],up:[.215,1.93,.06, 1,-.1,.35, -.6,0,.15,1],fwd:[.21,1.46,.52, .5,-1,0, -.9,-.1,.4,1],knee:[.17,.80,.27, 1,.2,-.4, -.6,-.5,.3,0]};
 const crNo=(t,k)=>(Math.sin(t*.53+k*2.1)+Math.sin(t*.83+k*4.7+1)+.6*Math.sin(t*1.71+k*1.3))/2.6;
-function crInit(){const mk=(l,s,k)=>{const p={l,s,f:Math.PI,k,vl:0,vs:0,h:CRW[k].h,A:[0,1].map(()=>CP.rest.slice()),V:[0,1].map(()=>new Array(10).fill(0)),T:[CP.rest,CP.rest],hy:0,hp:0,lean:0,le:0,cr:0,cq:0,py:.93,sw:0,tw:0,ft:[]};p.ft=[1,-1].map(s=>{const q=crStand(p,s);return {...q,t:-1}});return p};CR={T:0,m:[mk(-.78,-7.2,0),mk(.78,-7.0,1)],st:mk(.95,5.4,2)}}
+function crInit(){const mk=(l,s,k)=>{const p={l,s,f:Math.PI,k,h:CRW[k].h,A:[0,1].map(()=>CP.rest.slice()),V:[0,1].map(()=>new Array(10).fill(0)),T:[CP.rest,CP.rest],hy:0,hp:0,lean:0,le:0,cr:0,cq:0,py:.93,sw:0,tw:0,ft:[],wk:0,wp:0};p.ft=[1,-1].map(s=>{const q=crStand(p,s);return {...q,t:-1}});return p};CR={T:0,m:[mk(-.80,-5.3,0),mk(.80,-5.0,1)],st:mk(.95,5.4,2)}}
 const crStand=(p,s,w=.118)=>{const c=Math.cos(p.f),n=Math.sin(p.f),x=s*w*p.h,z=(s>0?.035:-.025)*(p.k===1?-1:1);return {x:-p.l+c*x+n*z,z:p.s-n*x+c*z,y:p.f+s*(p.k===2?.30:.20)}};
 function crStep(dt){if(!DG||!st.d.strip)return;if(!CR)crInit();dt=Math.min(dt,.05);CR.T+=dt;CR.n=(CR.n||0)+1;const t=CR.T,wave=(sp,k)=>{const q=t*sp+k+.35*Math.sin(t*1.3+k);return .5+.5*Math.sin(q+.45*Math.sin(q))},say=(p,L,R,lean=0,cr=0)=>{p.T=[L,R];p.le=lean;p.cq=cr},
-    come=(b,sz=1)=>[.19,1.36+b*.15*sz,.40-b*.15*sz, .55,-1,-.15, 1.25,-.15+b*.75,.12+b*.75*sz,0],goTo=(p,s,l,v=2.1)=>{const ds=s-p.s,dl=l-p.l,d=Math.hypot(ds,dl);p.go=d>.05;const w=p.go?Math.min(v,d*2.2+.15):0,k=1-Math.exp(-dt*4.5);p.vs+=((p.go?ds/d*w:0)-p.vs)*k;p.vl+=((p.go?dl/d*w:0)-p.vl)*k},turn=(p,f,r=3.2)=>{let e=f-p.f;e-=Math.round(e/6.2832)*6.2832;const q=clamp(e*3.5,-r,r);p.fv=mix(p.fv||0,q,Math.min(1,dt*9));p.f+=p.fv*dt};
+    come=(b,sz=1)=>[.19,1.36+b*.15*sz,.40-b*.15*sz, .55,-1,-.15, 1.25,-.15+b*.75,.12+b*.75*sz,0],turn=(p,f,r=3.2)=>{let e=f-p.f;e-=Math.round(e/6.2832)*6.2832;const q=clamp(e*3.5,-r,r);p.fv=mix(p.fv||0,q,Math.min(1,dt*9));p.f+=p.fv*dt};
   CR.m.forEach((p,i)=>{const q=i?DG.him:DG.me;p.off=!q;if(!q)return;const spin=q.wh-q.v>5,H=q.H||0,near=i?1:0; // near: the hand on their own car's side
     p.car=q;
     const pick=(a,b)=>near?[b,a]:[a,b]; // a = the hand on the car's side
-    if(DG.ph<0){goTo(p,i?-7.0:-7.2,i?.78:-.78);turn(p,Math.PI+(i?.10:-.10));const roll=q.x<HOLD-.02;
+    if(DG.ph<0){turn(p,Math.PI+(i?.10:-.10));const roll=q.x<HOLD-.02;
       if(roll){const b=wave(5.4,i*1.4);say(p,come(b),come(wave(5.4,i*1.4-.35),.9),.04)}
       else if(spin&&H<.85){const a=t*8.2+i,c=CP.up.slice();c[0]=.20+.085*Math.cos(a);c[1]=1.90+.02*Math.sin(a);c[2]=.10+.085*Math.sin(a);c[7]=.18*Math.sin(a);say(p,...pick(i?CP.rest:CP.hip,c),-.02)}
       else if(H>=.85){const b=wave(6.4,i);say(p,...pick(come(b,1.25),come(wave(6.4,i-.5),1.1)),.06)}
       else say(p,CP.stop,CP.stop,.03)}
-    else{const S=9.2,L=i?.62:-.62,far=Math.abs(S-p.s)>.35;goTo(p,far?Math.min(S,p.s+2.6):S,p.s<6.6?(i?1.95:-1.25):L,2.9);const near_=q.x>-3&&DG.ph===0;turn(p,far?0:q.go&&q.x>3?(i?.55:-.55):Math.PI+(i?.30:-.30));
-      if(far){const z=k=>clamp((p.ft[k].lz||0),-.4,.4),sw=k=>[.225,1.0+Math.abs(z(1-k))*.18,.10+z(1-k)*.62, .4,-.1,-1, -.2,.1,.6,0];say(p,sw(0),sw(1),.09)}
-      else if(near_){const b=wave(6.2,i),c=come(b*.6,.7);c[1]-=.06;say(p,...pick(i?CP.hip:CP.rest,c),.20,.035)}
-      else if(DG.ph<3)say(p,i?CP.hip:CP.foldA,i?CP.hip:CP.foldB,.03);
+    else{ // a short walk up beside the nose of the car, then round to face it
+      const S=i?-.75:-1.0,far=!p.dn1&&S-p.s>.30+.25*p.wk,near_=q.x>-3.2&&DG.ph===0,wait=!far||DG.t<i*.45+.15;if(!far)p.dn1=1;
+      let e=-p.f;e-=Math.round(e/6.2832)*6.2832;p.want=!wait&&Math.abs(e)<.9?1:0;
+      turn(p,wait&&far?Math.PI+(i?.10:-.10):far?(L=>Math.atan2(-(L-p.l),2.2))(i?.95:-.95):p.wk>.35?p.f:q.go&&q.x>3?(i?-.35:.35):i?-Math.PI/2-.30:Math.PI/2+.30,far?2.9:2.4);
+      if(p.wk>.3||p.want){const z=k=>crLeg(p.wp+(k?.5:0),1).t*p.wk,sw=k=>{const v=z(1-k);return [.232-.02*Math.max(0,v),.912+Math.max(0,v)*.17+Math.max(0,-v)*.05,.022+v*.56, .35,0,-1, -.35,.05,.5,0]};say(p,sw(0),sw(1),.035)}
+      else if(near_){const b=wave(5.6,i),c=come(b*.6,.7);c[1]-=.06;say(p,...pick(i?CP.hip:CP.rest,c),.16,.02)}
+      else if(DG.ph<3)say(p,...(DG.ph>0?i?[CP.hip,CP.rest]:[CP.foldA,CP.foldB]:[CP.rest,CP.rest]),.02);
       else say(p,...(i?[CP.rest,CP.hip]:[CP.rest,CP.rest]))}});
-  {const S=CR.st;S.car=DG.ph===0&&DG.him&&Math.sin(t*.6)>0?DG.him:DG.me;goTo(S,5.4,.95);if(DG.ph<1){turn(S,Math.PI+.12);say(S,CP.foldA,CP.foldB,.02)}else if(DG.ph===1){turn(S,Math.PI);say(S,CP.hip,CP.up)}else if(DG.ph===2){turn(S,Math.PI);say(S,CP.hip,CP.fwd,.05)}else{turn(S,.25);say(S,CP.hip,CP.hip)}}
-  for(const p of [...CR.m,CR.st]){if(p.off)continue;p.l+=p.vl*dt;p.s+=p.vs*dt;const v=Math.hypot(p.vl,p.vs),go=v>.25,wx=-p.vl,wz=p.vs;
-    /* feet stay where they are put until the body has moved on, then step */
-    const D=go?mix(.40,.27,clamp(v/3.1,0,1)):.40,E=p.ft.map((q,i)=>{const w=crStand(p,i?-1:1,go?.075:.118);return {w,e:Math.hypot(w.x-q.x,w.z-q.z),a:Math.abs(Math.atan2(Math.sin(w.y-q.y),Math.cos(w.y-q.y)))}});
-    p.ft.forEach((q,i)=>{if(q.t>=0){q.t+=dt/D;const w=E[i].w,r=Math.max(0,1-q.t)*D+D*.5,tx=w.x+wx*r,tz=w.z+wz*r,k=crS(0,1,Math.min(1,q.t));q.x=mix(q.x0,tx,k);q.z=mix(q.z0,tz,k);let a=w.y-q.y0;a-=Math.round(a/6.2832)*6.2832;q.y=q.y0+a*k;q.up=Math.sin(Math.min(1,q.t)*Math.PI)*(go?.085:.045);q.pi=go?mix(.75,-.30,crS(.1,.95,q.t))*clamp(v/1.5,0,1):.25*Math.sin(Math.min(1,q.t)*Math.PI);if(q.t>=1){q.t=-1;q.up=0;p.last=i}}else q.pi=mix(q.pi||0,0,Math.min(1,dt*14))});
-    if(p.ft.every(q=>q.t<0)){let i=go?1-(p.last||0):E[0].e+E[0].a*.3>E[1].e+E[1].a*.3?0:1;const e=E[i];if(go?Math.max(E[0].e,E[1].e)>.05:e.e>.10||e.a>.42){const q=p.ft[i];q.t=0;q.x0=q.x;q.z0=q.z;q.y0=q.y}}
+  {const S=CR.st;S.car=DG.ph===0&&DG.him&&Math.sin(t*.6)>0?DG.him:DG.me;if(DG.ph<1){turn(S,Math.PI+.12);say(S,CP.foldA,CP.foldB,.02)}else if(DG.ph===1){turn(S,Math.PI);say(S,CP.hip,CP.up)}else if(DG.ph===2){turn(S,Math.PI);say(S,CP.hip,CP.fwd,.05)}else{turn(S,.25);say(S,CP.hip,CP.hip)}}
+  for(const p of [...CR.m,CR.st]){if(p.off)continue;p.wk=clamp(p.wk+(p.want?dt/.42:-dt/.38),0,1);const go=p.wk>0;
+    if(go){ // the foot on the ground is what moves the body: it stays put and everything else goes past it
+      const m=crS(0,1,p.wk),d=dt/1.12*(.55+.45*m);p.wp+=d;const C=[0,1].map(i=>crFoot(p.wp+i*.5,m)),v=crW.L*m*d*p.h;
+      p.l-=Math.sin(p.f)*v;p.s+=Math.cos(p.f)*v;p.v=mix(p.v||0,v/dt,Math.min(1,dt*8));p.G=C;p.m=m;p.wy=C[0].hy;const c=Math.cos(p.f),n=Math.sin(p.f);
+      p.ft.forEach((q,i)=>{const x=(i?-1:1)*.075*p.h,z=C[i].z*p.h;q.x=-p.l+c*x+n*z;q.z=p.s-n*x+c*z;q.y=p.f+(i?-.10:.10);q.t=-1;q.up=0;q.pi=C[i].p})}
+    else{p.v=0;const D=.44,E=p.ft.map((q,i)=>{const w=crStand(p,i?-1:1);return {w,e:Math.hypot(w.x-q.x,w.z-q.z),a:Math.abs(Math.atan2(Math.sin(w.y-q.y),Math.cos(w.y-q.y)))}});
+      /* standing: feet stay where they are put until the body has turned or leaned away from them, then one steps */
+      p.ft.forEach((q,i)=>{if(q.t>=0){q.t+=dt/D;const f=p.fv||0,w=crStand({...p,f:p.f+f*Math.max(0,1-q.t)*D+f*.12},i?-1:1),k=crS(0,1,Math.min(1,q.t));q.x=mix(q.x0,w.x,k);q.z=mix(q.z0,w.z,k);let a=w.y-q.y0;a-=Math.round(a/6.2832)*6.2832;q.y=q.y0+a*k;q.up=Math.sin(Math.min(1,q.t)*Math.PI)*.04;q.pi=.22*Math.sin(Math.min(1,q.t)*Math.PI);if(q.t>=1){q.t=-1;q.up=0;p.last=i}}else q.pi=mix(q.pi||0,0,Math.min(1,dt*10))});
+      if(p.ft.every(q=>q.t<0)){let i=E[0].e+E[0].a*.3>E[1].e+E[1].a*.3?0:1;if(E[i].e>.10||E[i].a>.42){const q=p.ft[i];q.t=0;q.x0=q.x;q.z0=q.z;q.y0=q.y}}}
     /* hands: each number is a sprung weight, so arms swing into a pose and settle; the wrist trails the arm */
     for(let s=0;s<2;s++)for(let k=0;k<10;k++){const w=k<3?11.5:k<6?9:k<8?13:15,z=k<3?.74:.85;p.V[s][k]+=((p.T[s][k]-p.A[s][k])*w*w-2*z*w*p.V[s][k])*dt;p.A[s][k]+=p.V[s][k]*dt}
     p.lean=mix(p.lean,p.le,Math.min(1,dt*3.5));p.cr=mix(p.cr,p.cq,Math.min(1,dt*3.5));
     /* eyes on the car, with the odd glance away */
     const c=p.car;let hy=0,hp=0;if(c){const X=c===DG.me?-LANE:LANE,dx=X+p.l,dz=c.x-p.s,yw=Math.atan2(dx,dz)-p.f,g=crS(.55,.75,Math.sin(t*.37+p.k*2.4)*Math.sin(t*.23+p.k))*(p.k?1:-1);hy=Math.atan2(Math.sin(yw),Math.cos(yw))+g*.7;hp=clamp(.75/Math.max(2,Math.hypot(dx,dz)),0,.25)}
-    if(p.go&&go)hy*=.35;p.hy=mix(p.hy,clamp(hy,-1.25,1.25)+crNo(t,p.k)*.06,Math.min(1,dt*5));p.hp=mix(p.hp,hp+crNo(t*.8,p.k+5)*.05,Math.min(1,dt*4))}}
+    if(p.wk>.3)hy=clamp(hy,-.5,.5);p.hy=mix(p.hy,clamp(hy,-1.25,1.25)+crNo(t,p.k)*.06,Math.min(1,dt*5));p.hp=mix(p.hp,hp+crNo(t*.8,p.k+5)*.05,Math.min(1,dt*4))}}
 /* bones for this instant, then the skin over them */
-function crPose(p,m){const t=CR.T+p.k*7,M=new Array(CRN),J=m.J,go=Math.hypot(p.vl,p.vs)>.25,X=CRW[p.k].w,cf=Math.cos(p.f),sf=Math.sin(p.f),h=p.h,j=(b,a,R)=>M[b]=mul(M[a],mul(place(J[b][0]-J[a][0],J[b][1]-J[a][1],J[b][2]-J[a][2]),R)),pt=(A,o,q)=>{const x=q[0]-J[o][0],y=q[1]-J[o][1],z=q[2]-J[o][2];return [A[0]*x+A[4]*y+A[8]*z+A[12],A[1]*x+A[5]*y+A[9]*z+A[13],A[2]*x+A[6]*y+A[10]*z+A[14]]};
+function crPose(p,m){const t=CR.T+p.k*7,M=new Array(CRN),J=m.J,go=p.wk>0,X=CRW[p.k].w,cf=Math.cos(p.f),sf=Math.sin(p.f),h=p.h,j=(b,a,R)=>M[b]=mul(M[a],mul(place(J[b][0]-J[a][0],J[b][1]-J[a][1],J[b][2]-J[a][2]),R)),pt=(A,o,q)=>{const x=q[0]-J[o][0],y=q[1]-J[o][1],z=q[2]-J[o][2];return [A[0]*x+A[4]*y+A[8]*z+A[12],A[1]*x+A[5]*y+A[9]*z+A[13],A[2]*x+A[6]*y+A[10]*z+A[14]]};
   // feet in the body's own frame
   const ft=p.ft.map(q=>{const dx=(q.x+p.l)/h,dz=(q.z-p.s)/h;return {x:cf*dx-sf*dz,z:sf*dx+cf*dz,y:q.up||0,a:q.y-p.f,p:q.pi||0,sw:q.t>=0}});p.ft.forEach((q,i)=>q.lz=ft[i].z);
-  const wt=go?(ft[0].sw?-1:ft[1].sw?1:0)*.018:crNo(t*.55,p.k)*.034+(ft[0].sw?-.03:ft[1].sw?.03:0);p.sw=mix(p.sw,wt,.12);const breath=Math.sin(t*1.75),hipT=-p.sw*1.9,twP=go?clamp((ft[1].z-ft[0].z)*.28,-.16,.16):p.sw*1.2;p.tw=mix(p.tw,twP,.25);
+  const wt=go?Math.cos((p.wp-.25)*Math.PI*2)*.020*p.m:crNo(t*.55,p.k)*.034+(ft[0].sw?-.03:ft[1].sw?.03:0);p.sw=mix(p.sw,wt,.12);const breath=Math.sin(t*1.75),hipT=-p.sw*1.9,twP=go?clamp((ft[1].z-ft[0].z)*.22,-.12,.12):p.sw*1.2;p.tw=mix(p.tw,twP,.25);
   const ank=(q,a)=>{const c=Math.cos(a),n=Math.sin(a),f=a>0?.125:-.055,z=f-f*c+.09*n*(a>0?1:1),y=q.y+f*n*1+.09*c,ca=Math.cos(q.a),sa=Math.sin(q.a);return [q.x+sa*(z-.01),y,q.z+ca*(z-.01)]};
   let py=.932-p.cr-.0;const cx=(ft[0].x+ft[1].x)/2,cz=(ft[0].z+ft[1].z)/2,px=(go?0:cx*.6)+p.sw,pz=go?0:cz*.5-p.lean*.10;const LL=.838;
-  for(let k=0;k<2;k++){const q=ft[k],hx=px+(k?-1:1)*.092;for(let n=0;n<9;n++){const a=ank(q,q.p),d=Math.hypot(a[0]-hx,a[2]-pz),r=LL*LL-d*d;if(r>0&&a[1]+Math.sqrt(r)>=py-.012||q.sw||q.z>pz)break;q.p+=.09}const a=ank(q,q.p),d=Math.hypot(a[0]-hx,a[2]-pz),r=Math.max(.2,LL*LL-d*d);py=Math.min(py,a[1]+Math.sqrt(r)+.0)}
-  p.py=mix(p.py,py,.45);const y=Math.min(p.py,py+.008);
-  M[0]=mul(place(px,y+.02,pz,p.tw),mul(rZ(hipT),rX(p.lean*.55+(go?.05:0))));const L=p.lean,HY=p.hy;
+  if(!go)for(let k=0;k<2;k++){const q=ft[k],hx=px+(k?-1:1)*.092;for(let n=0;n<9;n++){const a=ank(q,q.p),d=Math.hypot(a[0]-hx,a[2]-pz),r=LL*LL-d*d;if(r>0&&a[1]+Math.sqrt(r)>=py-.012||q.sw||q.z>pz)break;q.p+=.09}const a=ank(q,q.p),d=Math.hypot(a[0]-hx,a[2]-pz),r=Math.max(.2,LL*LL-d*d);py=Math.min(py,a[1]+Math.sqrt(r)+.0)}
+  if(go)py=mix(.925,p.wy,p.m);
+  p.py=go?mix(p.py,py,.5):mix(p.py,py,.45);const y=go?p.py:Math.min(p.py,py+.008);
+  if(go)ft.forEach((q,k)=>{const g=p.G[k];q.wy=mix(q.y+.09,g.y,p.m)});
+  M[0]=mul(place(px,y+.02,pz,p.tw),mul(rZ(hipT),rX(p.lean*.55+(go?.03:0))));const L=p.lean,HY=p.hy;
   j(1,0,mul(rY(-p.tw*.8+HY*.07),mul(rZ(-hipT*.75),rX(L*.35-.02))));j(2,1,mul(rY(-p.tw*.9+HY*.11),mul(rZ(-hipT*.75+crNo(t*.6,3)*.012),rX(L*.35+.02-breath*.009))));
   j(3,2,mul(rY(HY*.34),rX(-L*.45+p.hp*.4)));j(4,3,mul(mul(place(0,-.030,.006),rY(HY*.48)),mul(rZ(crNo(t*.7,8)*.045-HY*.05),rX(-L*.55+p.hp*.6))));
   const nr=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l]},limb=(A,B,a,b,pole)=>{let d=sub(B,A),l=Math.hypot(...d);const D=nr(d);l=clamp(l,Math.abs(a-b)+.02,(a+b)*.9985);const k=dot(pole,D),P=nr([pole[0]-D[0]*k,pole[1]-D[1]*k,pole[2]-D[2]*k]),e=(a*a-b*b+l*l)/(2*l),q=Math.sqrt(Math.max(0,a*a-e*e));return [[A[0]+D[0]*e+P[0]*q,A[1]+D[1]*e+P[1]*q,A[2]+D[2]*e+P[2]*q],[A[0]+D[0]*l,A[1]+D[1]*l,A[2]+D[2]*l],D,P]},bone=(A,B,x)=>{const Y=nr(sub(A,B)),k=dot(x,Y),U=nr([x[0]-Y[0]*k,x[1]-Y[1]*k,x[2]-Y[2]*k]);return basis(U,Y,cross(U,Y),A)};
@@ -3980,7 +3999,7 @@ function crPose(p,m){const t=CR.T+p.k*7,M=new Array(CRN),J=m.J,go=Math.hypot(p.v
     j(b+2,b+1,rl(a[6]*.55));j(b+3,b+2,mul(rl(a[6]*.45),rZ(-s*a[7])));const c=clamp(a[8],0,1.5),f=clamp(1-a[9],0,1),o=Math.max(c,1.25*(1-f));
     j(b+4,b+3,rZ(-s*c*f*.95));j(b+5,b+4,rZ(-s*c*f*1.25));j(b+6,b+3,rZ(-s*o*1.05));j(b+7,b+6,rZ(-s*o*1.35));j(b+8,b+3,mul(rZ(-s*o*.35),rX(o*.25)));
     /* leg */
-    const lb=b+9,q=ft[k],H=pt(M[0],0,J[lb]),An=ank(q,q.p),ky=[Math.sin(q.a)*.8+s*.10,0,1],[K,A2,D2,P2]=limb(H,An,.425,.415,ky),xl=cross(P2,D2);M[lb]=bone(H,K,xl);M[lb+1]=bone(K,A2,xl);M[lb+2]=mul(place(A2[0],A2[1],A2[2],q.a),rX(q.p))}
+    const lb=b+9,q=ft[k],H=pt(M[0],0,J[lb]),An=go?[q.x,q.wy,q.z]:ank(q,q.p),ky=[Math.sin(q.a)*.8+s*.10,0,1],[K,A2,D2,P2]=limb(H,An,.425,.415,ky),xl=cross(P2,D2);M[lb]=bone(H,K,xl);M[lb+1]=bone(K,A2,xl);M[lb+2]=mul(place(A2[0],A2[1],A2[2],q.a),rX(q.p))}
   /* skin */
   const R=new Float32Array(CRN*12);for(let b=0;b<CRN;b++){const A=M[b],o=b*12,q=J[b];for(let k=0;k<3;k++){R[o+k]=A[k];R[o+3+k]=A[4+k];R[o+6+k]=A[8+k];R[o+9+k]=A[12+k]-A[k]*q[0]-A[4+k]*q[1]-A[8+k]*q[2]}}
   const {V,N,B,o}=m,q=new Float32Array(12);for(let i=0,n=m.n;i<n;i++){const i3=i*3,a=B[i3]*12,b=B[i3+1]*12,w=B[i3+2],u=1-w,x=V[i3],y=V[i3+1],z=V[i3+2],nx=N[i3],ny=N[i3+1],nz=N[i3+2],d=i*8;let r=R,A=a;if(w>0){for(let k=0;k<12;k++)q[k]=R[a+k]*u+R[b+k]*w;r=q;A=0}
