@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="a103a47691";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="45d4668104";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2454,7 +2454,7 @@ const psiSpec=(c,q,big)=>{const P=P0(c,q,big),t=tbOf(c,q,big);return t?[P[0],P[1
 const specs={};
 // cams and compression worked into whichever engine is fitted
 function specM(S,c,q,big){const m=camOf(q),d=crOf(c,q,big)-crDef(c,q,big);if(!m.a&&!d)return S;const k=[c.id,big?1:0,engOf(c,q).id,q.cam,q.cr,'m'].join();if(specs[k])return specs[k];
-  const up=v=>Math.round(v*(1+m.a)/50)*50,R=specs[k]={...S,T:S.T*(1+.021*d),lim:up(S.lim),best:up(S.best),win:S.win.map(up),sw:S.sw.map(up),c:S.c.map(([r,v])=>[r*(1+m.a),v*(1-m.b*(1-sstep(.30,.68,r/S.lim)))]),cb:m.b,sm:(1-.5*m.b)*(1+.03*d)};
+  const up=v=>Math.round(v*(1+m.a)/50)*50,R=specs[k]={...S,T:S.T*(1+.021*d),lim:up(S.lim),best:up(S.best),win:S.win.map(up),sw:S.sw.map(up),c:S.c.map(([r,v])=>[r*(1+m.a),v*(1-m.b*(1-sstep(.30,.68,r/S.lim)))]),cb:m.b,crd:d,sm:(1-.5*m.b)*(1+.03*d)};
   R.spool=(S.spool||2)*R.sm;if(S.lc)R.lc=up(S.lc);if(S.hold)R.hold=[up(S.hold[0]),S.hold[1],S.hold[2]];return R}
 function specOf(c,q,big){const S=specM(specE(c,q,big),c,q,big);if(!tbOf(c,q,big))return S;const k=[c.id,big?1:0,engOf(c,q).id,q.tb,q.cam,q.cr,psiOf(c,q,big)].join();return specs[k]||(specs[k]=tbSpec(S,c,q,big))}
 function specE(c,q,big){const e=engOf(c,q),b=DSPEC[big?c.id+'x':c.id],k=c.id+big+e.id;if(specs[k])return specs[k];
@@ -2510,17 +2510,22 @@ const VE=[[0,.5],[.13,.58],[.27,.76],[.40,.90],[.53,.97],[.67,1],[.80,.99],[.90,
 const effAt=(t,pr,w)=>{const a=upT(t.su,pr),b=upT(t.ch,pr),x=(w-a)/Math.max(b-a,1);return clamp(t.pk-.17*Math.pow((x-.55)/.5,2),.5,t.pk)};
 // how dense the air is after the intercooler, beside air that was never compressed. it takes out three quarters of the heat
 const dens=(pr,e)=>1/(1+.25*(Math.pow(pr,.283)-1)/e*1.02);
+// crank horsepower from each lb/min of air, and how well the head flows: a street engine, one built to race, and the 736 hp drag tune on E85
+const FUEL=(e,c,big)=>big?[11.6,1.23]:e.id==='RB30DETT'||c.id==='evo1'?[10.7,1.07]:[10.1,1];
+// what each engine's own turbo can feed it before it is flat out, in hp at the wheels
+const CAP={RB20DET:235,RB25DET:330,RB26DETT:460,RB30ET:265,RB30DETT:760,evo65:330,evo3:295,evo1:510,big:940};
+const capF=(c,q,big)=>{const e=engOf(c,q),h=big?736:c.id==='laurel'?crankHp(specE(c,q,false)):c.id==='evo1'?402:crankHp(DSPEC[c.id]);return (CAP[big?'big':c.id==='laurel'?e.id:c.id]||h*1.3)/h};
 // the whole rev range on one turbo at one boost setting: b is the share of the asked-for boost that turns up, T the torque were it all there
-function tbRun(S,e,t,psi,big){
-  const L=LITRE[e.id]||2,k=S.lim/7500,P1=1+(S.psi||17)/14.7,T1=S.T/(P1*dens(P1,.72)),pr=1+psi/14.7,mx=t.su[t.su.length-1][0],R=[],vb=big?1.10:1;
-  const flow=(r,p)=>.0027*(L/2)*r*upT(VE,r/1000/k/7.5)*vb*p*.97,full=(1+.35*(S.cb||0))*t.r0*Math.pow(2/L,.85)*Math.pow(Math.max(psi,6)/23.5,.20),mc=t.ch.reduce((a,b)=>b[1]>a[1]?b:a),lim=p=>p<mc[0]?mix(upT(t.ch,p),mc[1],.85):upT(t.ch,p); // past the edge the pressure drops away but the air keeps coming
+function tbRun(S,e,t,psi,big,c){
+  const L=LITRE[e.id]||2,k=S.lim/7500,[kf,vb]=FUEL(e,c,big),pr=1+psi/14.7,mx=t.su[t.su.length-1][0],R=[];
+  const flow=(r,p)=>.0027*(L/2)*r*upT(VE,r/1000/k/7.5)*vb*p*.97*dens(p,.74),full=(1+.35*(S.cb||0))*t.r0*Math.pow(2/L,.85)*Math.pow(Math.max(psi,6)/23.5,.20),mc=t.ch.reduce((a,b)=>b[1]>a[1]?b:a),lim=p=>p<mc[0]?mix(upT(t.ch,p),mc[1],.85):upT(t.ch,p); // past the edge the pressure drops away but the air keeps coming
   let dn=0;for(let r=1000;r<=S.lim+600;r+=250){
     let p=1+(Math.min(pr,mx)-1)*Math.min(1,Math.pow(r/full,3.6)),su=0,ch=0;const p0=p; // what the exhaust can drive at these revs
     while(p>1.35&&flow(r,p)<upT(t.su,p)*.97)p-=.02;su=p0-p>.2?1:0; // left of the surge line it cannot hold that much
     while(p>1.05&&flow(r,p)>lim(p)){p-=.02;ch=1} // past the choke line there is no more air to be had
-    const w=flow(r,p),E=effAt(t,p,w);R.push({r,p,w,E,su,ch,b:pr>1?clamp((p-1)/(pr-1),0,1):1,T:T1*pr*upT(VE,r/1000/k/7.5)*(1-(S.cb||0)*(1-sstep(.30,.68,r/S.lim)))*dens(p,E)*1.045*(1-.15*Math.pow(w/mc[1],2))})} // the harder a small turbine is worked, the more it holds the exhaust back
-  return {R,pr,full,T1}}
-function tbSpec(S,c,q,big){const t=tbOf(c,q,big),e=engOf(c,q),psi=psiOf(c,q,big),run=tbRun(S,e,t,psi,big),T=Math.max(...run.R.map(o=>o.T)),d=run.R.slice().reverse(),pw=o=>o.T*(1/run.pr+(1-1/run.pr)*o.b)*o.r;
+    const w=flow(r,p),E=effAt(t,p,w);R.push({r,p,w,E,su,ch,b:pr>1?clamp((p-1)/(pr-1),0,1):1,T:kf*flow(r,pr)*7121/r*(1-(S.cb||0)*(1-sstep(.30,.68,r/S.lim)))*dens(p,E)/dens(p,.74)*(1+.021*(S.crd||0))*(1-.09*Math.pow(w/mc[1],2))})} // the harder a small turbine is worked, the more it holds the exhaust back
+  return {R,pr,full}}
+function tbSpec(S,c,q,big){const t=tbOf(c,q,big),e=engOf(c,q),psi=psiOf(c,q,big),run=tbRun(S,e,t,psi,big,c),T=Math.max(...run.R.map(o=>o.T)),d=run.R.slice().reverse(),pw=o=>o.T*(1/run.pr+(1-1/run.pr)*o.b)*o.r;
   const top=run.R.filter(o=>o.r<=S.lim-250).reduce((a,b)=>pw(b)>pw(a)?b:a),best=clamp(top.r+700*S.lim/7500,S.best-500,S.lim-350);
   return {...S,T,psi,run,tb:t,nb:1/run.pr,c:d.map(o=>[o.r,o.T/T]),bc:d.map(o=>[o.r,o.b]),spool:t.in_*Math.pow((LITRE[e.id]||2)/2,.6)*(S.sm||1),best,sw:[best-250,S.lim-100]}}
 // share of the steady boost at these revs, for the engine sound, the stages and the gauge
@@ -2680,13 +2685,15 @@ function dragStep(dt){
       c.wig=(c.wig||0)*.96+Math.sin(DG.bt*5.3+c.i)*.0016;if(c===me)camShake=Math.max(camShake,.035)}
     // smoke off the tyres while they spin, on the line and just after it
     if(w>4&&DG.ph>=0&&a.x<40&&Math.random()<dt*34*clamp(w/12,.2,1)){const o=Math.random()<.5?.74:-.74,z=Math.random()<.5?1.25:-1.2;puff(c.x+o,c.y+.15,c.z+z,c.vx*.2+(Math.random()-.5),.5+Math.random()*.7,c.vz*.2-1,.30,1.5,.9+Math.random()*.6,[.82,.82,.84],.20)}});
+  if(q.dead&&DG.ro&&!DG.fin&&EN.t>1&&(!h||h.sp.length>4||h.net&&h.net.gone||h.out))DG.fin=DG.t; // it blew after the line, or coasted over it
   if(DG.fin&&!DG.shown&&DG.t>DG.fin+.35&&(!h||h.sp.length>4||(h.net?h.net.gone||h.out||DG.t>DG.fin+14:DG.t>DG.fin+3))){DG.shown=1;dragResults()}
   nTell(dt);
   if(q.et!==null&&mode==='race'){record(dt)}
   if(mode==='race'){
     if(q.sp.length>4)dragEnd();
-    else if(DG.ph>=3&&!q.go&&DG.t>DG.green+9){mode='done';endT=T;DG.out=1;big('Timed out',0);setTimeout(()=>dragResults(),1800)}
-    else if(q.dead&&(q.go?q.v<.6:EN.t>2.6)){mode='done';endT=T;DG.out=1;setTimeout(()=>dragResults(),900)}
+    else if(DG.ph>=3&&!q.go&&!q.dead&&DG.t>DG.green+9){mode='done';endT=T;DG.out=1;big('Timed out',0);setTimeout(()=>dragResults(),1800)}
+    // a blown engine: with someone in the other lane it is over the moment they cross the line, and not before. alone, once it has rolled to a stop
+    else if(q.dead&&(h&&!(h.net&&h.net.gone||h.out)&&EN.t<25?h.sp.length>4:q.go?q.v<.6||EN.t>8:EN.t>2.6)){mode='done';endT=T;DG.out=1;setTimeout(()=>dragResults(),450)}
     else if(q.go&&DG.t-DG.went>32){mode='done';endT=T;DG.out=1;big('Off the throttle',0,'sm');setTimeout(()=>dragResults(),1800)}}
 }
 // past the finish the car is still yours: brake for the left turn, or don't. VT: the quickest it will go round
@@ -2720,7 +2727,7 @@ function dragEnd(){const q=DG.me;mode='done';endT=T;const ok=!DG.foul[0],b=save.
   big(q.sp[4].toFixed(3),1700);sound.beep(980,.12);sound.beep(1310,.3,.13);DG.ro=1;DG.rel=0}
 function dragResults(){if(mode!=='done'||RP.on)return;if(rpWant(dragResults))return;DG.shown=1;big('');show('res');const q=DG.me,h=DG.him,F=DG.foul,n3=v=>v==null?'':v.toFixed(3),rr=i=>F[i]?(DG.rt[i]>0?n3(DG.rt[i])+' red':'Red'):n3(DG.rt[i]),done=q.sp.length>4,hd=h&&h.sp.length>4,name=h&&h.net?h.net.n:MATE().name;DG.had=hd;
   const mt=done?DG.rt[0]+q.sp[4]:99,ht=hd?DG.rt[1]+h.sp[4]:99,win=h?F[0]&&!F[1]?false:F[1]&&!F[0]?true:mt<ht:null,gap=Math.abs(mt-ht);
-  $('rh').textContent=!done?'No time':F[0]?'Disqualified':h&&h.net&&!hd&&!F[1]?h.net.gone?'You win. '+name+' left':h.out?'You win. '+name+' didn’t finish':'You’re home first':h?(F[1]?name+' disqualified. You win':(win?'You win':'Beaten')+(hd&&done?' by '+gap.toFixed(3):'')):q.sp[4].toFixed(3)+' s';
+  $('rh').textContent=!done?EN.b?hd&&!F[1]?'Engine blown. '+name+' wins':'Engine blown':'No time':F[0]?'Disqualified':h&&h.net&&!hd&&!F[1]?h.net.gone?'You win. '+name+' left':h.out?'You win. '+name+' didn’t finish':'You’re home first':h?(F[1]?name+' disqualified. You win':(win?'You win':'Beaten')+(hd&&done?' by '+gap.toFixed(3):'')):q.sp[4].toFixed(3)+' s';
   const row=(a,b,c,k='')=>`<tr${k?` class="${k}"`:''}><td>${a}</td><td>${b}</td>${h?`<td>${c}</td>`:''}</tr>`,k=v=>v?Math.round(v)+' km/h':'';
   const B=save.best[dKey()],tip=EN.b?'The engine let go. That was more boost than it could take.':!done?(DG.out&&!q.go?'Tap Launch when the last amber lights.':'Hold the gas all the way and shift up when the bar turns green.'):F[0]?'Red light: a reaction under 0.400 is an automatic disqualification. Go as the last amber lights, not before.':q.spin>(q.S.lc&&!q.tu.drag?3:.35)?'Too much wheelspin off the line. Launch with fewer revs, or lift for a moment.':q.bog>.35?'It bogged off the line. Launch with the revs in the green.':q.late>1?'You hit the rev limiter. Shift a little sooner.':q.early>1?'You shifted early. Hold each gear until the bar turns green.':DG.rt[0]>.75?'Good run, slow reaction. Go as the last amber lights.':(q.H||0)>1.2?'You cooked the tyres in the burnout. Let go of the gas in the green.':(q.H||0)<.5?'Good run on cold tyres. A burnout before the line gives them more grip.':DG.nb?'New best. Clean run.':'Clean run.';
   $('rt').className='slip';$('rt').innerHTML=!done&&!hd?`<tr class="un"><td>${tip}</td></tr>`:(h?row('','You',name,'hd'):'')+row('Reaction',rr(0),h?rr(1):'')+SPL.filter((_,i)=>i!==1&&i!==3).map((s,i)=>row(s[0],n3(q.sp[i*2]),h?n3(h.sp[i*2]):'',i===2?'me':'')+(i===1?row('',k(q.kph8),h?k(h.kph8):'','sm'):'')).join('')+row('Speed',k(q.kph),h?k(h.kph):'')+(B?`<tr><td>Best</td><td>${n3(B)}</td>${h?'<td></td>':''}</tr>`:'')+`<tr class="un"><td colspan="3">${DG.hit?`Into the tyre wall at ${Math.round(DG.hv*3.6)} km/h.`:DG.miss?`Missed the turn: slow to 40 km/h.`:tip}</td></tr>`;
@@ -2925,7 +2932,8 @@ function cleanSetup(o){const q={tyre:0};o=o&&typeof o==='object'?o:{};if(TYRES[o
 // boost: torque follows the absolute pressure in the manifold. past the factory figure the turbo heats the air, so each extra psi gives a little less, takes longer to arrive and is harder to put down
 const BIGPSI=[40,25,70,50,53],JETS=[0,50,100,150,200],psiOf=(c,q,big)=>{const P=psiSpec(c,q,big);if(!P)return 0;const v=q[big?'bpsi':'psi'];return v==null?P[0]:Math.max(P[1],Math.min(P[2],v))};
 const boostOf=(c,q,big)=>{const P=psiSpec(c,q,big);if(!P)return {p:0,f:1,lag:1};if(tbOf(c,q,big))return {p:psiOf(c,q,big),f:1,lag:1}; // worked out from the map instead
-  const p=psiOf(c,q,big),x=(p-P[0])/(P[0]+14.7),u=clamp((p-P[0])/(P[3]-P[0]),0,1.3);return {p,f:1+x*(x>0?.95-.30*u:1),lag:1+x*(x>0?.60:.35)}};
+  const p=psiOf(c,q,big),x=(p-P[0])/(P[0]+14.7),u=clamp((p-P[0])/(P[3]-P[0]),0,1.3);const mx=Math.max(.08,capF(c,q,big)-1); // each extra psi is worth less as the fitted turbo runs out of air
+  return {p,f:x>0?1+mx*(1-Math.exp(-.92*x/mx)):1+x,lag:1+x*(x>0?.60:.35)}};
 const presetOf=q=>PRESETS.findIndex(p=>p[1]===q.tyre&&SETUP.every(([k])=>q[k]===(p[2][k]||0)));
 let TU;function tuneUp(){const q=MY().setup,d=st.d,v=k=>q[k]/2,s=v('susp'),h=v('ride'),g=v('gear'),f=v('diff'),b=v('brake'),t=v('steer'),w=v('wing'),tar=!!d.tar,wet=!!((d.sky|0)&1)&&!d.snow,ty=TYRES[q.tyre][d.snow?3:tar?2:1];
   TU={mu:ty*(wet&&q.tyre===2?.97:1)*(1+(tar?.018:-.018)*s)*(1-(tar?.015:0)*h),off:.78+.05*h,water:1-.35*h,low:tar?0:Math.max(0,-h)*.012,
