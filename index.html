@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="f3d7d772e0";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="9896d4540b";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2721,7 +2721,8 @@ const M42={su:[[1.45,16],[1.73,24],[2.03,29],[2.45,34],[3.07,45],[3.75,60],[4.52
  M35={su:[[1.33,10],[1.63,15],[2.07,21],[2.57,27],[3,36],[3.5,48],[4.07,51]],ch:[[1.17,33],[1.3,47],[1.52,62],[1.77,77],[2.03,85],[2.33,94],[2.6,100],[3,97],[3.5,93],[3.9,82],[4.07,74]]},
  MG4={su:[[1.3,13],[1.47,17],[1.77,21],[2.08,28],[2.5,34],[2.93,40],[3.5,47],[3.85,62],[4.15,74]],ch:[[1.13,38],[1.3,63],[1.44,75],[1.62,87],[1.8,97],[2.02,106],[2.27,113],[3,110],[3.3,107],[3.6,101],[4,88],[4.15,79]]},
  M40={su:[[1.4,12],[1.62,17],[1.97,22],[2.42,30],[3.03,46],[3.7,56],[4.35,61]],ch:[[1.25,38],[1.35,49],[1.5,60],[1.73,69],[2.1,75.5],[2.5,80],[3.15,82],[3.7,79],[4.2,70],[4.35,66]]}, // the GT4094R's map
- mapX=(m,a,b=a)=>({su:m.su.map(([p,w])=>[p,w*a]),ch:m.ch.map(([p,w])=>[p,w*b])});
+ mapX=(m,a,b=a)=>({su:m.su.map(([p,w])=>[p,w*a]),ch:m.ch.map(([p,w])=>[p,w*b])}),
+ hiP=(m,k)=>({su:m.su.map(([p,w])=>[1+(p-1)*k,w]),ch:m.ch.map(([p,w])=>[1+(p-1)*k,w])}); // a race wheel that stands more pressure
 const TB=[null,
  {id:'G25-660',t:'54 mm. Small and sharp: on boost early, out of breath up top',...mapX(M35,.63),pk:.79,r0:3550,in_:1.95,wh:.7,wp:1.25},
  {id:'G30-770',t:'58 mm. The all-rounder: quick to wake, strong to the top',...mapX(M35,.73),pk:.79,r0:3950,in_:1.7,wh:.85,wp:1.16},
@@ -2731,8 +2732,10 @@ const TB=[null,
  {id:'G42-1200',t:'73 mm. Wide map, huge top end, wants revs',...MG4,pk:.79,r0:5650,in_:1.08,wh:1.25,wp:.94},
  {id:'GT4202R',t:'76 mm. Old-school big single: nothing, nothing, everything',...M42,pk:.78,r0:6050,in_:.88,wh:1.35,wp:.90},
  {id:'T51R SPL',t:'76 mm. The legend. Laggy, and it howls',...mapX(M42,.90,1.02),pk:.76,r0:6250,in_:.84,wh:2.3,wp:.80},
- {id:'GT4094R',t:'94 mm wheel. What the 736 hp 6.5 was built with',...M40,pk:.78,r0:4850,in_:1.2,wh:1.25,wp:.95}];
-const TBO=[0,1,2,3,4,5,9,6,7,8],tbI=(q,big)=>big?q&&q.tb||KB.tb:q&&q.tb|0; // smallest to biggest
+ {id:'GT4094R',t:'94 mm wheel. What the 736 hp 6.5 was built with',...M40,pk:.78,r0:4850,in_:1.2,wh:1.25,wp:.95},
+ {id:'G42-1450',t:'79 mm. The G42 with bigger lungs. It needs big boost to pay off',...mapX(MG4,1.16,1.2),pk:.79,r0:5950,in_:.98,wh:1.3,wp:.90},
+ {id:'8085',t:'80 mm. The biggest here, a proper drag turbo. Asleep, then a freight train',...hiP(mapX(MG4,1.24,1.34),1.3),pk:.79,r0:6350,in_:.84,wh:1.45,wp:.84}]; // saved by number, so new ones go on the end
+const TBO=[0,1,2,3,4,5,9,6,7,8,10,11],tbI=(q,big)=>big?q&&q.tb||KB.tb:q&&q.tb|0; // smallest to biggest
 const tbOf=(c,q,big)=>{const i=tbI(q,big);return i&&TB[i]&&P0(c,q,big)?TB[i]:null};
 // table lookup for tables that go up
 const upT=(t,x)=>{if(x<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(x<t[i][0]){const a=t[i-1],b=t[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return t[t.length-1][1]};
@@ -2767,10 +2770,10 @@ function tbTalk(S,o){const R=S.run.R.filter(o=>o.r<=S.lim),pk=Math.max(...R.map(
   const lost=Math.round((pk-end.b)*(S.run.pr-1)*14.7);
   return (S.run.ov>1.001?'Past the top of its map, so it is overspinning. ':'')+`Full boost from about ${on.r.toLocaleString()} rpm.`+(psi<Math.round((S.run.pr-1)*14.7)-(o?1:0)?` ${psi} psi is all it can make here.`:'')+(lost>1?` Off the edge of its map up top: boost drops ${lost} psi by the limiter.`:su?' Low down it is against the surge line.':'')}
 // the compressor map with this engine's own line drawn over it
-function tbMap(S){const t=S.tb,W=300,H=150,mw=130,m0=1,m1=Math.max(4.8,S.run.pr+.2),X=w=>(26+w/mw*(W-32)).toFixed(1),Y=p=>(H-18-(p-m0)/(m1-m0)*(H-26)).toFixed(1),pt=a=>a.map(([p,w])=>X(w)+','+Y(p)).join(' ');
+function tbMap(S){const t=S.tb,W=300,H=150,mw=Math.max(...t.ch.map(q=>q[1]))>126?165:130,m0=1,m1=Math.max(4.8,S.run.pr+.2),X=w=>(26+w/mw*(W-32)).toFixed(1),Y=p=>(H-18-(p-m0)/(m1-m0)*(H-26)).toFixed(1),pt=a=>a.map(([p,w])=>X(w)+','+Y(p)).join(' ');
   const isl=f=>{const a=[],b=[];for(let i=0;i<=8;i++){const lo=t.su[0][0]+.12+f*.25,hi=t.su[t.su.length-1][0]-.15-f*.5,p=lo+(hi-lo)*i/8,s=upT(t.su,p),c=upT(t.ch,p),z=Math.sin(Math.PI*(i+.35)/8.7)*(.44-f*.26);a.push([p,s+(c-s)*(.55-z)]);b.unshift([p,s+(c-s)*(.55+z)])}return pt(a.concat(b))};
   const L=S.run.R.filter(o=>o.r>=2000&&o.r<=S.lim);
-  return `<svg class="cmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Compressor map for the ${t.id} with this engine's airflow drawn over it">`+[0,30,60,90,120].map(w=>`<path class="g" d="M${X(w)} ${Y(m0)}V${Y(m1)}"/><text x="${X(w)}" y="${H-6}" text-anchor="middle">${w}</text>`).join('')+[1,2,3,4,5].filter(p=>p<m1).map(p=>`<path class="g" d="M${X(0)} ${Y(p)}H${X(mw)}"/><text x="20" y="${+Y(p)+4}" text-anchor="end">${p}</text>`).join('')+
+  return `<svg class="cmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Compressor map for the ${t.id} with this engine's airflow drawn over it">`+[0,30,60,90,120,150].filter(w=>w<mw).map(w=>`<path class="g" d="M${X(w)} ${Y(m0)}V${Y(m1)}"/><text x="${X(w)}" y="${H-6}" text-anchor="middle">${w}</text>`).join('')+[1,2,3,4,5].filter(p=>p<m1).map(p=>`<path class="g" d="M${X(0)} ${Y(p)}H${X(mw)}"/><text x="20" y="${+Y(p)+4}" text-anchor="end">${p}</text>`).join('')+
   `<polygon class="m" points="${pt(t.su.concat(t.ch.slice().reverse()))}"/><polygon class="i" points="${isl(0)}"/><polygon class="i" points="${isl(1)}"/><polyline class="l" points="${L.map(o=>X(o.w)+','+Y(o.p)).join(' ')}"/><circle class="d" r="4" cx="${X(L[L.length-1].w)}" cy="${Y(L[L.length-1].p)}"/></svg><p class="cap">Airflow in lb/min across, pressure ratio up. The red line is this engine from 2,000 rpm to the limiter.</p>`}
 
 /* a turbo spun past its map: it screams, throws a few sparks, then the wheels touch and it is gone. the engine carries on without it */
