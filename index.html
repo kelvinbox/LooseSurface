@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="1861e00cfd";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="bfb07debb5";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1979,41 +1979,41 @@ function outWheel(pin){const m=new Mesh(),TAU=Math.PI*2,D=Math.PI/180,F=[-1,0,0]
   return m.build()}
 /* ---------- Nissan Silvia S14, the early nose: low, round-shouldered two-door coupe. 4500 x 1730 x 1295 mm on a 2525 mm wheelbase, the rest measured from photos of a black and gold drift car ---------- */
 const S14={c33:1,s14:1,L:2.25,W:.848,round:5,flare:.016,tum:.30,brl:.28,cab:.758,wz:[1.37,-1.155],well:[.318,.345],kick:.11,
-  edge:[[2.25,.640],[2.12,.688],[1.94,.748],[1.71,.800],[1.476,.838],[1.2,.862],[1.0,.878],[.80,.890],[.4,.890],[-.2,.890],[-.9,.900],[-1.3,.922],[-1.5,.938],[-1.8,.940],[-2.05,.930],[-2.25,.905]],
+  edge:[[2.25,.662],[2.18,.682],[2.10,.703],[1.94,.742],[1.85,.762],[1.71,.788],[1.476,.824],[1.2,.850],[1.0,.870],[.80,.890],[.4,.890],[-.2,.890],[-.9,.900],[-1.3,.922],[-1.5,.938],[-1.8,.940],[-2.05,.930],[-2.25,.905]],
   roof:[[1.02,.880],[.92,.938],[.72,1.050],[.55,1.140],[.40,1.208],[.25,1.250],[.10,1.272],[-.15,1.286],[-.40,1.287],[-.62,1.276],[-.78,1.250],[-.87,1.222],[-1.05,1.140],[-1.27,1.045],[-1.45,.972],[-1.56,.928]],zA:1.02,zD:-1.56,glassR:[-.86,-1.47],
   win:[[[.590,.892],[.453,.998],[.298,1.112],[.180,1.166],[.060,1.193],[-.12,1.208],[-.418,1.212],[-.385,.892]],[[-.512,.896],[-.545,1.196],[-.640,1.180],[-.740,1.140],[-.854,1.068],[-.975,.985],[-1.045,.928],[-1.040,.905]]]};
 // the lamps lean well back over the bumper, and the tail panel sits in from the back bumper
-const s14Warp=p=>{const z=p[2],y=p[1];if(z>1.7)p[2]=z-.105*sstep(1.7,2.2,z)*sstep(.535,.650,y);else if(z<-1.7)p[2]=z+.060*sstep(1.7,2.2,-z)*sstep(.660,.800,y)};
-const SR={F:[.170,.200,.212,.250,.290,.325,.335,.380,.400,.420,.450,.480,.510,.530,.545,.556,.566,.590,.615,.640],
+const s14Warp=p=>{const z=p[2],y=p[1];if(z>1.7)p[2]=z-sstep(1.7,2.2,z)*(.085*sstep(.515,.566,y)+.048*clamp((y-.560)/.10,0,1.1));else if(z<-1.7)p[2]=z+.060*sstep(1.7,2.2,-z)*sstep(.660,.800,y)};
+const SR={F:[.170,.200,.212,.250,.290,.325,.335,.380,.400,.420,.450,.480,.510,.530,.545,.558,.570,.622,.634,.662],
   M:[.190,.205,.215,.235,.250,.262,.300,.350,.400,.450,.500,.550,.600,.650,.700,.740,.780,.820,.860,.895],
   B:[.285,.300,.330,.370,.410,.450,.490,.530,.570,.610,.645,.672,.682,.692,.735,.775,.812,.845,.875,.905]},
-  SFF=y=>curve([[.64,-.002],[.566,0],[.556,.014],[.54,.028],[.50,.040],[.42,.044],[.33,.040],[.255,.038],[.212,.050],[.17,.050]],y),
+  SFF=y=>curve([[.662,-.002],[.570,0],[.558,.006],[.545,.028],[.525,.044],[.49,.054],[.44,.056],[.39,.051],[.335,.038],[.29,.022],[.25,.012],[.212,.010],[.17,.006]],y),
   SFM=y=>curve([[.895,0],[.80,.005],[.70,.007],[.55,.002],[.40,0],[.27,.004],[.255,.014],[.19,.010]],y),
   SFB=y=>curve([[.905,0],[.875,.006],[.812,0],[.692,0],[.682,-.004],[.672,.010],[.645,.030],[.57,.040],[.45,.040],[.37,.032],[.285,.010]],y),
   hoodS=(X,z)=>{if(z<1)return 0;const w=Math.abs(X)/curve([[2.2,.34],[1.6,.46],[1.0,.60]],z);return .012*(1-sstep(.90,1.08,w))*sstep(2.20,1.85,z)*sstep(1.0,1.10,z)},
-  SLT=k=>curve([[.86,.596],[.80,.622],[.74,.650],[.62,.656],[.45,.648],[.29,.636]],k),SLB=k=>curve([[.86,.578],[.70,.566],[.29,.562]],k),SG=.262,SOW=y=>curve([[.335,.40],[.29,.43],[.212,.40]],y);
+  SLT=k=>curve([[.800,.606],[.775,.622],[.74,.636],[.68,.648],[.60,.654],[.45,.655],[.29,.648]],k),SLB=k=>curve([[.800,.582],[.75,.572],[.65,.566],[.29,.565]],k),SG=.262,SOW=y=>curve([[.335,.40],[.29,.43],[.212,.40]],y);
 function s14Skin(m,{W,L,n,edge,pt,wAt,lAt,xc,zc},q){
   const N=SR.F.length,F=SR.F,B=SR.B,inB=c=>[c[0]*.4,.55,clamp(c[2],-L+.6,L-.6)],back=c=>[c[0],c[1],c[2]-1],back2=c=>[c[0],c[1],c[2]+1],inn=c=>[c[0]*.6,c[1],c[2]-.35];
   const out=(p,x,z,d)=>{const a=Math.sign(x)*Math.pow(Math.abs(x/W),n-1)/W,b=Math.sign(z)*Math.pow(Math.abs(z/L),n-1)/L,l=Math.hypot(a,b)||1;return [p[0]+a/l*d,p[1],p[2]+b/l*d]};
   const bs=z=>.17+.115*sstep(1.45,2.05,-z),V=(y,z)=>clamp((y-bs(z))/(edge(z)-bs(z)),0,1),hi=(y,r,t,z)=>y<=r?y:r+(y-r)*(edge(z)-r)/(t-r);
-  const Yj=(j,z)=>{const c=hi(SR.M[j],.60,.895,z);return z>0?mix(c,hi(F[j],.556,.640,z),sstep(1.10,1.78,z)):mix(c,hi(B[j],.692,.905,z),sstep(.85,1.55,-z))};
+  const Yj=(j,z)=>{const c=hi(SR.M[j],.60,.895,z);return z>0?mix(c,hi(F[j],.558,.662,z),sstep(1.10,1.78,z)):mix(c,hi(B[j],.692,.905,z),sstep(.85,1.55,-z))};
   const at=(x,z,y,d,side)=>{const p=out(pt(x,z,V(y,z),side),x,z,d);return [p[0],y,p[2]]};
   // nose: a thin slot between the lamps, one wide mouth in the bumper
   const lo=y=>y<.36,A=[()=>0,()=>.09,()=>.18,()=>SG-.008,()=>SG+.008,()=>.32,y=>lo(y)?SOW(y)-.006:.40,y=>lo(y)?SOW(y)+.008:.45,()=>.52,()=>.58,()=>.64,()=>.69,()=>xc];
-  const nose=(x,y)=>{const a=Math.abs(x);if(y>.560&&y<.620&&a<SG)return -.040;if(y>.205&&y<.330&&a<SOW(y))return -.075;return y>.56&&a>.28?-.012:SFF(y)};
+  const nose=(x,y)=>{const a=Math.abs(x);if(y>.565&&y<.630&&a<SG)return -.040;if(y>.205&&y<.330&&a<SOW(y))return -.075;return SFF(y)};
   m.grid('b',back,UV.F,(A.length-1)*2,N-1,(u,v)=>{const i=Math.round(u*(A.length-1)*2)-A.length+1,j=Math.round(v*(N-1)),y0=F[j],x=A[Math.abs(i)](y0)*(Math.sign(i)||1),z=lAt(x);return at(x,z,Yj(j,z),nose(x,y0),0)});
   const X0=[0,.10,.185,.205,.30,.40,.50,.60,.68,xc],tail=(k0,k1,uv)=>m.grid('b',back2,uv,(X0.length-1)*2,k1-k0,(u,v)=>{const i=Math.round(u*(X0.length-1)*2)-X0.length+1,j=k0+Math.round(v*(k1-k0)),x=X0[Math.abs(i)]*(Math.sign(i)||1),z=-lAt(x);return at(x,z,Yj(j,z),SFB(B[j])-(B[j]>.70&&B[j]<.82&&Math.abs(x)<.19?.010:0),0)});
   tail(0,6,UV.B);tail(6,N-1,UV.K);
   for(const s of [1,-1])m.grid('b',inB,s>0?UV.L:UV.R,120,N-1,(u,v)=>{const z=mix(-zc,zc,u),j=Math.round(v*(N-1)),y=Yj(j,z),f=sstep(1.50,1.95,z),b=sstep(1.35,1.85,-z);
-    return at(s*wAt(z),z,y,mix(mix(SFM(SR.M[j]),F[j]>.56?-.012*sstep(1.86,1.92,z):SFF(F[j]),f),SFB(B[j]),b),Math.abs(u-.5)<.499)});
+    return at(s*wAt(z),z,y,mix(mix(SFM(SR.M[j]),SFF(F[j]),f),SFB(B[j]),b),Math.abs(u-.5)<.499)});
   const way=(k,e)=>k<=xc?[k,e*lAt(k),0]:[wAt(zc-(k-xc)),e*(zc-(k-xc)),1],on=(s,k,y,d,e=1)=>{const [x,z,sd]=way(k,e);return at(s*x,z,y,d,sd)};
   const base=(k,y)=>SFF(y)*mix(1,.6,sstep(xc,xc+.45,k));
   for(const s of [1,-1]){
     // headlamp and corner light under one slim glass that sweeps round on to the wing
     const O=[[0,-.014],[.06,-.002],[.18,.004],[.5,.006],[.82,.003],[.94,-.003],[1,-.014]];
-    m.grid('hl'+s,inn,p=>p.uv,46,6,(u,v)=>{const k=mix(.290,.860,u),[t,d]=O[Math.round(v*6)],e=Math.min(1,u*26,(1-u)*22),[x,z]=way(k,1),y0=mix(SLB(k),SLT(k),t),y=hi(y0,.556,.640,z)>y0?mix(y0,hi(y0,.556,.640,z),.55):y0,p=on(s,k,y,mix(-.016,d,e));p.uv=[1544+u*488,1696-t*132];return p});
+    m.grid('hl'+s,inn,p=>p.uv,46,6,(u,v)=>{const k=mix(.290,.800,u),[t,d]=O[Math.round(v*6)],e=Math.min(1,u*26,(1-u)*22),y=mix(SLB(k),SLT(k),t),p=on(s,k,y,mix(-.016,d,e));p.uv=[1544+u*488,1696-t*132];return p});
     // the lip under the bumper: a thin blade standing out all the way round to the wheel, with a slot let into each side
-    {const K=[[.200,.030],[.176,.058],[.162,.094],[.146,.098],[.138,.090],[.140,-.05]];m.grid('lp'+s,inn,swUV('plastic'),40,K.length-1,(u,v)=>{const k=u*1.15,[y,d]=K[Math.round(v*(K.length-1))],e=mix(1,.25,sstep(.80,1.15,k));return on(s,k,y,d*(d>0?e:1))});
+    {const K=[[.204,-.002],[.182,.030],[.164,.082],[.148,.088],[.138,.080],[.140,-.05]];m.grid('lp'+s,inn,swUV('plastic'),40,K.length-1,(u,v)=>{const k=u*1.15,[y,d]=K[Math.round(v*(K.length-1))],e=mix(1,.25,sstep(.80,1.15,k));return on(s,k,y,d*(d>0?e:1))});
      m.grid('ls'+s,inn,swUV('tyre'),8,1,(u,v)=>on(s,mix(.50,.72,u),mix(.206,.236,v),SFF(.22)+.004))}
     // amber indicator set into the bumper
     m.grid('in'+s,inn,p=>p.uv,8,2,(u,v)=>{const p=on(s,mix(.500,.665,u),mix(.405,.447,v),SFF(.42)+(v===.5?.007:.003));p.uv=[1310+u*216,1686-v*48];return p});
@@ -2026,10 +2026,10 @@ function s14Skin(m,{W,L,n,edge,pt,wAt,lAt,xc,zc},q){
   // mesh behind the mouth, dark panel in the slot
   const flat=(g,w,y0,y1,d,U)=>m.grid(g,back,p=>p.uv,14,2,(u,v)=>{const y=mix(y0,y1,v),X=(u*2-1)*w(y),p=on(Math.sign(X)||1,Math.abs(X),y,d);p.uv=[U[0]+u*U[2],U[1]+(1-v)*U[3]];return p});
   flat('im',y=>SOW(y)-.004,.214,.323,-.062,[1548,1712,484,64]);
-  m.grid('gb',back,swUV('paint'),16,2,(u,v)=>{const X=(u*2-1)*(SG-.002);return on(Math.sign(X)||1,Math.abs(X),.586+(v-.5)*.012,-.014-(v===.5?0:.012))});
+  m.grid('gb',back,swUV('paint'),16,2,(u,v)=>{const X=(u*2-1)*(SG-.002);return on(Math.sign(X)||1,Math.abs(X),.598+(v-.5)*.012,-.014-(v===.5?0:.012))});
   const plate=(g,e,y0,y1,d)=>{const z0=e*(lAt(0)+d),f=(x,y,t)=>[x,y,z0+e*(t-.10*x*x-(e<0?.06*(y-y0):0))];
     m.grid(g+'b',c=>[c[0],c[1],c[2]-e],swUV('tyre'),4,1,(u,v)=>f((u*2-1)*.172,mix(y0-.007,y1+.007,v),.004));m.grid(g,c=>[c[0],c[1],c[2]-e],p=>p.uv,4,1,(u,v)=>{const p=f((u*2-1)*.165,mix(y0,y1,v),.008);p.uv=[1300+(e>0?u:1-u)*224,1816-v*80];return p})};
-  plate('fp',1,.392,.494,.046);plate('bp',-1,.708,.808,-.020);
+  plate('fp',1,.404,.506,.058);plate('bp',-1,.708,.808,-.020);
   s14Wing(m,edge,q||0)}
 // the big aluminium wing: one long blade on two braced legs off the boot, end plates cut on the slant
 function s14Wing(m,edge,q){const H=q*.022,I=.10+q*.055,Y=1.158+H,Z=-1.835,C=.280,SP=.775,sw=swUV('boot'),foil=t=>{const a=t*Math.PI*2,c=(1+Math.cos(a))/2,h=.60*(.2969*Math.sqrt(c)-.126*c-.3516*c*c+.2843*c*c*c-.1015*c*c*c*c)+.004;return [c,(a<Math.PI?h:-h)*(t===0||t===1?0:1)-.055*4*c*(1-c)]};
@@ -2077,7 +2077,6 @@ function paintS14(D,opt,h){const {both,poly,rect,line,circ,text,sm,clip,setT,BOD
     line(sm([[1.75,.742],[1.2,.790],[.6,.812],[-.4,.818],[-1.2,.832],[-1.55,.836]],6),.009,'rgba(255,255,255,.10)','paint');
     both('rgba(0,0,0,.55)','plastic',c=>{c.beginPath();c.ellipse(-.280,.762,.082,.028,0,0,7);c.fill()});
     both('#0a0b0c','plastic',c=>{for(const w of D.wz){c.lineWidth=.016;c.beginPath();c.ellipse(w,D.well[0],D.well[1],D.well[1],0,0,7);c.stroke()}});
-    poly('#0c0d0f','plastic',[[2.4,.560],[1.925,.560],[1.905,.590],[1.940,.680],[2.4,.672]]);
     poly('#1c0406','plastic',[[-2.4,.700],[-1.915,.712],[-1.915,.808],[-2.4,.818]]);
     // the name on the door, drawn on the sheet itself so it reads the right way round on both sides
     const px=z=>UV[s]([0,0,z])[0],Y=y=>UV[s]([0,y,0])[1];id();dzName(both,GO,'decal',px(.185),Y(.640),.90*S,.140*S);
@@ -2099,7 +2098,7 @@ function paintS14(D,opt,h){const {both,poly,rect,line,circ,text,sm,clip,setT,BOD
       circ('#17181a','plastic',1.985,s*.205,.034);circ('#b9bfc4','metal',1.985,s*.205,.028);circ('#5d6266','metal',1.985,s*.205,.013);line([[2.005,s*.205],[1.950,s*.205]],.010,'#d5d9dc','metal')});
     line([[-1.545,-.655],[-1.610,0],[-1.545,.655]],.007);two(s=>line([[-1.545,s*.655],[-1.9,s*.655],[-2.4,s*.610]],.007));}
   /* nose */
-  {const o=UV.F([0,0,0]);setT([S,0,0,-S,o[0],o[1]]);rect('#0c0d0f','plastic',-.95,.562,1.9,.10);rect(BODY,'paint',-SG-.010,.617,2*SG+.020,.08);line([[-.95,.558],[.95,.558]],.006);poly('#050506','plastic',[[-SG,.564],[SG,.564],[SG,.614],[-SG,.614]]);
+  {const o=UV.F([0,0,0]);setT([S,0,0,-S,o[0],o[1]]);two(s=>{const P=[];for(let k=.268;k<.76;k+=.03)P.push([s*k,SLT(k)+.004]);for(let k=.76;k>.268;k-=.03)P.push([s*k,SLB(k)-.003]);poly('#0c0d0f','plastic',P)});line([[-.95,.558],[.95,.558]],.006);poly('#050506','plastic',[[-SG-.004,.566],[SG+.004,.566],[SG+.004,.630],[-SG-.004,.630]]);
     poly('#070809','plastic',[[-.402,.206],[.402,.206],[.434,.290],[.402,.332],[-.402,.332],[-.434,.290]]);line([[-.95,.455],[.95,.455]],.005,'rgba(0,0,0,.35)','paint');two(s=>poly('#0b0b0c','plastic',[[s*.490,.397],[s*.675,.397],[s*.675,.455],[s*.490,.455]]))}
   /* tail */
   {const o=UV.B([0,0,0]);setT([-S,0,0,-S,o[0],o[1]]);rect('#101113','plastic',-.60,.1,1.2,.225);
