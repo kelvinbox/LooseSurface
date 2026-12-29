@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="a86bf6b42d";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="a2a7d4264a";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -4108,7 +4108,11 @@ function resetGrid(){
 
 /* ---------- driving ---------- */
 const DRF={sl:15,lk:.95,as:.45,mx:1.15,mu:1.12,rw:1.7,am:.98,hl:.15,sp:.32,kd:4,a0:.62,ks:5}; // drift cars: more lock, steering that follows the slide, drive through the back
-const RHD={on:1,f:.25,g:.15,a:.23,k:15,d:1.2,y:1.35,yk:9}; // rally handling
+const RHD={on:1,f:.25,g:.15,a:.23,k:15,d:1.2,y:1.35,yk:9,lk:.85,cg:1.14}; // rally handling
+// throwing it in on purpose: off the gas or on the brake, steer away from the bend, then hard back the other way. while that lasts the limits above are let go, and they ease back in as the slide is gathered up
+const RHF={a:.56,y:3.2,f:.42,k:5,d:.3,h:.78,t:1.5};
+function flickIn(c,dt,I){if(!RHD.on||c!==me||st.d.drift){c.fk=0;return}const s=I.steer;c.lf=!I.gas||I.brake?T:c.lf??-9;if(Math.abs(s)>.45){const g=Math.sign(s);if(g!==c.fg){if(T-(c.fe??-9)<.55&&(T-c.lf<.9||save.auto)&&c.vF>10&&c.fg)c.fkT=T;c.fg=g}c.fe=T}
+  const ab=Math.abs(c.slip||0),on=T-(c.fkT??-9)<RHF.t||T-(c.fkT??-9)<4&&(c.fk||0)>.5&&ab>.24;c.fk=on?Math.min(1,(c.fk||0)+dt*14):Math.max(0,(c.fk||0)-dt*2.4)}
 const G=17;let ASSIST=.24,PW=[.24,.16];
 const trk=c=>c.run&&st.t.alt||st.t; // the run to the start line, where a stage has one
 function ground(c,dx,dz){const p=project(trk(c),c.x+dx,c.z+dz,c.idx);return surf(st.t,p)}
@@ -4118,7 +4122,7 @@ const AX=1.17,BX=1.34,tyre=x=>Math.sin(1.5*Math.atan(7.4*x));
 function drive(c,dt,I){
   const t=trk(c),d=st.d,DK=d.drift?DRF:0;const f=[Math.sin(c.yaw),Math.cos(c.yaw)],r=[-f[1],f[0]];
   let vF=c.vx*f[0]+c.vz*f[1],vL=c.vx*r[0]+c.vz*r[1];const sp=Math.hypot(vF,vL),off=Math.abs(c.lat)>d.hw+.3;
-  if(c===me)dmgDrive(c,dt);
+  if(c===me)dmgDrive(c,dt);flickIn(c,dt,I);const fk=c.fk||0;c.lk=c===me&&(I.gas<.2||I.brake)?Math.min(1,(c.lk||0)+dt*8):Math.max(0,(c.lk||0)-dt*1.5);const lk=Math.max(fk,c.lk*RHD.lk),fm=(k)=>mix(RHD[k],RHF[k],lk),cg=!DK&&RHD.on&&c===me?RHD.cg:1; // off the gas or on the brake the nose is free to swing in; back on it, the car gathers up
   c.st+=(I.steer-c.st)*Math.min(1,dt*TU.rate);
   const MP=c===me?TU.mp:null,mR=MP?c.rpm*TU.sl:0,mB=MP&&MP.P?mpB(MP,mR):1,mH=MP&&MP.A.al.on&&!EN.tb&&mode==='race'?alH(MP.A.al):0;c.boost+=((I.gas>.3&&!TU.na&&!(EN.tb&&c===me)?(TU.tb&&c===me?bcAt(TU.S,mR||c.rpm*TU.rs):1)*mB:I.gas>.3?0:mH*mB)-c.boost)*dt*(I.gas>.3?TU.sp*TU.spool:5*(1-.75*mH));
   if(MP)c.mq=mpAt(MP,mR,MP.P*c.boost,{g1:c.gear<=1,h:EN.ht,dry:EN.dry});
@@ -4145,14 +4149,14 @@ function drive(c,dt,I){
     // the front tyres hold best a little short of their limit. asking for more lock than that used to throw the grip away and send the car wide, so past it the wheels are only turned as far as they can use
     if(!DK&&RHD.on&&c===me&&!I.hand&&vF>6&&c.st*c.delta>0){const wf=Math.atan2(vL+R*AX,v),s=Math.sign(c.st),x=(c.delta-wf)*s,m=RHD.f;if(x>m)c.delta=wf+s*(m+(x-m)*RHD.g)}
     const sf=c.delta-Math.atan2(vL+R*AX,v),sr=-Math.atan2(vL-R*BX,v);
-    const Ff=mu*1.04*nf*fg*tyre(sf)*(c===me?DV.g:1),Fr=mu*1.04*nr*rg*tyre(sr)*(c===me?DV.r:1);
+    const Ff=mu*1.04*nf*fg*tyre(sf)*(c===me?DV.g*cg:1),Fr=mu*1.04*nr*rg*tyre(sr)*(c===me?DV.r*cg:1);
     let dR=(AX*Ff*Math.cos(c.delta)-BX*Fr)/CAR().iz-R*(.55+3.4*(1-Math.abs(I.steer))*(1-sstep(.12,.36,ab))); // settles once you let the wheel go straight
-    if(DK){const q=clamp((slip-(c.psl??slip))/dt,-4,4);c.psl=slip;c.sr=mix(c.sr||0,q,Math.min(1,dt*30));dR+=(c.sr*DK.kd+Math.sign(slip)*Math.max(0,ab-DK.a0)*DK.ks)*sstep(.10,.24,ab)}const am=DK?DK.am:.58;if(!DK&&RHD.on&&c===me&&!I.hand&&vF>9&&c.st*slip<0){const q=ab-RHD.a*(1+.5*I.brake);if(q>0)dR+=Math.sign(slip)*q*RHD.k*Math.abs(c.st)-R*RHD.d*sstep(0,.12,q)} // steering further into a slide: it hangs at an angle that still drives forward
-    if(!DK&&RHD.on&&c===me&&!I.hand&&vF>9){const m=RHD.y*mu/vF,x=Math.abs(R)-m;if(x>0)dR-=Math.sign(R)*x*RHD.yk} // and it is not flung round any faster than the tyres could ever carry it
+    if(DK){const q=clamp((slip-(c.psl??slip))/dt,-4,4);c.psl=slip;c.sr=mix(c.sr||0,q,Math.min(1,dt*30));dR+=(c.sr*DK.kd+Math.sign(slip)*Math.max(0,ab-DK.a0)*DK.ks)*sstep(.10,.24,ab)}const am=DK?DK.am:.58;if(!DK&&RHD.on&&c===me&&!I.hand&&vF>9&&c.st*slip<0){const q=ab-fm('a')*(1+.5*I.brake);if(q>0)dR+=Math.sign(slip)*q*fm('k')*Math.abs(c.st)-R*fm('d')*sstep(0,.12,q)} // steering further into a slide: it hangs at an angle that still drives forward
+    if(!DK&&RHD.on&&c===me&&!I.hand&&vF>9){const m=fm('y')*cg*mu/vF,x=Math.abs(R)-m;if(x>0)dR-=Math.sign(R)*x*RHD.yk} // and it is not flung round any faster than the tyres could ever carry it
     if(ab>am)dR+=Math.sign(slip)*(ab-am)*7-R*1.1*sstep(am,am+.22,ab); // help grows as the angle gets silly
     let R2=R+dR*dt,L2=vL+(Ff*Math.cos(c.delta)+Fr)*dt;
     const drag=Ff*Math.sin(c.delta);vF+=(a-drag*.55)*dt;
-    if(sp>8&&I.gas>.3)vF+=Math.abs(Ff+Fr)*Math.abs(Math.sin(slip))*(DK?DK.hl:TU.haul)*dt; // four driven wheels pull it through
+    if(sp>8&&I.gas>.3)vF+=Math.abs(Ff+Fr)*Math.abs(Math.sin(slip))*(DK?DK.hl:TU.haul*(1+fk*RHF.h))*dt; // four driven wheels pull it through
     // parking speeds and reverse: plain steering geometry
     const w=sstep(2,6,vF);R2=mix(R+(vF*Math.tan(c.delta)/2.51-R)*Math.min(1,dt*10),R2,w);L2=mix(vL*Math.max(0,1-dt*7),L2,w);
     c.yr=-R2;vL=L2;c.slip=slip;
@@ -4179,7 +4183,7 @@ const DV={p:0,g:1,r:1,w:1,b:1,d:0,s:0,ht:0};
 function dmgDrive(c,dt){const D=c.dm;Object.assign(DV,{p:0,g:1,r:1,w:1,b:1,d:0,s:0});if(!save.dmg||!save.dmd||st.d.drift||mode!=='race'&&mode!=='done'){if(mode==='count')DV.ht=0;return}
   const k=v=>clamp((v-.18)/1.1,0,1),L=k(D.f[0]),R=k(D.f[1]),F=Math.max(L,R),S=Math.max(k(D.s[0]),k(D.s[1])),B=Math.max(k(D.r[0]),k(D.r[1]));
   if(D.f[0]>.75||D.f[1]>.75)DV.ht=Math.min(1,DV.ht+dt*.022*F);
-  DV.p=(R-L)*.080+(k(D.s[1])-k(D.s[0]))*.014;DV.g=1-.17*F-.05*S;DV.r=1-.14*B-.05*S;DV.w=1-.14*F-.30*DV.ht;DV.b=1-.18*F;DV.d=.020*F+.004*S;DV.s=F>.45?(F-.45)*.016:0;
+  DV.p=(R-L)*.055+(k(D.s[1])-k(D.s[0]))*.014;DV.g=1-.10*F-.03*S;DV.r=1-.10*B-.03*S;DV.w=1-.14*F-.30*DV.ht;DV.b=1-.18*F;DV.d=.020*F+.004*S;DV.s=F>.45?(F-.45)*.016:0;
   const m=F>.35&&Math.abs(R-L)>.22?R>L?1:2:0;if(m&&!c.t1){c.t1=1;big('Bent steering: pulls '+(m===1?'right':'left'),1700,'sm')}else if(DV.ht>.35&&!c.t2){c.t2=1;big('Overheating: losing power',1700,'sm')}}
 const HWD=.88,HLN=2.12;
 /* hay bales and marker boards: nothing holds them down, so the car sends them flying and they cost it speed. they are put back once you are well past */
