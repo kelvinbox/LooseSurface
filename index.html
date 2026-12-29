@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="6efec68276";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="17bcb049d9";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -823,7 +823,6 @@ function carBody(D,wing,q=0){
   const ref2=c=>[0,.9,clamp(c[2],D.zD+.5,D.zA-.6)];
   for(const s of [1,-1])m.grid('c',ref2,s>0?U.L:U.R,70,8,(u,v)=>{const z=mix(D.zD,D.zA,u),t=roof(z)-.035*Math.min(1,(roof(z)-yb(z))*4),y=mix(yb(z),t,v);return [s*xr(y,z),y,rz(z,1)]});
   m.grid('c',ref2,U.T,14,70,(u,v)=>{const q=u*2-1,z=mix(D.zD,D.zA,v),r=roof(z),h=Math.min(1,(r-yb(z))*4),t=r-.035*h,w=xr(t,z);return [q*w,t+.035*h*(1-Math.pow(Math.abs(q),3.2)),rz(z,q)]});
-  if(D.gc)wrGlass(m,(x,Z)=>{let z=Z,w=.6;for(let i=0;i<5;i++){const r=roof(z),h=Math.min(1,(r-yb(z))*4);w=xr(r-.035*h,z);const q=x/w;z=Z+.13*sstep(0,.9,z)*q*q}const r=roof(z),h=Math.min(1,(r-yb(z))*4);return [x,r-.035*h*Math.pow(Math.abs(x/w),3.2)+.0035,Z+.001]});
   // the frame behind the roof edge: gives the screen pillars and roof rails some thickness when you see them through the glass
   for(const s of [1,-1])m.tube('rf'+s,swUV('plastic'),8,34,(a,t)=>{const z=mix(D.zA-.05,D.zD+(D.out?.34:.10),t),h=Math.min(1,(roof(z)-yb(z))*4),y=roof(z)-.035*h,q=a*Math.PI*2,p=roof(z-.02)-roof(z+.02),l=Math.hypot(p,.04),n=[.04/l,p/l];return [s*(xr(y,z)-.036+Math.cos(q)*.027),y-n[0]*.030+Math.sin(q)*.024*n[0],rz(z,1)-n[1]*.030+Math.sin(q)*.024*n[1]]});
   // chassis core and underside
@@ -2218,21 +2217,6 @@ function starFive(alt){const m=new Mesh(),TAU=Math.PI*2,F=[-1,0,0],R=.262,face='
   ring('hb',face,[[.064,.070],[.062,.084],[.055,.087],[.034,.087]],40,F);ring('hc','chrome',[[.034,.087],[.031,.096],[.016,.099],[0,.099]],28,F);
   for(let i=0;i<5;i++)m.grid('n'+i,F,swUV('tyre'),10,2,(u,v)=>{const t=u*TAU,[q,x]=[[.0088,.0875],[.0078,.0880],[0,.0885]][Math.round(v*2)];return P(i/5*TAU+TAU/10,.048+Math.cos(t)*q,Math.sin(t)*q,x)});
   return m.build()}
-/* ---------- the lettering low on the windscreen: old english, written with a broad nib held at an angle, and laid on the glass as solid strokes so it stays sharp ---------- */
-const OE={F:[.66,[[.10,.10],[.24,.02],[.24,.86],[.12,.98]],[[.24,.06],[.44,.14],[.62,.02]],[[.24,.46],[.38,.40],[.52,.50]],[[.02,.98],[.12,.86],[.30,1]]],
- U:[.70,[[.06,.10],[.18,.02],[.18,.80],[.32,.98],[.54,.80]],[[.42,.10],[.54,.02],[.54,.84],[.68,.96]]],
- C:[.60,[[.54,.18],[.40,.04],[.18,.18],[.18,.80],[.34,.98],[.56,.82]],[[.36,.10],[.36,.90]]],
- K:[.72,[[.06,.12],[.18,.02],[.18,.86],[.08,.98]],[[.18,.52],[.42,.20],[.56,.10],[.60,.26],[.34,.48]],[[.34,.48],[.50,.78],[.68,.96]]],
- T:[.66,[[.04,.22],[.16,.06],[.38,.14],[.62,.02]],[[.34,.12],[.18,.32],[.18,.78],[.34,.98],[.56,.82]],[[.38,.26],[.38,.80]]],
- H:[.72,[[.06,.12],[.18,.02],[.18,.86],[.08,.98]],[[.18,.44],[.40,.32],[.54,.46],[.54,.86],[.42,1.08]],[[.18,.08],[.34,.16]]],
- E:[.60,[[.54,.16],[.40,.04],[.18,.18],[.18,.80],[.34,.98],[.56,.82]],[[.18,.50],[.36,.42],[.48,.52]],[[.36,.12],[.36,.42]]],
- A:[.70,[[.10,.22],[.26,.04],[.54,.14],[.54,.84],[.68,.96]],[[.54,.42],[.26,.52],[.14,.70],[.24,.94],[.54,.76]],[[.26,.04],[.26,.36]]],
- R:[.70,[[.06,.12],[.18,.02],[.18,.86],[.08,.98]],[[.18,.12],[.42,.04],[.56,.16],[.54,.38],[.30,.50]],[[.30,.50],[.48,.78],[.66,.96]]],
- S:[.60,[[.54,.16],[.38,.04],[.14,.18],[.18,.40],[.48,.58],[.50,.80],[.32,.98],[.08,.84]]]};
-function wrGlass(m,P,xw){const T='FUCK THE HATERS',g=.10,h=.074,wd=[...T].map(c=>c===' '?.40:OE[c][0]+g),tot=wd.reduce((a,b)=>a+b)-g,sx=1.06/tot;let X=-.53;
-  const pt=(a,b)=>{const x=a,z=.958-.112*Math.pow(x/.66,2)-.92*(b-.02);return P(x,z)},n=[.062*sx*.72,-.088*h*.78]; // reads the right way round from in front of the car
-  let id=0;[...T].forEach((c,i)=>{if(OE[c])for(const S of OE[c].slice(1))for(let j=1;j<S.length;j++){const p=o=>[X+o[0]*sx,(1-o[1])*h],a=p(S[j-1]),b=p(S[j]),Q=[[a[0]-n[0],a[1]+n[1]],[a[0]+n[0],a[1]-n[1]],[b[0]+n[0],b[1]-n[1]],[b[0]-n[0],b[1]+n[1]]].map(o=>pt(o[0],o[1]*.97+.018)),r=c=>[c[0],c[1]-1,c[2]-.6];
-    m.tri('oe'+id,r,swUV('white'),Q[0],Q[1],Q[2]);m.tri('oe'+id++,r,swUV('white'),Q[0],Q[2],Q[3])}X+=wd[i]*sx})}
 function paintWRX(D,opt,h){const {both,poly,rect,line,circ,text,sm,clip,setT,col0,BODY,DK,HI}=h,rally=opt.rally,id=()=>setT([1,0,0,1,0,0]),two=f=>{f(1);f(-1)},ART=BODY==='#2f8a1b',BG='#0b0d0e';
   const grow=(P,g)=>P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [p[0]+(b[1]-a[1])/l*g,p[1]-(b[0]-a[0])/l*g]});
   // airbrush: soft round patches on the colour sheet alone
