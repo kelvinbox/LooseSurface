@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="6d2a2762d6";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="9a9aa10474";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3176,7 +3176,7 @@ const ENS=[{id:'SR20DET',t:'2.0 twin cam turbo, 220 PS as it left the factory',T
  {id:'SR20DE',t:'2.0 twin cam, no turbo, 160 PS',T:188,lim:7200,best:6800,win:[3400,4400],sw:[6500,7100],c:[[7700,.50],[7200,.76],[6400,.93],[4800,1],[3400,.92],[2000,.76],[1000,.52]]},
  {id:'SR22DET',t:'Stroked to 2.2 on forged rods: boost sooner, more of everything',T:305,lim:7300,best:6900,win:[3600,4700],sw:[6600,7200],lc:4400,psi:[9,5,40,20,28],sp:1.25,ds:2.3,wh:.7,c:[[7800,.50],[7300,.74],[6600,.85],[6000,.93],[4700,1],[3400,.98],[2700,.86],[2000,.56],[1000,.40]]}];
 // the Impreza's, all flat fours
-const ENJ=[{id:'EJ207',t:'2.0 twin cam turbo, 280 PS as it left the factory. The head gasket is the weak spot',T:345,lim:8000,best:7200,win:[4500,5600],sw:[6900,7700],lc:5000,psi:[15,8,40,24,24],sp:1.3,ds:2.0,wh:.75,c:[[8500,.40],[8000,.55],[7400,.685],[6900,.77],[6500,.835],[5400,.91],[4500,.985],[4000,1],[3500,.86],[2800,.60],[2200,.42],[1000,.32]]},
+const ENJ=[{id:'EJ207',t:'2.0 twin cam turbo, 280 PS as it left the factory. The head gasket is the weak spot',T:336,lim:8000,best:7200,win:[4500,5600],sw:[6900,7700],lc:5000,psi:[15,8,40,24,24],sp:1.3,ds:2.0,wh:.75,c:[[8500,.40],[8000,.55],[7400,.685],[6900,.77],[6500,.835],[5400,.91],[4500,.985],[4000,1],[3500,.86],[2800,.60],[2200,.42],[1000,.32]]},
  {id:'EJ20',t:'2.0 twin cam, no turbo',T:186,lim:7000,best:6600,win:[3300,4300],sw:[6300,6900],c:[[7500,.50],[7000,.76],[6200,.92],[4800,1],[3400,.93],[2000,.78],[1000,.54]]},
  {id:'EJ22G',t:'2.2 closed-deck block, turbo: a stronger bottom end, but still an EJ head gasket',T:372,lim:7900,best:7400,win:[4300,5400],sw:[7100,7800],lc:4900,psi:[14,8,44,24,29],sp:1.35,ds:2.15,wh:.75,c:[[8400,.50],[7900,.70],[7300,.80],[6500,.88],[5400,.96],[3700,1],[3000,.88],[2300,.58],[1000,.38]]},
  {id:'EJ257',t:'2.5 turbo: big torque low down, not so keen on revs, and hard on head gaskets',T:407,lim:7000,best:6500,win:[3600,4700],sw:[6200,6900],lc:4400,psi:[14,8,34,19,21],sp:1.6,ds:2.5,wh:.7,c:[[7500,.50],[7000,.70],[6300,.84],[5600,.93],[4000,1],[3000,.97],[2400,.74],[1800,.52],[1000,.40]]}];
@@ -3402,7 +3402,7 @@ DSPEC.s14={m:1300,T:274,R:.317,Ie:.18,g:[3.321,1.902,1.308,1,.759],f:3.692,lim:7
     c:[[7700,.50],[7200,.74],[6600,.86],[6000,.94],[4800,1],[3700,.97],[3000,.84],[2200,.52],[1000,.38]]};// the straight sixes bolt in too. they are heavier than the four, and it is all over the front wheels. the Laurel's diff comes with them
 ENS.push(...ENG.map(e=>{const L=DSPEC.laurel;return {...(e.T?{}:{T:L.T,lim:L.lim,best:L.best,win:L.win,sw:L.sw,c:L.c,sp:1.35,ds:L.spool,wh:.55}),...e,f:L.f,m:e.id.startsWith('RB30')?1365:1350}}));DSPEC.s14x={...DSPEC.evo65x,m:1330};
 // Impreza: four driven wheels, short gears, not much weight. the close-ratio box of the two-door
-DSPEC.wrx={m:1355,T:345,R:.312,Ie:.17,g:[3.083,2.062,1.545,1.151,.825],f:4.444,lim:8000,best:7200,psi:15,win:[4500,5600],sw:[6900,7700],cda:.70,spool:2.0,lc:5000,
+DSPEC.wrx={m:1355,T:336,R:.312,Ie:.17,g:[3.083,2.062,1.545,1.151,.825],f:4.444,lim:8000,best:7200,psi:15,win:[4500,5600],sw:[6900,7700],cda:.70,spool:2.0,lc:5000,
     c:[[8500,.40],[8000,.55],[7400,.685],[6900,.77],[6500,.835],[5400,.91],[4500,.985],[4000,1],[3500,.86],[2800,.60],[2200,.42],[1000,.32]]};DSPEC.wrxx={...DSPEC.evo65x,m:1370};
 DSPEC.laurelx={...DSPEC.evo65x,m:1500};
 DSPEC.evo3x={...DSPEC.evo65x,m:1380};
