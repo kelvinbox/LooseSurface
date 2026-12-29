@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="b41d73c188";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="fca5250ffb";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -172,17 +172,19 @@ const fbm=(x,y,o=4)=>{let s=0,a=.5;for(let i=0;i<o;i++){s+=a*vnoise(x,y);x=x*2+1
 const canvas=document.getElementById('c');
 // how much to ask of the graphics. 0 is everything, and always is on a phone or tablet. a console or computer that has had its graphics taken away steps down one and remembers it
 const UA_=navigator.userAgent,HAND=/iPhone|iPad|iPod|Android/.test(UA_)||/Macintosh/.test(UA_)&&navigator.maxTouchPoints>1;let XBOX=!HAND&&(/Xbox/i.test(UA_)||'gamepadInputEmulation' in navigator),LV=0;
-if(!HAND)try{const o=JSON.parse(localStorage.getItem('loose-surface-gfx')||'null');if(o&&(XBOX||o.x||Date.now()-o.t<6048e5))LV=o.l|0}catch(e){}if(XBOX&&!LV)LV=1;
+// LEAN is the careful start in lean.js: always on a console, and on a computer that has lost its graphics before. marks left before the start-up was fixed (no v) are let off
+let LEAN=XBOX;if(!HAND)try{const o=JSON.parse(localStorage.getItem('loose-surface-gfx')||'null');if(o&&(XBOX||o.x||Date.now()-o.t<6048e5)){LEAN=true;if(o.v===2)LV=o.l|0}}catch(e){}
 // can this device draw to a floating point, multisampled buffer? (0 = no, use the plain path)
-const HDRS=(()=>{if(LV)return 0;try{const g=document.createElement('canvas').getContext('webgl2');if(!g||!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float')))return 0;const s=[...(g.getInternalformatParameter(g.RENDERBUFFER,g.RGBA16F,g.SAMPLES)||[])];const n=s.includes(4)?4:s.includes(2)?2:1;g.getExtension('WEBGL_lose_context')?.loseContext();return n}catch(e){return 0}})();
-const gl=canvas.getContext('webgl2',LV?{antialias:LV<2,alpha:false}:{antialias:!HDRS,alpha:false,powerPreference:'high-performance'});
-let GPU_='';if(gl&&!HAND)try{const e=gl.getExtension('WEBGL_debug_renderer_info');GPU_=String(gl.getParameter(e?e.UNMASKED_RENDERER_WEBGL:gl.RENDERER));if(/xbox|srakmd|arden|lockhart|scorpio|durango/i.test(GPU_)){XBOX=true;LV=LV||1}}catch(e){}
+const gl0=LEAN?canvas.getContext('webgl2',{antialias:LV>0&&LV<3,alpha:false}):null;
+const HDRS=(()=>{if(LV)return 0;try{const g=gl0||document.createElement('canvas').getContext('webgl2');if(!g||!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float')))return 0;const s=[...(g.getInternalformatParameter(g.RENDERBUFFER,g.RGBA16F,g.SAMPLES)||[])];const n=s.includes(4)?4:s.includes(2)?2:1;if(!gl0)g.getExtension('WEBGL_lose_context')?.loseContext();return n}catch(e){return 0}})();
+const gl=LEAN?gl0:canvas.getContext('webgl2',{antialias:!HDRS,alpha:false,powerPreference:'high-performance'});
+let GPU_='';if(gl&&!HAND)try{const e=gl.getExtension('WEBGL_debug_renderer_info');GPU_=String(gl.getParameter(e?e.UNMASKED_RENDERER_WEBGL:gl.RENDERER));if(/xbox|srakmd|arden|lockhart|scorpio|durango/i.test(GPU_))XBOX=LEAN=true}catch(e){}
 // most points to draw: 1080p on a computer or console, less once it has shown it cannot take that
-const CAP_=()=>HAND?0:LV>2?230000:LV>1?520000:LV?1440000:2100000;
+const CAP_=()=>HAND?0:LV>2?520000:LV>1?1440000:2100000;
 if(gl){gl.getExtension('EXT_color_buffer_float');gl.getExtension('EXT_color_buffer_half_float')}
 const A={pos:0,nrm:1,col:2,mat:3,ip:4,is:5};
 function program(vs,fs){
-  if(LV){const c=PC_.get(vs+'\0'+fs);if(c)return c}
+  if(LEAN){const c=PC_.get(vs+'\0'+fs);if(c)return c}
   const p=gl.createProgram();
   for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);
     gl.shaderSource(o,'#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n'+s);gl.compileShader(o);
@@ -494,9 +496,9 @@ const VS_F=`uniform mat4 uVP;uniform vec3 uE;uniform float uT,uPx,uBz;out float 
  vec3 b=vec3(24.,14.,24.);vec3 p=r*b+vec3(sin(uT+i)*.6+uT*(1.2+uBz*9.),-uT*(1.9+uBz*2.4),cos(uT*.8+i)*.6+uT*uBz*5.);p=mod(p-uE,b)-b*.5+uE;gl_Position=uVP*vec4(p,1.);gl_PointSize=clamp(uPx*.035/gl_Position.w,1.,9.);a=smoothstep(12.,6.,length(p-uE));}`;
 const FS_F=`in float a;out vec4 o;void main(){float l=length(gl_PointCoord-.5);float k=smoothstep(.5,.2,l)*a*.8;o=vec4(vec3(1.)*k,k);}`;
 
-let P={},noise,shTex,shFbo;const SH=LV>1?1024:2048;
+let P={},noise,shTex,shFbo;const SH=LV>2?1024:2048;
 function initGL(){
-  P={g:LV?P.g:program(VS_G,FS_G),p:program(VS_P,FS_P),c:program(VS_C,FS_C),sky:program(VS_SKY,FS_SKY),d:program(VS_D,FS_D),t:program(VS_T,FS_T),sc:program(VS_SC,FS_0),sp:program(VS_SP,FS_SP),f:program(VS_F,FS_F),w:program(VS_W,FS_W),rn:program(VS_RN,FS_RN),sea:program(VS_W,FS_SEA),pe:program(VS_PE,FS_P),pes:program(VS_PE,FS_SP)};
+  P={g:LEAN?P.g:program(VS_G,FS_G),p:program(VS_P,FS_P),c:program(VS_C,FS_C),sky:program(VS_SKY,FS_SKY),d:program(VS_D,FS_D),t:program(VS_T,FS_T),sc:program(VS_SC,FS_0),sp:program(VS_SP,FS_SP),f:program(VS_F,FS_F),w:program(VS_W,FS_W),rn:program(VS_RN,FS_RN),sea:program(VS_W,FS_SEA),pe:program(VS_PE,FS_P),pes:program(VS_PE,FS_SP)};
   noise=noiseTex();gravTex=gravelTex();grassTex=grassyTex();leafTex=leafSheet();initPost();
   shTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SH,SH,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
   for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D,k,v);
@@ -508,9 +510,9 @@ let NOTE_='',leftAt='';const PC_=new Map(),note_=t=>{NOTE_=t;const e=$('load');i
 const nap=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(()=>requestAnimationFrame(f));setTimeout(f,120)});
 // simpler versions of the drawing programs. the branches for one kind of road are fixed when it is built, so the others cost nothing
 const gdV=d=>d.city?'C':d.strip?'S':d.tar?'T':'';
-function leanF(fs,v){let s=fs.replace(/ s\+=texture\(uShT,vec3\(p\.xy\+vec2\(1\.6,\.5\)[^\n]*\n/,'').replace('s*.125','s*.25').replace('const float t=1./2048.','const float t=1./'+SH+'.');
+function leanF(fs,v){let s=!LV?fs:fs.replace(/ s\+=texture\(uShT,vec3\(p\.xy\+vec2\(1\.6,\.5\)[^\n]*\n/,'').replace('s*.125','s*.25').replace('const float t=1./2048.','const float t=1./'+SH+'.');
   if(v!=null)s=s.replace(/uCity>\.5/g,v==='C'?'true':'false').replace(/uStrip>\.5/g,v==='S'?'true':'false').replace(/uTar>\.5/g,v?'true':'false').replace(/mp\.b>\.02/g,v==='S'?'mp.b>.02':'false');
-  return s.replace('if(m.b>.3&&lD>.5&&abs(L.z)>1.65&&abs(L.x)>.32)','if(false)').replace('if(uDmg.w>.02&&m.r>.9','if(false&&m.r>.9').replace('if(uNmOn>.5&&uArch>0.)','if(false)')}
+  return !LV?s:s.replace('if(m.b>.3&&lD>.5&&abs(L.z)>1.65&&abs(L.x)>.32)','if(false)').replace('if(uDmg.w>.02&&m.r>.9','if(false&&m.r>.9').replace('if(uNmOn>.5&&uArch>0.)','if(false)')}
 const kP=(a,b)=>a+'\0'+b;
 // start it, then keep checking back until the graphics side says it is done
 async function linkA(name,vs,fs){const k=kP(vs,fs);if(PC_.has(k))return PC_.get(k);note_('Building: '+name);await nap();const H='#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n',p=gl.createProgram(),S=[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].map(([t,s])=>{const o=gl.createShader(t);gl.shaderSource(o,H+s);gl.compileShader(o);gl.attachShader(p,o);return o});gl.linkProgram(p);gl.flush();
@@ -518,7 +520,7 @@ async function linkA(name,vs,fs){const k=kP(vs,fs);if(PC_.has(k))return PC_.get(
   if(gl.isContextLost())await new Promise(()=>{});if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(name+': '+(gl.getProgramInfoLog(p)||S.map(o=>gl.getShaderInfoLog(o)).join(' ')||'would not build').slice(0,160));
   const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace('[0]','')]=gl.getUniformLocation(p,a.name)}const r={p,u,name};PC_.set(k,r);return r}
 const leanG=async d=>{P.g=await linkA('the road'+(gdV(d)?' '+gdV(d):''),VS_G,leanF(FS_G,gdV(d)))};
-async function leanBuild(){const L=[['the sky',VS_SKY,FS_SKY],['shadows',VS_SC,FS_0],['plant shadows',VS_SP,FS_SP],['people shadows',VS_PE,FS_SP],['the car',VS_C,FS_C],['plants',VS_P,FS_P],['people',VS_PE,FS_P],['smoke',VS_D,FS_D],['tyre marks',VS_T,FS_T],['snow',VS_F,FS_F],['rain',VS_RN,FS_RN],['water',VS_W,FS_W],['the sea',VS_W,FS_SEA],['splashes',VS_SH,FS_SH],['drops',VS_DR,FS_DR],['gauges',VS_K,FS_K]];for(const [n,v,f] of L){await linkA(n,v,leanF(f));PC_.set(kP(v,f),PC_.get(kP(v,leanF(f))))}}
+async function leanBuild(){const L=[['the sky',VS_SKY,FS_SKY],['shadows',VS_SC,FS_0],['plant shadows',VS_SP,FS_SP],['people shadows',VS_PE,FS_SP],['the car',VS_C,FS_C],['plants',VS_P,FS_P],['people',VS_PE,FS_P],['smoke',VS_D,FS_D],['tyre marks',VS_T,FS_T],['snow',VS_F,FS_F],['rain',VS_RN,FS_RN],['water',VS_W,FS_W],['the sea',VS_W,FS_SEA],['splashes',VS_SH,FS_SH],['drops',VS_DR,FS_DR],['gauges',VS_K,FS_K]];if(HDRS)L.push(['glow',VS_Q,FS_DOWN],['soft glow',VS_Q,FS_BLUR],['sun rays',VS_Q,FS_SHAFT],['the lens',VS_Q.replaceAll('u;','U;').replace('u=','U='),FS_COMP],['copying',VS_Q,FS_COPY]);for(const [n,v,f] of L){await linkA(n,v,leanF(f));PC_.set(kP(v,f),PC_.get(kP(v,leanF(f))))}}
 // the other kinds of road, quietly, once the menu is up
 async function leanRest(){for(const v of [{tar:1},{},{tar:1,strip:1},{tar:1,city:1}]){await new Promise(r=>setTimeout(r,1500));while(mode==='race'||mode==='count')await new Promise(r=>setTimeout(r,2000));await linkA('road '+gdV(v),VS_G,leanF(FS_G,gdV(v)))}}
 // the first pictures: one more kind of thing drawn each time, waiting for the graphics to finish before going on
@@ -532,9 +534,9 @@ let upN=0,upB=0,upS='',upOn=false;const stepAt=t=>{try{t?localStorage.setItem('l
 // wait for the graphics to swallow what it was just given. if they have gone, stop here with the name of the thing that did it
 function upSync(what,mb){upN++;upB+=mb||0;if(!upOn&&!(mb>1))return;if(upOn){NOTE_=upS+', '+what+' (item '+upN+', '+Math.round(upB)+' MB)';if(mb>.9)stepAt(NOTE_)}
   const f=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),px=new Uint8Array(4);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,f);if(upOn&&gl.isContextLost()){const e=Error('graphics lost at '+NOTE_);e.lost=1;throw e}}
-if(LV&&gl){const g2=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return g2.call(this,k,k==='2d'?{...o,willReadFrequently:true}:o)};
+if(LEAN&&gl){const g2=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return g2.call(this,k,k==='2d'?{...o,willReadFrequently:true}:o)};
   const TI=gl.texImage2D.bind(gl),GM=gl.generateMipmap.bind(gl),BD=gl.bufferData.bind(gl);let lw=0,sc_=null;
-  gl.texImage2D=(...a)=>{const s=a[5];if(a.length===6&&s&&(s.getContext||s.tagName==='IMG')){let w=s.width,h=s.height,c=s;const m=LV>1?1024:2048,k=Math.min(1,m/Math.max(w,h));if(k<1||!s.getContext){c=sc_||(sc_=document.createElement('canvas'));c.width=w=Math.max(1,Math.round(w*k));c.height=h=Math.max(1,Math.round(h*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,w,h)}
+  gl.texImage2D=(...a)=>{const s=a[5];if(a.length===6&&s&&(s.getContext||s.tagName==='IMG')){let w=s.width,h=s.height,c=s;const m=LV>2?1024:2048,k=Math.min(1,m/Math.max(w,h));if(k<1||!s.getContext){c=sc_||(sc_=document.createElement('canvas'));c.width=w=Math.max(1,Math.round(w*k));c.height=h=Math.max(1,Math.round(h*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,w,h)}
       let d=c.getContext('2d').getImageData(0,0,w,h).data;if(c===sc_)c.width=c.height=1;if(a[3]===gl.RED){const r=new Uint8Array(w*h);for(let i=0;i<r.length;i++)r[i]=d[i*4];d=r;gl.pixelStorei(gl.UNPACK_ALIGNMENT,1)}else d=new Uint8Array(d.buffer);
       TI(a[0],a[1],a[2],w,h,0,a[3],a[4],d);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);lw=w;upSync('picture '+w+' x '+h,d.length*1.33/1048576);return}
     TI(...a);lw=a[3];if(a[3]>4)upSync('picture '+a[3]+' x '+a[4],a[3]*a[4]*4/1048576)};
@@ -2701,7 +2703,7 @@ function buildSigns(t){
 const CELL=4,BK=48;
 // contact shadows for everything planted on the stage, painted once into one map of the ground
 const AOR={pine:[2.5,.80],tree:[2.8,.66],rock:[1.35,.85],redrock:[1.35,.85],bush:[.95,.7],fern:[.55,.42],cactus:[.8,.6],flax:[.85,.62],cabbage:[1.1,.6],man:[.5,.6],sheep:[.62,.65],bale:[1.0,.75],post:[.24,.6],rail:[.75,.38]};let aoC=null;
-function bakeAO(lists,x0,z0,x1,z1){const S=save.fast||LV?1024:2048;if(!aoC)aoC=document.createElement('canvas');aoC.width=aoC.height=S;const c=aoC.getContext('2d'),sx=S/(x1-x0),sz=S/(z1-z0);c.fillStyle='#fff';c.fillRect(0,0,S,S);
+function bakeAO(lists,x0,z0,x1,z1){const S=save.fast||LV>1?1024:2048;if(!aoC)aoC=document.createElement('canvas');aoC.width=aoC.height=S;const c=aoC.getContext('2d'),sx=S/(x1-x0),sz=S/(z1-z0);c.fillStyle='#fff';c.fillRect(0,0,S,S);
   const p=document.createElement('canvas');p.width=p.height=64;const q=p.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);for(const [o,a] of [[0,1],[.3,.92],[.55,.55],[.8,.16],[1,0]])g.addColorStop(o,`rgba(0,0,0,${a})`);q.fillStyle=g;q.fillRect(0,0,64,64);
   for(const k in lists){const A=AOR[k];if(!A)continue;c.globalAlpha=A[1];for(const a of lists[k]){const r=A[0]*a[4]*1.25;c.drawImage(p,(a[0]-r-x0)*sx,(a[2]-r-z0)*sz,2*r*sx,2*r*sz)}}c.globalAlpha=1;
   const t=gl.createTexture();gl.activeTexture(gl.TEXTURE9);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,aoC);gl.generateMipmap(gl.TEXTURE_2D);
@@ -4286,7 +4288,7 @@ function opaque(eye,VP,VM,PJ,SM,CM,mirror){
   if(DY.on){dyDraw(eye,VP,SM,u,M4,tex);return}
   tex(signTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uBrake,0);gl.uniform1f(u.uArch,0);M4(place(0,0,0));gl.bindVertexArray(st.sign.v);gl.drawArrays(gl.TRIANGLES,0,st.sign.n);
   const FP_=planes(VP);common(P.p,eye,VP,SM);if(!mirror)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);stats.tri=drawProps(FP_,eye,false,mirror)/3;gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(!mirror)drawPests(eye,190,VP,SM,P.pe);
-  if(LV)P.g=program(VS_G,leanF(FS_G,gdV(d)));u=common(P.g,eye,VP,SM);const C=st.C;gl.uniform3fv(u.uA,C.A);gl.uniform3fv(u.uB,C.B);gl.uniform3fv(u.uRock,C.rock);gl.uniform3fv(u.uR1,C.r1);gl.uniform3fv(u.uR2,C.r2);gl.uniform1f(u.uStrata,d.strata);{const f=st.t.ford;f?gl.uniform4f(u.uFord,f.x,f.z,f.L,1):gl.uniform4f(u.uFord,0,0,0,0)}gl.uniform4f(u.uCar,me.x,me.z,0,clamp(1-(me.y-(me.gh??me.y))*1.4,0,1));gl.uniform2f(u.uCarD,Math.sin(me.yaw),Math.cos(me.yaw));
+  if(LEAN)P.g=program(VS_G,leanF(FS_G,gdV(d)));u=common(P.g,eye,VP,SM);const C=st.C;gl.uniform3fv(u.uA,C.A);gl.uniform3fv(u.uB,C.B);gl.uniform3fv(u.uRock,C.rock);gl.uniform3fv(u.uR1,C.r1);gl.uniform3fv(u.uR2,C.r2);gl.uniform1f(u.uStrata,d.strata);{const f=st.t.ford;f?gl.uniform4f(u.uFord,f.x,f.z,f.L,1):gl.uniform4f(u.uFord,0,0,0,0)}gl.uniform4f(u.uCar,me.x,me.z,0,clamp(1-(me.y-(me.gh??me.y))*1.4,0,1));gl.uniform2f(u.uCarD,Math.sin(me.yaw),Math.cos(me.yaw));
   gl.bindVertexArray(st.road.v);if(st.rb){for(const b of st.rb)if(Math.hypot(b.c[0]-eye[0],b.c[2]-eye[2])<(envPass?160:1500)&&vis(FP_,b.c,b.r))gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,b.s*4)}else{const N=st.t.N,q=Math.round(330/st.t.ds),bk=RP.on?Math.round(260/st.t.ds):24,a=Math.round(mode==='menu'?me.idx-q:me.idx-bk),n=Math.min(N,mode==='menu'?q*2:q+bk);let s=(a+N)%N,l=n;while(l>0){const k=Math.min(l,N-s);gl.drawElements(gl.TRIANGLES,k*st.rq,gl.UNSIGNED_INT,s*st.rq*4);l-=k;s=0}}
   gl.bindVertexArray(st.ter.v);for(const c of st.ch)if(vis(FP_,c.c,c.r))gl.drawElements(gl.TRIANGLES,c.n,gl.UNSIGNED_INT,c.s*4);
   if(st.seaM){common(P.sea,eye,VP,SM);gl.bindVertexArray(st.seaM.v);gl.drawElements(gl.TRIANGLES,st.seaM.n,gl.UNSIGNED_INT,0)}
@@ -4531,14 +4533,14 @@ const gfxInfo=()=>`<br><small style="opacity:.7">Level ${LV}, ${canvas.width} x 
 function boot(){
   if(!gl){if(HAND){$('load').textContent='This game needs WebGL 2. Update iOS or try Safari.';return}
     // a computer or console browser refuses graphics for a while after a few resets. wait it out, then ask for less
-    try{sessionStorage.removeItem('gfx');if(!LV)localStorage.setItem('loose-surface-gfx',JSON.stringify({l:1,t:Date.now(),x:1}))}catch(x){}
+    try{sessionStorage.removeItem('gfx');if(!LV)localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:1,t:Date.now(),x:1}))}catch(x){}
     $('load').innerHTML='The browser has switched graphics off for this page, which usually lasts a couple of minutes.<br>Leave this open and it will try again by itself. If that does not work, restart the Xbox or computer.'+(()=>{try{const n=JSON.parse(localStorage.getItem('loose-surface-gfx')).n;return n?'<br>Last time it stopped at: '+n:''}catch(x){return ''}})()+gfxInfo();setTimeout(()=>location.reload(),125000);return}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('load').hidden=false;window.HOLD=true;if(HAND){$('load').textContent='The graphics were reset. Reload the page to carry on.';return}
     // on a console or a computer: come back by itself, asking for less
-    let k=0;try{stepAt('');k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({l:Math.min(3,LV+1),n:NOTE_,t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
+    let k=0;try{stepAt('');k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:Math.min(3,LV+1),n:NOTE_,t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
     if(k<2){$('load').textContent='Trying again with lighter graphics';setTimeout(()=>location.reload(),1500)}else $('load').innerHTML='The browser keeps dropping the graphics.<br>Close the other tabs, then restart the Xbox or computer before trying again.<br>It stopped at: '+(NOTE_||'the menu')+gfxInfo()});
-  if(LV){try{const o=localStorage.getItem('loose-surface-step');stepAt('');if(o)leftAt=o;if(o&&XBOX&&LV<3)localStorage.setItem('loose-surface-gfx',JSON.stringify({l:LV+1,n:o,t:Date.now(),x:1}))}catch(x){}
-    (async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);await leanLoad();await leanDraw();stepAt('');NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})}catch(e){if(e.lost)return;$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
+  if(LEAN){try{const o=localStorage.getItem('loose-surface-step');stepAt('');if(o)leftAt=o;const q=o?+(localStorage.getItem('loose-surface-stepn')||0)+1:0;localStorage.setItem('loose-surface-stepn',q);if(q>1&&LV<3)localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:LV+1,n:o,t:Date.now(),x:1}))}catch(x){}
+    (async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);await leanLoad();await leanDraw();stepAt('');try{localStorage.removeItem('loose-surface-stepn')}catch(x){}$('ver').insertAdjacentHTML('beforeend','<br>Picture '+canvas.width+' x '+canvas.height+(LV?', step '+LV+' down':', full effects'));$('gfx').addEventListener('click',()=>{if(!save.fast)try{localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:0,t:Date.now(),x:XBOX?1:0}))}catch(x){}});NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})}catch(e){if(e.lost)return;$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
 const BOOT=[['basic textures',()=>initGL()],['the first Evo',()=>{e1Load(()=>{looks={};if(meTex&&CAR().D.e1)repaint()})}],['water',()=>{initWater();quality()}],['drawing set-up',()=>initDraw()],['signs',()=>makeSigns()],['rival car body',()=>{rivMesh=carBody(HATCH,false)}],
   ['wheels',()=>{whMesh=carWheel();wh5=fiveSpoke();wh10=tenSpoke();whO=[outWheel(1),outWheel(0)];whS=[sixSpoke(0),sixSpoke(0)];whS[0].r=sixSpoke(1);whS[1].r=sixSpoke(1,1);whW=[starFive(0),starFive(1)];wh3=[carWheel(false,.985),fiveSpoke(1),fiveSpoke(1,7),fiveSpoke(1,16),fiveSpoke(0,10),fiveSpoke(1,3)];calMesh=caliperMesh()}],
   ['podium',()=>{podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()})}],
@@ -5780,7 +5782,7 @@ let run=0;const go=()=>{if(!run){run=1;requestAnimationFrame(tick_)}};addEventLi
 // a finger, a mouse or a key takes over again straight away
 for(const e of ['pointerdown','mousemove','keydown'])addEventListener(e,v=>{if(v.isTrusted&&PAD.on&&!(e==='mousemove'&&!(v.movementX||v.movementY)))sleep_()},true);
 // Edge on an Xbox starts with the controller moving a cursor, and only the player can change that
-if(XBOX||LV&&/Edg\//.test(navigator.userAgent)){document.head.insertAdjacentHTML('beforeend',`<style>${css.slice(css.indexOf('#xbh'))}</style>`);const h=document.createElement('div');h.id='xbh';h.innerHTML='On an Xbox, hold the <b>Menu</b> button and pick <b>Use game controls</b> to drive with the controller';document.body.append(h);h.onclick=hint}}
+if(XBOX||LEAN&&/Edg\//.test(navigator.userAgent)){document.head.insertAdjacentHTML('beforeend',`<style>${css.slice(css.indexOf('#xbh'))}</style>`);const h=document.createElement('div');h.id='xbh';h.innerHTML='On an Xbox, hold the <b>Menu</b> button and pick <b>Use game controls</b> to drive with the controller';document.body.append(h);h.onclick=hint}}
 /* ---------- add to Home Screen (website copy only) ---------- */
 (function(){
   const N=navigator,U=N.userAgent,inst=N.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
