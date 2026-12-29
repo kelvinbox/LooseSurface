@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="6e5dc114b9";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="60f98a53df";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3736,7 +3736,8 @@ function dragStep(dt){
     else if(c.sp.length>4){ // the other car: hard on the brakes, then it waits in its own lane until you are clear of the turn
       const pass=DG.fin||q.x>X1+4||DG.miss,stop=pass?0:Math.max(0,782-c.x);let v=c.x>X1+45?c.v-2.4*dt:c.v>26?c.v-8.2*dt:c.v-.5*dt;v=Math.max(v,c.x>X1+45?0:c.v<6?Math.min(6,c.v+2.5*dt):6);v=Math.min(v,Math.sqrt(38+2*4.6*Math.max(0,XT-4-c.x)));
       if(!pass&&c.x<XT-20)v=Math.min(v,Math.sqrt(2*4.2*stop));else if(q.x>c.x&&!DG.miss)v=Math.min(v,Math.max(0,q.v+(q.x-c.x-11)*.6));
-      v=Math.max(v,c.v-9.5*dt,0);c.bk=c.v-v>1.2*dt;c.hd=(c.v-v)/dt;c.v=v;c.wh=v}else if(mode==='done'&&!i)c.v=Math.max(0,c.v-(c.v>1?7.2:1.5)*dt),c.wh=c.v;
+      if(q.x>c.x&&!DG.miss)v=Math.min(v,Math.sqrt(2*4.5*Math.max(0,q.x-c.x-8.5))+Math.min(q.v,2)*.5); // never into the back of you, wherever you stop
+      v=Math.max(v,c.v-9.5*dt,0);c.bk=c.v-v>1.2*dt;c.hd=(c.v-v)/dt;c.v=v;c.wh=v;if(q.x>c.x&&!DG.miss&&q.x-c.x<8.6){c.x-=Math.min(8.6-(q.x-c.x),3*dt);c.v=c.wh=0;c.bk=1}}else if(mode==='done'&&!i)c.v=Math.max(0,c.v-(c.v>1?7.2:1.5)*dt),c.wh=c.v;
     if(c.sp.length>4&&c.g>0&&c.w*RPM<2600&&!c.sh&&!c.S.cvt){c.g--}});
   if(DG.foul[0]&&DG.ph<3){DG.ph=3;DG.green=Math.max(DG.green||0,DG.t);DG.n=5}
   if(DG.foul[1]&&DG.ph<3&&DG.him&&!DG.him.net){DG.ph=3;DG.green=DG.t;DG.n=6}
