@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="04625120bd";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="1a4a211532";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -927,7 +927,7 @@ function doorMirror(m,s,o,xr){const pw=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),
   // the painted corner of the window it bolts to
   const P=(p,x)=>[s*(xr(p[1],p[0]+.07)+x),p[1],p[0]],[A,B,E]=o.sail,ref=[0,.95,.55];m.tri('ms'+s,ref,swUV(o.sw||'paint'),P(A,o.tab?.001:.007),P(B,.007),P(E,o.tab?.002:.007));for(const [a,b] of o.tab?[[E,B]]:[[A,E],[E,B]]){const sw='plastic';m.tri('me'+s+a[1],[s*.5,.95,.55],swUV(sw),P(a,.007),P(b,.007),P(a,-.006));m.tri('me'+s+a[1],[s*.5,.95,.55],swUV(sw),P(b,.007),P(b,-.006),P(a,-.006))}}
 // what you see through the windows: dash, bucket seats, roll cage and a crew of two
-function carInside(D){const m=new Mesh(),h=Math.max(...D.roof.map(r=>r[1]))-1.405,X=.36;
+function carInside(D){const m=new Mesh(),h=Math.max(...D.roof.map(r=>r[1]))-1.405-(D.sq?.029:0),X=.36;
   const bar=(P,r=D.e1?.0215:.019,c=D.e1?'blue':D.r3?'caliper':'white')=>{for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=norm(sub(b,a)),u=norm(cross(d,Math.abs(d[1])>.8?[1,0,0]:[0,1,0])),v=cross(d,u);m.tube('b'+m.t.length,swUV(c),8,1,(s,t)=>{const q=s*Math.PI*2,k=Math.cos(q)*r,l=Math.sin(q)*r;return [0,1,2].map(j=>mix(a[j],b[j],t)+u[j]*k+v[j]*l)})}};
   const ball=(x,y,z,rx,ry,rz,c,n=14)=>m.tube('s'+m.t.length,swUV(c),n,8,(s,t)=>{const a=s*Math.PI*2,b=t*Math.PI;return [x+Math.cos(a)*Math.sin(b)*rx,y+Math.cos(b)*ry,z+Math.sin(a)*Math.sin(b)*rz]});
   m.hex('plastic',[[-.70,.62,.42],[.70,.62,.42],[.70,.62,1.0],[-.70,.62,1.0],[-.70,.835+h,.50],[.70,.835+h,.50],[.66,.825+h,.92],[-.66,.825+h,.92]]);
@@ -2397,7 +2397,7 @@ function wrHood(m){{
   for(const t of m.t)if(t.g==='t'||t.g==='b')for(const p of t.v){const z=p[2]/.965,e=wEdge(z);if(z>1.5||z<-2.05||Math.abs(p[1]-e)>.004||Math.abs(p[0])<.70)continue;const s=Math.sign(p[0]);p.n=norm([s*.80,.60,(wEdge(z-.02)-wEdge(z+.02))/.04*.6])}}
   for(const t of m.t){if(t.g!=='t')continue;if(t.v.every(p=>p[2]>=wBN.z0&&p[2]<=wBN.z1&&Math.abs(p[0])<=wBN.w+.008)){const s=(t.v[0][0]+t.v[1][0]+t.v[2][0])>=0?1:-1;t.u=t.v.map(p=>wBUV([s*Math.max(.0001,s*p[0]),p[1],p[2]]))}}}
 /* ---------- Nissan Skyline GT-R, the 1989 shape: 4545 x 1755 x 1340 mm on a 2615 mm wheelbase, 1480 mm tracks. outline measured off side, front, back and top drawings, the rest from photos of a white one ---------- */
-const R32D={c33:1,s14:1,r3:1,wr:.327,L:2.205,W:.868,round:6.8,flare:1e-6,tum:.556,brl:.23,cab:.752,wz:[1.300,-1.3145],well:[.327,.350],kick:.14,
+const R32D={c33:1,s14:1,r3:1,wr:.327,L:2.205,W:.868,round:6.8,flare:1e-6,tum:.375,brl:.23,cab:.732,sq:.026,wz:[1.300,-1.3145],well:[.327,.350],kick:.14,
   edge:[[2.25,.660],[2.15,.664],[2.05,.674],[1.97,.688],[1.90,.706],[1.80,.733],[1.70,.756],[1.60,.776],[1.50,.7925],[1.40,.807],[1.30,.819],[1.20,.8295],[1.10,.838],[1.0,.846],[.80,.862],[.60,.872],[.40,.880],[0,.892],[-.40,.908],[-.90,.915],[-1.40,.924],[-1.70,.926],[-1.95,.922],[-2.10,.912],[-2.25,.900]],
   roof:[[.98,.880],[.90,.915],[.82,.935],[.70,1.005],[.58,1.072],[.46,1.141],[.34,1.204],[.22,1.268],[.16,1.291],[.10,1.301],[-.02,1.312],[-.20,1.320],[-.38,1.322],[-.56,1.320],[-.74,1.314],[-.92,1.299],[-.99,1.288],[-1.10,1.250],[-1.22,1.203],[-1.34,1.149],[-1.46,1.092],[-1.58,1.030],[-1.64,.996],[-1.70,.958]],zA:.98,zD:-1.70,glassR:[-1.03,-1.61],
   win:[[[.600,.878],[.470,.958],[.330,1.054],[.200,1.140],[.100,1.190],[0,1.220],[-.180,1.240],[-.432,1.246],[-.548,.917]],[[-.618,.920],[-.500,1.246],[-.640,1.247],[-.700,1.241],[-.732,1.220],[-.850,1.116],[-.960,1.020],[-1.046,.946],[-1.064,.926],[-1.036,.920]]]};
@@ -2416,10 +2416,12 @@ const R3={F:[.230,.250,.262,.272,.300,.340,.384,.396,.410,.424,.432,.486,.494,.5
   rBM=z=>curve(RBM,z),
   rEdge=z=>curve(R32D.edge,z),rWide=z=>R32D.W*Math.pow(Math.max(0,1-Math.pow(Math.abs(z/R32D.L),6.8)),1/6.8),
   // swollen guards over both wheels, the doors tucked in between, and the shoulders leaning in hard to the glass
-  rIn=(v,z)=>mix(1,curve([[1,.910],[.93,.944],[.86,.976],[.79,1.004],[.60,1.002],[.3,1],[0,.985]],v),sstep(2.02,1.62,z)*sstep(-2.14,-1.90,z))-.034*sstep(1.68,1.88,z)-.032*sstep(-1.68,-2.02,z)-.047*sstep(1.10,.72,z)*sstep(-1.24,-.52,z)*(1-sstep(.76,1,v)),
+  rIn=(v,z)=>mix(1,curve([[1,.922],[.93,.958],[.86,.988],[.79,1.005],[.60,1.002],[.3,1],[0,.985]],v),sstep(2.02,1.62,z)*sstep(-2.14,-1.90,z))-.034*sstep(1.68,1.88,z)-.032*sstep(-1.68,-2.02,z)-.047*sstep(1.10,.72,z)*sstep(-1.24,-.52,z)*(1-sstep(.76,1,v)),
   rTop=(X,z)=>{const s=z/.965;return rEdge(s)+.032*(1-Math.pow(X/(rWide(clamp(s,-1.98,1.98))*.955*rIn(1,s)),2))*sstep(0,.30,R32D.L-Math.abs(s))+hoodR(X,s)};
 // the tail is much squarer across than the nose, so its corners are drawn back
-const rWarp=p=>{const z=p[2];if(z<-1.68){const a=Math.abs(p[0])/R32D.W;p[2]=z-.125*sstep(1.68,2.02,-z)*sstep(.50,.90,a)*(1-.5*sstep(2.02,2.24,-z))}else if(z>1.9){const a=Math.abs(p[0])/R32D.W;p[2]=z-.050*sstep(.42,.86,a)*sstep(1.9,2.12,z)}};
+// and the whole shell sits a touch flatter than the drawing: nothing at the sills, most at the roof
+const rFlat=p=>{p[1]-=R32D.sq*Math.max(0,p[1]-.20)};
+const rWarp=p=>{rFlat(p);const z=p[2];if(z<-1.68){const a=Math.abs(p[0])/R32D.W;p[2]=z-.125*sstep(1.68,2.02,-z)*sstep(.50,.90,a)*(1-.5*sstep(2.02,2.24,-z))}else if(z>1.9){const a=Math.abs(p[0])/R32D.W;p[2]=z-.050*sstep(.42,.86,a)*sstep(1.9,2.12,z)}};
 function r32Skin(m,{W,L,n,edge,pt,wAt,lAt,xc,zc},q){
   const N=R3.F.length,F=R3.F,B=R3.B,inB=c=>[c[0]*.4,.55,clamp(c[2],-L+.6,L-.6)],back=c=>[c[0],c[1],c[2]-1],back2=c=>[c[0],c[1],c[2]+1],inn=c=>[c[0]*.6,c[1],c[2]-.35];
   const out=(p,x,z,d)=>{const a=Math.sign(x)*Math.pow(Math.abs(x/W),n-1)/W,b=Math.sign(z)*Math.pow(Math.abs(z/L),n-1)/L,l=Math.hypot(a,b)||1;return [p[0]+a/l*d,p[1],p[2]+b/l*d]};
@@ -3991,7 +3993,7 @@ const CARS=[{id:'evo65',psi:[17,10,45,30,32.5],name:'Evo 6.5',note:'Strong and s
  {id:'wrx',voice:'bx',el:ENJ,psi:[15,8,40,24,24],name:'Impreza WRX',note:'Two-door, airbrushed, boxer burble',D:WRXD,num:'22',plate:'WRX GC8',paints:[['Lime airbrush','#2f8a1b','#43a826'],['Sonic blue','#0a2a86','#123fb4'],['Pure white','#eeefee','#f5f6f5'],['Red','#a80d16','#c5131e'],BLK,SIL],
   rims:[['Polished','#c9cfd4'],['Gold','#b58a3c'],['Graphite','#3a3e43'],['White','#f2f2ee']],wheel:()=>whW[save.ten?1:0],wy:.712,ex:.47,lag:.9,iz:1.52,pw:.985,spool:1.3,rear:.985,low:.030,rec:'-W',tune:1.0,bars:[4,4,4]},
  {id:'r32',rb:1,el:ENR,psi:[11,8,42,26,28],name:'Skyline GT-R',note:'1989 shape, twin turbo straight six',D:R32D,num:'32',plate:'BNR32',paints:[['White','#eeefee','#f6f7f6'],['Gun grey','#3a3e45','#51565f'],['Dark blue','#0a1740','#142a6a'],['Red pearl','#8d0b14','#ad121d'],BLK,SIL],
-  rims:[['Gloss black','#101113'],['Bronze','#6c553a'],['White','#f2f2ee'],['Silver','#9aa0a5']],wheel:()=>whR[save.ten?1:0],wy:.732,ex:.495,lag:1.1,iz:1.78,pw:1.0,spool:1.2,rear:.972,low:.034,rec:'-R',tune:1.0,bars:[4.5,4.5,3.5]}];
+  rims:[['Gloss black','#101113'],['Bronze','#6c553a'],['White','#f2f2ee'],['Silver','#9aa0a5']],wheel:()=>whR[save.ten?1:0],wy:.732,ex:.495,lag:1.1,iz:1.78,pw:1.0,spool:1.2,rear:.972,low:0.048,rec:'-R',tune:1.0,bars:[4.5,4.5,3.5]}];
 // earned in the championship
 for(const c of CARS)c.paints.push(['Champion gold','#b07a18','#cf9a2c'],['Midnight purple','#2c1063','#47209a']);
 const owned=(i,c=CAR())=>{const n=c.paints.length-2;return i<n||(i===n?save.won.gold:save.won.purple)}; // the last two are the championship ones
