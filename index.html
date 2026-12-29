@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="520c49b07a";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="b41d73c188";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -504,7 +504,7 @@ function initGL(){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 }
 /* ---------- the careful start, for consoles: build one drawing program at a time without holding the graphics up, then bring the picture in a layer at a time. if it still falls over, the screen says which step it was on */
-let NOTE_='';const PC_=new Map(),note_=t=>{NOTE_=t;const e=$('load');if(e&&!e.hidden&&!window.HOLD)e.innerHTML='Getting the car off the trailer<br><small style="opacity:.7">'+t+'</small>'};
+let NOTE_='',leftAt='';const PC_=new Map(),note_=t=>{NOTE_=t;const e=$('load');if(e&&!e.hidden&&!window.HOLD)e.innerHTML='Getting the car off the trailer<br><small style="opacity:.7">'+t+(leftAt?'<br>Last time it stopped at: '+leftAt:'')+'</small>'};
 const nap=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(()=>requestAnimationFrame(f));setTimeout(f,120)});
 // simpler versions of the drawing programs. the branches for one kind of road are fixed when it is built, so the others cost nothing
 const gdV=d=>d.city?'C':d.strip?'S':d.tar?'T':'';
@@ -526,6 +526,21 @@ async function leanDraw(){const ok=new Set(),W_={},px=new Uint8Array(4);let cur=
   for(const k of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){const o=W_[k]=gl[k].bind(gl);gl[k]=(...a)=>{if(ok.has(cur)||cur===next||!next&&(next=cur))o(...a)}}
   try{for(let i=0;i<40;i++){next=null;tick(1/60);render();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);await nap();if(gl.isContextLost())await new Promise(()=>{});if(!next)break;ok.add(next);const n=[...PC_.values()].find(q=>q.p===next);note_('Drawing: after '+(n?n.name:'?')+', step '+(i+1));await nap()}}
   finally{for(const k in W_)delete gl[k];delete gl.useProgram}}
+
+/* the pictures on the cars and signs are painted by the main processor here, and handed over as plain numbers, so the graphics chip never paints and draws at once */
+let upN=0,upB=0,upS='',upOn=false;const stepAt=t=>{try{t?localStorage.setItem('loose-surface-step',t):localStorage.removeItem('loose-surface-step')}catch(e){}};
+// wait for the graphics to swallow what it was just given. if they have gone, stop here with the name of the thing that did it
+function upSync(what,mb){upN++;upB+=mb||0;if(!upOn&&!(mb>1))return;if(upOn){NOTE_=upS+', '+what+' (item '+upN+', '+Math.round(upB)+' MB)';if(mb>.9)stepAt(NOTE_)}
+  const f=gl.getParameter(gl.READ_FRAMEBUFFER_BINDING),px=new Uint8Array(4);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,f);if(upOn&&gl.isContextLost()){const e=Error('graphics lost at '+NOTE_);e.lost=1;throw e}}
+if(LV&&gl){const g2=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return g2.call(this,k,k==='2d'?{...o,willReadFrequently:true}:o)};
+  const TI=gl.texImage2D.bind(gl),GM=gl.generateMipmap.bind(gl),BD=gl.bufferData.bind(gl);let lw=0,sc_=null;
+  gl.texImage2D=(...a)=>{const s=a[5];if(a.length===6&&s&&(s.getContext||s.tagName==='IMG')){let w=s.width,h=s.height,c=s;const m=LV>1?1024:2048,k=Math.min(1,m/Math.max(w,h));if(k<1||!s.getContext){c=sc_||(sc_=document.createElement('canvas'));c.width=w=Math.max(1,Math.round(w*k));c.height=h=Math.max(1,Math.round(h*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,w,h)}
+      let d=c.getContext('2d').getImageData(0,0,w,h).data;if(c===sc_)c.width=c.height=1;if(a[3]===gl.RED){const r=new Uint8Array(w*h);for(let i=0;i<r.length;i++)r[i]=d[i*4];d=r;gl.pixelStorei(gl.UNPACK_ALIGNMENT,1)}else d=new Uint8Array(d.buffer);
+      TI(a[0],a[1],a[2],w,h,0,a[3],a[4],d);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);lw=w;upSync('picture '+w+' x '+h,d.length*1.33/1048576);return}
+    TI(...a);lw=a[3];if(a[3]>4)upSync('picture '+a[3]+' x '+a[4],a[3]*a[4]*4/1048576)};
+  gl.generateMipmap=t=>{GM(t);if(lw>255)upSync('smaller copies of '+lw,upOn?0:0)};
+  gl.bufferData=(...a)=>{BD(...a);const n=typeof a[1]==='number'?a[1]:a[1]?a[1].byteLength:0;upSync('shape '+Math.round(n/1024)+' KB',n/1048576)}}
+async function leanLoad(){upOn=true;try{let i=0;for(const [n,f] of BOOT){upS='Loading '+(++i)+' of '+BOOT.length+': '+n;note_(upS);stepAt(upS);await nap();f();NOTE_=upS+', after it';await nap();if(gl.isContextLost())await new Promise(()=>{})}}finally{upOn=false}}
 /* ---------- surface textures, painted at load ---------- */
 let leafTex,gravTex,grassTex;
 function gravelTex(){ // rg normal, b height, a stone brightness; tiles
@@ -4520,13 +4535,17 @@ function boot(){
     $('load').innerHTML='The browser has switched graphics off for this page, which usually lasts a couple of minutes.<br>Leave this open and it will try again by itself. If that does not work, restart the Xbox or computer.'+(()=>{try{const n=JSON.parse(localStorage.getItem('loose-surface-gfx')).n;return n?'<br>Last time it stopped at: '+n:''}catch(x){return ''}})()+gfxInfo();setTimeout(()=>location.reload(),125000);return}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('load').hidden=false;window.HOLD=true;if(HAND){$('load').textContent='The graphics were reset. Reload the page to carry on.';return}
     // on a console or a computer: come back by itself, asking for less
-    let k=0;try{k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({l:Math.min(3,LV+1),n:NOTE_,t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
+    let k=0;try{stepAt('');k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({l:Math.min(3,LV+1),n:NOTE_,t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
     if(k<2){$('load').textContent='Trying again with lighter graphics';setTimeout(()=>location.reload(),1500)}else $('load').innerHTML='The browser keeps dropping the graphics.<br>Close the other tabs, then restart the Xbox or computer before trying again.<br>It stopped at: '+(NOTE_||'the menu')+gfxInfo()});
-  if(LV){(async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);note_('Loading the stage');await nap();boot2()}catch(e){$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
+  if(LV){try{const o=localStorage.getItem('loose-surface-step');stepAt('');if(o)leftAt=o;if(o&&XBOX&&LV<3)localStorage.setItem('loose-surface-gfx',JSON.stringify({l:LV+1,n:o,t:Date.now(),x:1}))}catch(x){}
+    (async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);await leanLoad();await leanDraw();stepAt('');NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})}catch(e){if(e.lost)return;$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
+const BOOT=[['basic textures',()=>initGL()],['the first Evo',()=>{e1Load(()=>{looks={};if(meTex&&CAR().D.e1)repaint()})}],['water',()=>{initWater();quality()}],['drawing set-up',()=>initDraw()],['signs',()=>makeSigns()],['rival car body',()=>{rivMesh=carBody(HATCH,false)}],
+  ['wheels',()=>{whMesh=carWheel();wh5=fiveSpoke();wh10=tenSpoke();whO=[outWheel(1),outWheel(0)];whS=[sixSpoke(0),sixSpoke(0)];whS[0].r=sixSpoke(1);whS[1].r=sixSpoke(1,1);whW=[starFive(0),starFive(1)];wh3=[carWheel(false,.985),fiveSpoke(1),fiveSpoke(1,7),fiveSpoke(1,16),fiveSpoke(0,10),fiveSpoke(1,3)];calMesh=caliperMesh()}],
+  ['podium',()=>{podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()})}],
+  ['rival car paint',()=>{rivTex=paintAtlas(HATCH,{plate:'RALLY',rally:true,num:'7',scale:.5,flap:'#17181a'});if(!STAGES[save.stage]||save.stage>=STRIP)save.stage=0;if(!owned(MY().paint))MY().paint=0;if(save.mode===1){const q=CUP[save.champ?save.champ.round:0];save.stage=q[0];save.sky=q[1]}}],
+  ['your car',()=>repaint()],['the stage',()=>loadStage(stageI())],['the menu',()=>{show('menu');menu()}]];
 function boot2(){
-  try{initGL();e1Load(()=>{looks={};if(meTex&&CAR().D.e1)repaint()});initWater();quality();initDraw();makeSigns();rivMesh=carBody(HATCH,false);whMesh=carWheel();wh5=fiveSpoke();wh10=tenSpoke();whO=[outWheel(1),outWheel(0)];whS=[sixSpoke(0),sixSpoke(0)];whS[0].r=sixSpoke(1);whS[1].r=sixSpoke(1,1);whW=[starFive(0),starFive(1)];wh3=[carWheel(false,.985),fiveSpoke(1),fiveSpoke(1,7),fiveSpoke(1,16),fiveSpoke(0,10),fiveSpoke(1,3)];calMesh=caliperMesh();podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()});
-    rivTex=paintAtlas(HATCH,{plate:'RALLY',rally:true,num:'7',scale:.5,flap:'#17181a'});if(!STAGES[save.stage]||save.stage>=STRIP)save.stage=0;if(!owned(MY().paint))MY().paint=0;if(save.mode===1){const q=CUP[save.champ?save.champ.round:0];save.stage=q[0];save.sky=q[1]}repaint();loadStage(stageI());
-    show('menu');menu();if(LV){leanDraw().then(()=>{note_('');NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})});return}$('load').hidden=true;requestAnimationFrame(frame)}catch(e){$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}
+  try{for(const b of BOOT)b[1]();$('load').hidden=true;requestAnimationFrame(frame)}catch(e){$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}
 }
 // wait briefly for the lettering so the car decals use it
 const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all(['italic 900 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1800))]).catch(()=>{}):Promise.resolve();
