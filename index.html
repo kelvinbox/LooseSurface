@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="2666a40a42";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="1f2aca4ffe";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -170,9 +170,15 @@ const fbm=(x,y,o=4)=>{let s=0,a=.5;for(let i=0;i<o;i++){s+=a*vnoise(x,y);x=x*2+1
 
 /* ---------- WebGL ---------- */
 const canvas=document.getElementById('c');
+// how much to ask of the graphics. 0 is everything, and always is on a phone or tablet. a console or computer that has had its graphics taken away steps down one and remembers it
+const UA_=navigator.userAgent,HAND=/iPhone|iPad|iPod|Android/.test(UA_)||/Macintosh/.test(UA_)&&navigator.maxTouchPoints>1;let XBOX=!HAND&&(/Xbox/i.test(UA_)||'gamepadInputEmulation' in navigator),LV=0;
+if(!HAND)try{const o=JSON.parse(localStorage.getItem('loose-surface-gfx')||'null');if(o&&(XBOX||o.x||Date.now()-o.t<6048e5))LV=o.l|0}catch(e){}if(XBOX&&!LV)LV=1;
 // can this device draw to a floating point, multisampled buffer? (0 = no, use the plain path)
-const HDRS=(()=>{try{const g=document.createElement('canvas').getContext('webgl2');if(!g||!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float')))return 0;const s=[...(g.getInternalformatParameter(g.RENDERBUFFER,g.RGBA16F,g.SAMPLES)||[])];const n=s.includes(4)?4:s.includes(2)?2:1;g.getExtension('WEBGL_lose_context')?.loseContext();return n}catch(e){return 0}})();
+const HDRS=(()=>{if(LV)return 0;try{const g=document.createElement('canvas').getContext('webgl2');if(!g||!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float')))return 0;const s=[...(g.getInternalformatParameter(g.RENDERBUFFER,g.RGBA16F,g.SAMPLES)||[])];const n=s.includes(4)?4:s.includes(2)?2:1;g.getExtension('WEBGL_lose_context')?.loseContext();return n}catch(e){return 0}})();
 const gl=canvas.getContext('webgl2',{antialias:!HDRS,alpha:false,powerPreference:'high-performance'});
+let GPU_='';if(gl&&!HAND)try{const e=gl.getExtension('WEBGL_debug_renderer_info');GPU_=String(gl.getParameter(e?e.UNMASKED_RENDERER_WEBGL:gl.RENDERER));if(/xbox|srakmd|arden|lockhart|scorpio|durango/i.test(GPU_)){XBOX=true;LV=LV||1}}catch(e){}
+// most points to draw: 1080p on a computer or console, less once it has shown it cannot take that
+const CAP_=()=>HAND?0:LV>1?520000:LV?1440000:2100000;
 if(gl){gl.getExtension('EXT_color_buffer_float');gl.getExtension('EXT_color_buffer_half_float')}
 const A={pos:0,nrm:1,col:2,mat:3,ip:4,is:5};
 function program(vs,fs){
@@ -487,7 +493,7 @@ const VS_F=`uniform mat4 uVP;uniform vec3 uE;uniform float uT,uPx,uBz;out float 
  vec3 b=vec3(24.,14.,24.);vec3 p=r*b+vec3(sin(uT+i)*.6+uT*(1.2+uBz*9.),-uT*(1.9+uBz*2.4),cos(uT*.8+i)*.6+uT*uBz*5.);p=mod(p-uE,b)-b*.5+uE;gl_Position=uVP*vec4(p,1.);gl_PointSize=clamp(uPx*.035/gl_Position.w,1.,9.);a=smoothstep(12.,6.,length(p-uE));}`;
 const FS_F=`in float a;out vec4 o;void main(){float l=length(gl_PointCoord-.5);float k=smoothstep(.5,.2,l)*a*.8;o=vec4(vec3(1.)*k,k);}`;
 
-let P={},noise,shTex,shFbo;const SH=2048;
+let P={},noise,shTex,shFbo;const SH=LV>1?1024:2048;
 function initGL(){
   P={g:program(VS_G,FS_G),p:program(VS_P,FS_P),c:program(VS_C,FS_C),sky:program(VS_SKY,FS_SKY),d:program(VS_D,FS_D),t:program(VS_T,FS_T),sc:program(VS_SC,FS_0),sp:program(VS_SP,FS_SP),f:program(VS_F,FS_F),w:program(VS_W,FS_W),rn:program(VS_RN,FS_RN),sea:program(VS_W,FS_SEA),pe:program(VS_PE,FS_P),pes:program(VS_PE,FS_SP)};
   noise=noiseTex();gravTex=gravelTex();grassTex=grassyTex();leafTex=leafSheet();initPost();
@@ -2656,7 +2662,7 @@ function buildSigns(t){
 const CELL=4,BK=48;
 // contact shadows for everything planted on the stage, painted once into one map of the ground
 const AOR={pine:[2.5,.80],tree:[2.8,.66],rock:[1.35,.85],redrock:[1.35,.85],bush:[.95,.7],fern:[.55,.42],cactus:[.8,.6],flax:[.85,.62],cabbage:[1.1,.6],man:[.5,.6],sheep:[.62,.65],bale:[1.0,.75],post:[.24,.6],rail:[.75,.38]};let aoC=null;
-function bakeAO(lists,x0,z0,x1,z1){const S=save.fast?1024:2048;if(!aoC)aoC=document.createElement('canvas');aoC.width=aoC.height=S;const c=aoC.getContext('2d'),sx=S/(x1-x0),sz=S/(z1-z0);c.fillStyle='#fff';c.fillRect(0,0,S,S);
+function bakeAO(lists,x0,z0,x1,z1){const S=save.fast||LV?1024:2048;if(!aoC)aoC=document.createElement('canvas');aoC.width=aoC.height=S;const c=aoC.getContext('2d'),sx=S/(x1-x0),sz=S/(z1-z0);c.fillStyle='#fff';c.fillRect(0,0,S,S);
   const p=document.createElement('canvas');p.width=p.height=64;const q=p.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);for(const [o,a] of [[0,1],[.3,.92],[.55,.55],[.8,.16],[1,0]])g.addColorStop(o,`rgba(0,0,0,${a})`);q.fillStyle=g;q.fillRect(0,0,64,64);
   for(const k in lists){const A=AOR[k];if(!A)continue;c.globalAlpha=A[1];for(const a of lists[k]){const r=A[0]*a[4]*1.25;c.drawImage(p,(a[0]-r-x0)*sx,(a[2]-r-z0)*sz,2*r*sx,2*r*sz)}}c.globalAlpha=1;
   const t=gl.createTexture();gl.activeTexture(gl.TEXTURE9);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,aoC);gl.generateMipmap(gl.TEXTURE_2D);
@@ -4171,7 +4177,7 @@ function say(t){if(!save.sound)return;pend=null;const busy=talking();hush();stop
 
 /* ---------- drawing ---------- */
 let W=0,H=0,ql=0;const QL=[2,1.6,1.3,1];
-function resize(){const r=Math.min(window.devicePixelRatio||1,QL[ql]),w=Math.round(innerWidth*r),h=Math.round(innerHeight*r);if(w!==W||h!==H){W=canvas.width=w;H=canvas.height=h}}
+function resize(){let r=Math.min(window.devicePixelRatio||1,QL[ql]);const cap=CAP_(),n_=innerWidth*innerHeight*r*r;if(cap&&n_>cap)r*=Math.sqrt(cap/n_);const w=Math.round(innerWidth*r),h=Math.round(innerHeight*r);if(w!==W||h!==H){W=canvas.width=w;H=canvas.height=h}}
 let pBuf,pVao,skyVao;
 function initDraw(){skyVao=gl.createVertexArray();pVao=gl.createVertexArray();gl.bindVertexArray(pVao);buf(new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   pBuf=buf(new Float32Array(PN*8),gl.ARRAY_BUFFER,gl.DYNAMIC_DRAW);for(const [l,o] of [[4,0],[5,16]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,o);gl.vertexAttribDivisor(l,1)}
@@ -4435,7 +4441,7 @@ const askEnd=()=>{$('ask').hidden=true;$('aska').blur();window.scrollTo(0,0)};
 $('kil').addEventListener('click',()=>{if(save.gore){save.gore=false;store();menu();resetGrid()}else askSum('Road kill is gory. Answer this to turn it on.')});
 $('ask').addEventListener('submit',e=>{e.preventDefault();if($('aska').value.trim()===''){$('aska').focus();return}if(+$('aska').value===sum){askEnd();save.gore=true;store();menu();resetGrid()}else askSum('Not quite. Try this one.')});$('askx').addEventListener('click',askEnd);
 const tog=(id,k,f)=>$(id).addEventListener('click',()=>{save[k]=!save[k];store();menu();f&&f()});
-tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad;ql=save.fast?2:0;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{if(sound.m)sound.m.gain.value=save.sound?.85:0});tog('flip','flip');
+tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad&&!LV;ql=save.fast?2:0;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{if(sound.m)sound.m.gain.value=save.sound?.85:0});tog('flip','flip');
 $('plate').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7);MY().plate=e.target.value;store();clearTimeout(menu.t);menu.t=setTimeout(repaint,250)});
 $('go').addEventListener('click',()=>onl&&DR()?NT.re?nRematch(NT.re):nLobby():begin());$('again').addEventListener('click',()=>nAgain());$('re').addEventListener('click',begin);$('res2').addEventListener('click',()=>pause(false));
 const home=()=>{wstEnd();nLeave();nOff();mode='menu';paused=false;lens=0;toRound();show('menu');tab(DU?'t5':'t0');menu();$('tune').hidden=false;if(DU)duShow()};
@@ -4482,9 +4488,16 @@ function tick(dt){
   else if(mode==='podium'){T+=dt;effects(dt)}
   else if(!paused){const n=Math.max(1,Math.ceil(dt/HZ-.001));for(let i=0;i<n;i++)step(dt/n);effects(dt);bmStep(dt);if(EN.tb&&!EN.b)tbSmoke(dt);camera(dt);bmCam(dt);bcCam(dt);hud();rpRec()}
   if(PV.on&&!PV.dy)pvStep(dt);sound.upd()}
+const gfxInfo=()=>`<br><small style="opacity:.7">Level ${LV}, ${canvas.width} x ${canvas.height}, ${escG(GPU_||'no graphics')}</small>`,escG=t=>t.replace(/[<>&]/g,' ').slice(0,120);
 function boot(){
-  if(!gl){$('load').textContent='This game needs WebGL 2. Update iOS or try Safari.';return}
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('load').hidden=false;$('load').textContent='The graphics were reset. Reload the page to carry on.';window.HOLD=true});
+  if(!gl){if(HAND){$('load').textContent='This game needs WebGL 2. Update iOS or try Safari.';return}
+    // a computer or console browser refuses graphics for a while after a few resets. wait it out, then ask for less
+    try{sessionStorage.removeItem('gfx');if(!LV)localStorage.setItem('loose-surface-gfx',JSON.stringify({l:1,t:Date.now(),x:1}))}catch(x){}
+    $('load').innerHTML='The browser has switched graphics off for this page, which usually lasts a couple of minutes.<br>Leave this open and it will try again by itself. Quitting the browser completely is quicker.'+gfxInfo();setTimeout(()=>location.reload(),125000);return}
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('load').hidden=false;window.HOLD=true;if(HAND){$('load').textContent='The graphics were reset. Reload the page to carry on.';return}
+    // on a console or a computer: come back by itself, asking for less
+    let k=0;try{k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({l:Math.min(2,LV+1),t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
+    if(k<2){$('load').textContent='Trying again with lighter graphics';setTimeout(()=>location.reload(),1500)}else $('load').innerHTML='The browser keeps dropping the graphics.<br>Close the other tabs, quit the browser completely, then open the game again.'+gfxInfo()});
   try{initGL();e1Load(()=>{looks={};if(meTex&&CAR().D.e1)repaint()});initWater();quality();initDraw();makeSigns();rivMesh=carBody(HATCH,false);whMesh=carWheel();wh5=fiveSpoke();wh10=tenSpoke();whO=[outWheel(1),outWheel(0)];whS=[sixSpoke(0),sixSpoke(0)];whS[0].r=sixSpoke(1);whS[1].r=sixSpoke(1,1);whW=[starFive(0),starFive(1)];wh3=[carWheel(false,.985),fiveSpoke(1),fiveSpoke(1,7),fiveSpoke(1,16),fiveSpoke(0,10),fiveSpoke(1,3)];calMesh=caliperMesh();podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()});
     rivTex=paintAtlas(HATCH,{plate:'RALLY',rally:true,num:'7',scale:.5,flap:'#17181a'});if(!STAGES[save.stage]||save.stage>=STRIP)save.stage=0;if(!owned(MY().paint))MY().paint=0;if(save.mode===1){const q=CUP[save.champ?save.champ.round:0];save.stage=q[0];save.sky=q[1]}repaint();loadStage(stageI());
     show('menu');menu();$('load').hidden=true;requestAnimationFrame(frame)}catch(e){$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}
@@ -5722,7 +5735,7 @@ let run=0;const go=()=>{if(!run){run=1;requestAnimationFrame(tick_)}};addEventLi
 // a finger, a mouse or a key takes over again straight away
 for(const e of ['pointerdown','mousemove','keydown'])addEventListener(e,v=>{if(v.isTrusted&&PAD.on&&!(e==='mousemove'&&!(v.movementX||v.movementY)))sleep_()},true);
 // Edge on an Xbox starts with the controller moving a cursor, and only the player can change that
-if(/Xbox/i.test(navigator.userAgent)){document.head.insertAdjacentHTML('beforeend',`<style>${css.slice(css.indexOf('#xbh'))}</style>`);const h=document.createElement('div');h.id='xbh';h.innerHTML='To drive with the controller, hold the <b>Menu</b> button and pick <b>Use game controls</b>';document.body.append(h);h.onclick=hint}}
+if(XBOX||LV&&/Edg\//.test(navigator.userAgent)){document.head.insertAdjacentHTML('beforeend',`<style>${css.slice(css.indexOf('#xbh'))}</style>`);const h=document.createElement('div');h.id='xbh';h.innerHTML='On an Xbox, hold the <b>Menu</b> button and pick <b>Use game controls</b> to drive with the controller';document.body.append(h);h.onclick=hint}}
 /* ---------- add to Home Screen (website copy only) ---------- */
 (function(){
   const N=navigator,U=N.userAgent,inst=N.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
