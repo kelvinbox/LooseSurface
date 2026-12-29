@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="d9cae44703";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="79fdc0dbf0";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -100,7 +100,7 @@ label{display:flex;align-items:center;gap:8px}
 #map{right:calc(12px + var(--r));top:calc(62px + var(--t));width:96px;height:96px;filter:drop-shadow(0 1px 2px #0008)}
 .sys{width:44px;height:44px;border-radius:4px;background:#16181cb3;display:grid;place-items:center;padding:0}.sys svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4}#pz{right:calc(12px + var(--r));top:calc(12px + var(--t))}#cam{right:calc(62px + var(--r));top:calc(12px + var(--t))}
 #note{left:50%;top:calc(122px + var(--t));transform:translateX(-50%);display:none;align-items:center;gap:8px;background:#f6f5f1;color:var(--ink);border-radius:4px;padding:3px 14px 3px 6px;text-shadow:none;font-size:22px;white-space:nowrap}#note.on{display:flex}#dr{left:50%;top:calc(92px + var(--t));transform:translateX(-50%);display:none;text-align:center;white-space:nowrap;pointer-events:none}#dr.on{display:block}#dr b{display:block;font:italic 900 46px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;font-variant-numeric:tabular-nums}#dr b[hidden]{display:none}#dr span{display:block;font-size:20px;font-weight:700}#dr.z b,#dr.z span{color:#ffd21f}#gd.pl{color:#fff!important}#note svg{width:46px;height:46px;fill:none;stroke:var(--ink);stroke-width:6;stroke-linejoin:round}#note[data-sev="3"] svg{stroke:var(--red)}
-#rp{position:fixed;inset:0;z-index:6;background:linear-gradient(#000 0 7%,#0000 7% 93%,#000 93%);color:#fff;border:0;text-align:center;text-shadow:0 2px 10px #000a}#rp b{position:absolute;left:0;right:0;top:calc(8.5% + env(safe-area-inset-top));font:italic 900 34px/1 "Barlow Condensed",Arial,sans-serif}#rp span{position:absolute;left:0;right:0;bottom:calc(8.5% + env(safe-area-inset-bottom));font-size:15px}#big{left:0;right:0;top:30%;text-align:center;font:italic 900 clamp(80px,26vw,150px)/.9 "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-shadow:0 3px 18px #0009;animation:pop .28s ease-out;pointer-events:none}#big.sm{font-size:clamp(40px,11vw,66px)}@keyframes pop{from{transform:scale(1.5);opacity:0}}
+body.rv #hud>*{visibility:hidden}#rvn{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}#rvn b{position:absolute;left:0;top:0;padding:2px 9px 3px;background:var(--ink);color:#fff;border-radius:4px;font-size:18px;line-height:1.15;white-space:nowrap}#rvn b[hidden]{display:none}#rvn b:nth-child(2){background:var(--red)}#rvo{position:fixed;inset:0;z-index:6;padding:0;background:linear-gradient(#000 0 7%,#0000 7% 93%,#000 93%);color:#fff;border:0;text-align:center;text-shadow:0 2px 10px #000a}#rvh{position:absolute;left:12px;right:12px;top:calc(8.5% + env(safe-area-inset-top));font:italic 900 34px/1 "Barlow Condensed",Arial,sans-serif}#rvs{position:absolute;left:0;right:0;bottom:calc(8.5% + env(safe-area-inset-bottom));font-size:15px}#rvt{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8.5% + 30px + env(safe-area-inset-bottom));display:flex;gap:8px;text-shadow:none}#rvt[hidden]{display:none}#rvt.up{bottom:calc(9% + 122px + env(safe-area-inset-bottom))}#rvt i{font-style:normal;background:var(--ink);border-radius:4px;padding:5px 14px 7px;min-width:112px}#rvt i.w{background:#1e8a43}#rvt b{display:block;font-size:15px;font-weight:600;white-space:nowrap}#rvt u{display:block;text-decoration:none;font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#rve{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(9% + env(safe-area-inset-bottom));width:min(320px,80vw);display:grid;gap:8px}#rve[hidden]{display:none}#rve button{min-height:48px;border:0;border-radius:4px;background:#e4e1da;color:#15171b;font:700 19px/1 "Barlow Condensed",Arial,sans-serif}#rve #rvd{background:var(--red);color:#fff}@media(min-aspect-ratio:1/1){#rvt{left:calc(16px + env(safe-area-inset-left));transform:none;bottom:calc(8.5% + env(safe-area-inset-bottom))}#rvt.up{bottom:calc(8.5% + env(safe-area-inset-bottom))}#rve{left:auto;right:calc(16px + env(safe-area-inset-right));transform:none;width:min(330px,44vw);grid-template-columns:1fr 1fr}}#rp{position:fixed;inset:0;z-index:6;background:linear-gradient(#000 0 7%,#0000 7% 93%,#000 93%);color:#fff;border:0;text-align:center;text-shadow:0 2px 10px #000a}#rp b{position:absolute;left:0;right:0;top:calc(8.5% + env(safe-area-inset-top));font:italic 900 34px/1 "Barlow Condensed",Arial,sans-serif}#rp span{position:absolute;left:0;right:0;bottom:calc(8.5% + env(safe-area-inset-bottom));font-size:15px}#big{left:0;right:0;top:30%;text-align:center;font:italic 900 clamp(80px,26vw,150px)/.9 "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-shadow:0 3px 18px #0009;animation:pop .28s ease-out;pointer-events:none}#big.sm{font-size:clamp(40px,11vw,66px)}@keyframes pop{from{transform:scale(1.5);opacity:0}}
 #clk{left:50%;transform:translateX(-50%);bottom:calc(208px + var(--b));text-align:center;white-space:nowrap;width:216px;height:119px}#tac svg{display:block;width:216px;height:119px;overflow:visible}#tac text{fill:#fff;font:italic 800 16px "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-anchor:middle}#tac.grn .rim{stroke:#2fe06a;stroke-width:5}#tac.shf .rim{stroke:#ffd21f;stroke-width:5}#tac.red .rim{stroke:#ff2a35;stroke-width:6}#tac.lo .rim{stroke:#fff}#clk>span,#clk small{position:absolute;left:0;right:0}#gear{top:40px;font-size:36px;color:#ffd21f}#spd{top:71px;font-size:40px}#clk small{top:107px;font-size:12px}#bar{display:none;height:9px;width:170px;background:#16181cb3;border-radius:2px;overflow:hidden;margin-top:4px}#rev{height:100%;background:var(--red);transform-origin:left}
 #pad{left:calc(18px + var(--l));bottom:calc(58px + var(--b));width:176px;height:76px;border-radius:38px;background:#16181c80;box-shadow:inset 0 0 0 2px #fff8}#pad::before,#pad::after{content:"";position:absolute;top:30px;width:12px;height:12px;border:solid #fff;border-width:4px 0 0 4px;transform:rotate(-45deg);left:16px}#pad::after{left:auto;right:16px;transform:rotate(135deg)}#knob{position:absolute;left:54px;top:4px;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0007}
 .ped{border-radius:10px;background:#16181c80;box-shadow:inset 0 0 0 2px #fff8;display:grid;place-items:center;font-size:19px}.ped.on{background:#fff;color:var(--ink);text-shadow:none}
@@ -146,7 +146,7 @@ section.sheet{padding-top:8px;gap:5px}section.sheet h2{font-size:25px}section.sh
 <style>.sheet{position:fixed;inset:auto 0 0;background:#f6f5f1;color:var(--ink);border-top:6px solid var(--red);padding:20px calc(20px + var(--r)) calc(20px + var(--b)) calc(20px + var(--l));display:grid;gap:12px;z-index:3}.sheet h2{margin:0;font:italic 900 42px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}table{border-collapse:collapse;font-size:20px;font-variant-numeric:tabular-nums}td{padding:4px 0;border-bottom:1px solid #cfcdc5}td+td{text-align:right}.bt{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.bt .tg{min-height:52px;font-size:19px}.bt .go{min-height:52px;font-size:24px;padding:0 4px;white-space:nowrap}.bt{grid-template-columns:1.25fr 1fr 1fr!important}
 @media(orientation:landscape){.sheet{left:auto;top:0;width:min(400px,60%);border-top:0;border-left:6px solid var(--red);align-content:center;overflow:auto}}</style>
 <section class="sheet" id="pause" hidden><h2>Paused</h2><div class="bt"><button class="go" id="res2">Carry on</button><button class="tg" id="re">Restart</button><button class="tg" id="quit">Menu</button></div></section>
-<button id="rp" hidden aria-label="Skip the replay"><b>Photo finish</b><span>Tap to skip</span></button>
+<button id="rp" hidden aria-label="Skip the replay"><b>Photo finish</b><span>Tap to skip</span></button><div id="rvn"><b hidden></b><b hidden></b></div><button id="rvo" hidden aria-label="Skip ahead"><b id="rvh"></b><span id="rvt" hidden></span><small id="rvs">Tap to skip</small></button><div id="rve" hidden><button id="rvd" class="wide">Done</button><button id="rva">Watch again</button></div>
 <section class="sheet" id="res" hidden><h2 id="rh"></h2><table id="rt"></table><div class="bt"><button class="go" id="next">Next stage</button><button class="tg" id="again">Race again</button><button class="tg" id="tune">Setup</button><button class="tg" id="home">Menu</button></div></section>
 <script>
 'use strict';
@@ -3710,6 +3710,7 @@ function dragGrid(){
   const put=(i,lat,q)=>{const c=newCar(i),p=at(st.t,WET-c0(i),lat);q.x=WET;Object.assign(c,{x:p.x,y:p.y,z:p.z,yaw:p.yaw,idx:p.i,s:((WET-c0(i))%st.t.len+st.t.len)%st.t.len,prog:WET-c0(i),lat,base:lat,q});cars.push(c);return c};
   DG.rmp=window.RAMP||!DU&&save.rmx?1:0;const c0=i=>(i?net?net.car.C:MATE():CAR()).D.wz?.[0]??WZ[0];
   DG.c0=[c0(0),c0(1)];put(0,-LANE,mine);
+  if(RV.on)mine.net={c:CAR(),n:rvN(0),tape:RV.a};
   if(tape){const k=duCar(),dq=duQ(DU.spec),h=dragCar(k.id,duOff(()=>dragTune(k.C,dq)));h.net={c:k.C,n:DU.n,tape};DG.him=h;put(1,LANE,h).look=mateLook({c:k.C,paint:k.p,rim:k.r,wing:k.w,plate:DU.n.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7),rally:k.s})}
   if(net){const h=dragCar(net.car.id,dragTune(net.car.C,{tyre:net.car.d?2:0}));h.net={c:net.car.C,n:net.n};DG.him=h;put(1,LANE,h).look=nLook(net)}
   if(lv){const m=MATE(),tu=dragTune(m,DBIG()?{tyre:MY().setup.tyre===2?2:0}:save.garage[m.id].setup),W=(tu.S||DSPEC[dId(m.id)]).win,goal=dragIdeal(dId(save.car),dragTune(CAR(),{tyre:DBIG()&&MY().setup.tyre===2?2:0,eng:MY().setup.eng,ts:MY().setup.ts,tb:MY().setup.tb,cam:MY().setup.cam,cr:MY().setup.cr,fuel:MY().setup.fuel}),1,(mine.S.win[0]+mine.S.win[1])/2).sp[4]+L[1];
@@ -3719,15 +3720,15 @@ function dragGrid(){
 }
 // phases: 0 rolling in, 1 staged, 2 ambers, 3 green, 4 both home
 function dragStep(dt){
-  prepStep(dt);const I=inp,t=st.t,q=DG.me;const tap=I.shift&&!DG.tap;DG.tap=I.shift;if(DG.ph<0)dragBurn(dt,I,tap);else DG.t+=dt;
+  prepStep(dt);const I=RV.on?RVI:inp,t=st.t,q=DG.me;const tap=I.shift&&!DG.tap;DG.tap=I.shift;if(DG.ph<0)RV.on?rvBurn(dt):dragBurn(dt,I,tap);else DG.t+=dt;
   let up=false;if(mode==='race'||mode==='count'){if(tap&&DG.ph>0){if(!q.go){q.go=true;DG.went=DG.t}else up=true}}
   if(DG.ph===0){const k=x=>x<1?x*x*(3-2*x):1;[q,DG.him].forEach((c,i)=>{if(!c)return;const u=clamp((DG.t-.3-i*.35)/ROLL,0,1);c.x=c.x0*(1-k(u*.985+.015*(u>=1?1:0)));c.v=u<1&&u>0?(k(Math.min(1,u+.01))-k(u))*-c.x0/(ROLL*.01):0;c.wh=c.v});
     if(DG.t>ROLL+.8){q.x=0;if(DG.him)DG.him.x=0;DG.ph=1;DG.at=DG.t+.9+(NT.live&&NT.room?NT.room.sd:Math.random())*1.1;mode='race'}}
   if(DG.ph===1&&DG.t>=DG.at){DG.ph=2;DG.green=DG.at+1+AMB;DG.n=0}
   if(DG.ph===2){const n=Math.floor((DG.t-DG.at)/.5)+1;if(n>DG.n&&n<4){DG.n=n;sound.beep(440,.10)}if(DG.t>=DG.green){DG.ph=3;DG.n=4;sound.beep(880,.28)}}
   // you
-  const hold=save.auto&&!q.go?(q.S.lc||q.w*RPM<(q.S.win[0]+q.S.win[1])/2?1:0):I.gas,thr=mode==='done'?(DG.ro&&!DG.turn&&!DG.hit&&!save.auto&&document.body.dataset.v==='hud'?I.gas*(I.shift&&DG.rel||I.brake?0:1):0):hold;if(DG.ro&&q.lk&&!q.sh&&q.g<4&&q.w*RPM>q.S.best)up=true;DG.thr=thr; // what the sound follows once the run is over: past the line the pedal is still yours
-  if(DG.ph>0){dragPhys(q,dt,thr,up);cvtWear(q,dt);if(EN.bb)EN.t+=dt;if(up&&q.sh>SHT-.012){sound.shift();if(q.b>.5)me.crack=.40+Math.random()*.25;DG.say=q.shifts[q.shifts.length-1]}}
+  const hold=RV.on?q.go&&q.sp.length<5?1:0:save.auto&&!q.go?(q.S.lc||q.w*RPM<(q.S.win[0]+q.S.win[1])/2?1:0):I.gas,thr=mode==='done'?(DG.ro&&!DG.turn&&!DG.hit&&!save.auto&&document.body.dataset.v==='hud'?I.gas*(I.shift&&DG.rel||I.brake?0:1):0):hold;if(DG.ro&&q.lk&&!q.sh&&q.g<4&&q.w*RPM>q.S.best)up=true;DG.thr=thr; // what the sound follows once the run is over: past the line the pedal is still yours
+  if(DG.ph>0&&RV.on)duHim(q,dt);else if(DG.ph>0){dragPhys(q,dt,thr,up);cvtWear(q,dt);if(EN.bb)EN.t+=dt;if(up&&q.sh>SHT-.012){sound.shift();if(q.b>.5)me.crack=.40+Math.random()*.25;DG.say=q.shifts[q.shifts.length-1]}}
   else if(DG.ph===0){const g=save.auto&&DG.t<ROLL?0:thr,to=Math.min(850+g*4200,q.S.cvt?q.S.lc||q.S.tc[0]:9e3)/RPM;DG.g=g;q.w=to<q.w?runDown(q.w,to*RPM,dt):q.w+(to-q.w)*Math.min(1,dt*6)}
   // the other lane
   const h=DG.him;if(h&&h.net&&h.net.tape){if(DG.ph>0)duHim(h,dt)}else if(h&&h.net){if(DG.ph>0)nHim(h,dt)}else if(h&&DG.ph>0){const home=h.sp.length>4;if(!h.go&&DG.ph>=2&&DG.t>=DG.green+h.rt-.24)h.go=true;dragPhys(h,dt,home?0:h.go?1:h.w*RPM<h.rev?1:0,h.go&&!home&&h.lk&&h.w*RPM>h.up)}
@@ -3751,7 +3752,7 @@ function dragStep(dt){
     // wheels dropping into the slot: a nod of the nose or tail, and water pushed out ahead and to the sides
     if(DG.ph<0&&a.sl){c.pitch+=((a.sl[0]?.016:0)-(a.sl[1]?.016:0))*Math.min(1,dt*14);if(a.v>.4&&(a.sl[0]||a.sl[1])){if(c===me)camShake=Math.max(camShake,.03);const r=()=>Math.random()-.5;c.sm=(c.sm||0)+dt*110;while(c.sm>1){c.sm--;const o=Math.random()<.5?.78:-.78,z=a.sl[0]&&(!a.sl[1]||Math.random()<.5)?1.25:-1.26;puff(c.x+o+r()*.24,.04,c.z+z+r()*.5,Math.sign(o)*Math.random()*1.5+r()*.5,.7+Math.random()*1.5,a.v*.6+r()*1.8,.03+Math.random()*.05,.5,.30+Math.random()*.25,[.74,.80,.86],.42);parts[pi_].sh=0}}}
     // the burnout: water flung off the back, then clouds of it once they are dry
-    if(DG.ph<0&&w>5){const rw=RIVC2(c).rwd,r=()=>Math.random()-.5;c.sm=(c.sm||0)+dt*(a.wet?90:(c===me?16:9)+(c===me?30:14)*clamp((a.H||0)*2,.35,1));while(c.sm>1){c.sm--;const o=Math.random()<.5?.76:-.76,z=!rw&&Math.random()<.42?1.25:-1.35;
+    if(DG.ph<0&&w>5){const rw=RIVC2(c).rwd,r=()=>Math.random()-.5;c.sm=(c.sm||0)+dt*(a.wet?90:(c===me||RV.on?16:9)+(c===me||RV.on?30:14)*clamp((a.H||0)*2,.35,1));while(c.sm>1){c.sm--;const o=Math.random()<.5?.76:-.76,z=!rw&&Math.random()<.42?1.25:-1.35;
         if(a.wet){puff(c.x+o+r()*.2,c.y+.12,c.z+z-.25,r()*1.6,1.2+Math.random()*2.6,-2.5-Math.random()*5,.05+Math.random()*.10,.9,.45+Math.random()*.35,[.74,.80,.86],.34);parts[pi_].sh=0}
         else puff(c.x+o+r()*.3,c.y+.20,c.z+z-.35,Math.sign(o)*(.5+Math.random()*3.0),.35+Math.random()*1.0,-.2+Math.random()*1.5,.26,1.7+Math.random()*1.3,.9+Math.random()*.9,[.93,.93,.95],.30)}
       c.wig=(c.wig||0)*.96+Math.sin(DG.bt*5.3+c.i)*.0016;if(c===me)camShake=Math.max(camShake,.035)}
@@ -3762,7 +3763,7 @@ function dragStep(dt){
   if(DG.fin&&!DG.shown&&DG.t>DG.fin+.35&&(!h||h.sp.length>4||(h.net?h.net.gone||h.out||DG.t>DG.fin+14:DG.t>DG.fin+3))){DG.shown=1;dragResults()}
   spStep(dt);bcStep(dt);crStep(dt);nTell(dt);if(DU)duRec();
   if(q.et!==null&&mode==='race'){record(dt)}
-  if(mode==='race'){
+  rvTick(dt);if(mode==='race'&&!RV.on){
     if(q.sp.length>4)dragEnd();
     else if(DG.ph>=3&&!q.go&&!q.dead&&DG.t>DG.green+9){mode='done';endT=T;DG.out=1;big('Timed out',0);setTimeout(()=>dragResults(),1800)}
     // a blown engine: with someone in the other lane it is over the moment they cross the line, and not before. alone, once it has rolled to a stop
@@ -4522,7 +4523,7 @@ function render_(){
   if(camShake>.01&&mode!=='menu'){const q=()=>(Math.random()-.5)*camShake*.22;eye=[eye[0]+q(),eye[1]+q(),eye[2]+q()]}
   const vf=2*Math.atan(Math.tan(f*Math.PI/360)*(asp<1?Math.min(1.32,Math.pow(1/asp,.42)):1)),PJ=persp(vf,asp,inCar?.09:st.t.open?.2:.12,st.t.open?3400:1800),VM=look(eye,tgt,up),VP=mul(PJ,VM);
   const CM=cars.filter(c=>c===me||Math.hypot(c.x-eye[0],c.z-eye[2])<330).map(c=>[c,carM(c)]);
-  gho=ghostCar();if(gho&&gho[0].look&&gho[2]>.99)CM.push([gho[0],gho[1]]);lgTag(VP,eye);spTag(VP);
+  gho=ghostCar();if(gho&&gho[0].look&&gho[2]>.99)CM.push([gho[0],gho[1]]);lgTag(VP,eye);spTag(VP);rvTag(VP);
   /* shadows */
   const fw=norm([tgt[0]-eye[0],0,tgt[2]-eye[2]]),still=mode==='menu'||mode==='podium',E=still?16:42,q=still?0:27,sun=st.C.sun;let cc=[me.x+fw[0]*q,me.y,me.z+fw[2]*q];
   const LV0=look(sun,[0,0,0],[0,1,0]),tx=2*E/SH,lx=dot([LV0[0],LV0[4],LV0[8]],cc),ly=dot([LV0[1],LV0[5],LV0[9]],cc),ax=[LV0[0],LV0[4],LV0[8]],ay=[LV0[1],LV0[5],LV0[9]],ox=Math.round(lx/tx)*tx-lx,oy=Math.round(ly/tx)*tx-ly;cc=cc.map((v,i)=>v+ax[i]*ox+ay[i]*oy);
@@ -4572,7 +4573,7 @@ function walkRound(dt){
   camP=m(showF[0],e);camT=m(showF[1],g);camH=camP[1];fov=mix(showF[2],42,k);camShake=0;lens=Math.max(0,lens-dt*.55)}
 function camera(dt){
   inCar=0;camUp=null;document.body.classList.remove('seat','slp');if(DG&&DG.sl>0&&document.body.dataset.v==='hud'){slipCam(dt);return}
-  if(mode==='menu'||mode==='podium')return;if(DG&&DG.sp_!=null){spCam(dt);return}if(mode==='done'&&document.body.dataset.v==='res'&&camP)return walkRound(dt);showK=0;const c=me,sp=Math.hypot(c.vx,c.vz);
+  if(mode==='menu'||mode==='podium')return;if(RV.on){rvCam(dt);return}if(DG&&DG.sp_!=null){spCam(dt);return}if(mode==='done'&&document.body.dataset.v==='res'&&camP)return walkRound(dt);showK=0;const c=me,sp=Math.hypot(c.vx,c.vz);
   const vy=sp>4&&c.vF>0?Math.atan2(c.vx,c.vz):c.yaw;let want=c.yaw+Math.atan2(Math.sin(vy-c.yaw),Math.cos(vy-c.yaw))*.78;
   if(!camP){camYaw=c.yaw+(mode==='count'?2.6:0);camP=[c.x,c.y+2,c.z];camH=camP[1]}
   const e=Math.atan2(Math.sin(want-camYaw),Math.cos(want-camYaw));camYaw+=e*Math.min(1,dt*(mode==='count'?1.7:6));if(mode==='done'&&T-endT>.6&&!(DG&&DG.ro&&!DG.hit))camYaw+=dt*.9*sstep(.6,1.8,T-endT);
@@ -4700,7 +4701,7 @@ const tog=(id,k,f)=>$(id).addEventListener('click',()=>{save[k]=!save[k];store()
 tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad&&!LV;ql=save.fast?2:0;RS=1;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{sound.vol();menu()});tog('flip','flip');
 $('plate').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7);MY().plate=e.target.value;store();clearTimeout(menu.t);menu.t=setTimeout(repaint,250)});
 $('go').addEventListener('click',()=>onl&&DR()?NT.re?nRematch(NT.re):nLobby():begin());$('again').addEventListener('click',()=>nAgain());$('re').addEventListener('click',begin);$('res2').addEventListener('click',()=>pause(false));
-const home=()=>{lgOff();spOff();wstEnd();nLeave();nOff();mode='menu';paused=false;lens=0;toRound();show('menu');tab(DU?'t5':'t0');menu();$('tune').hidden=false;if(DU)duShow()};
+const home=()=>{lgOff();rvOff();spOff();wstEnd();nLeave();nOff();mode='menu';paused=false;lens=0;toRound();show('menu');tab(DU?'t5':'t0');menu();$('tune').hidden=false;if(DU)duShow()};
 // straight from the results into the setup, with the same race waiting behind it
 $('tune').addEventListener('click',()=>{const y=$('sbox').scrollTop||tuneY,l=DG&&DG.him&&DG.him.net?NT.last:null;home();if(l){NT.re=l;onl=true;hub()}tab('t2');setupMenu.h='';carTab('s3');setupMenu();$('sbox').scrollTop=y});let tuneY=0;const btN=()=>$('tune').parentNode.classList.toggle('b4',!$('next').hidden&&!$('again').hidden);for(const k of ['next','again'])new MutationObserver(btN).observe($(k),{attributes:true,attributeFilter:['hidden']});btN();$('sbox').addEventListener('scroll',()=>{if($('sbox').offsetParent)tuneY=$('sbox').scrollTop});$('quit').addEventListener('click',home);$('home').addEventListener('click',home);
 $('next').addEventListener('click',()=>{if(save.mode===1){if(table&&table.last){podium()}else begin();return}if(DF()){save.dt=((save.dt|0)+1)%DFS.length;store();loadStage(dfI());begin();return}save.stage=(save.stage+1)%STRIP;store();loadStage(save.stage);begin()});
@@ -4738,14 +4739,14 @@ function frame(n){
   tick(dt);render()}
 function tick(dt){
   if(WS>0&&!paused){WS-=dt;if(!NT.live)dt*=mix(1,.28,Math.min(1,WS*1.6))}
-  if(BC.on&&!paused)dt*=bcSlow();
+  if(BC.on&&!paused)dt*=bcSlow();if(RV.on&&!paused)dt*=rvSlow();
   if(EN.cin>0&&!paused){EN.cin-=dt;if(EN.cin<=0)camP=null;else if(!NT.live)dt*=mix(1,.26,Math.min(1,EN.cin*2.2))} // slow motion, but never against a real person: their clock keeps running
   if(RP.on){rpTick(dt);sound.upd();return}
   if(DY.on){if(!grab.size){turnV*=1-Math.min(1,dt*2.6);menuA+=turnV*dt}dyStep(dt)}
   else if(mode==='menu'){wingT=Math.max(0,wingT-dt);wingF+=((wingT>0?1:0)-wingF)*Math.min(1,dt*4);if(wingT>0){const w=me.yaw+Math.PI-.62-menuA;menuA+=Math.atan2(Math.sin(w),Math.cos(w))*Math.min(1,dt*4)}else if(!grab.size){idle+=dt;const back=idle>8;turnV+=((back?.16:0)-turnV)*Math.min(1,dt*(back?.8:2.6));menuA+=turnV*dt;if(back){const k=Math.min(1,dt*.7);tilt-=tilt*k;zoom+=(1-zoom)*k}}T+=dt;scene(dt)}
   else if(mode==='podium'){T+=dt;effects(dt)}
   else if(!paused){const n=Math.max(1,Math.ceil(dt/HZ-.001));for(let i=0;i<n;i++)step(dt/n);effects(dt);bmStep(dt);if(EN.tb&&!EN.b)tbSmoke(dt);camera(dt);bmCam(dt);bcCam(dt);hud();rpRec()}
-  if(PV.on&&!PV.dy)pvStep(dt);sound.upd()}
+  if(PV.on&&!PV.dy)pvStep(dt);rvSnd()}
 const gfxInfo=()=>`<br><small style="opacity:.7">Level ${LV}, ${canvas.width} x ${canvas.height}, ${escG(GPU_||'no graphics')}</small>`,escG=t=>t.replace(/[<>&]/g,' ').slice(0,120);
 function boot(){
   if(!gl){if(HAND){$('load').textContent='This game needs WebGL 2. Update iOS or try Safari.';return}
@@ -6143,6 +6144,9 @@ function duIn(d){if(DU&&DU.id===d.id)return;if(DU)duOut();const s=duSpec(d.spec)
   for(const k of ['n','x']){const e=t.g.ecu[k];if(e&&e.a)e.a=mpOk(e.a)}
   DU={id:d.id,car:c.id,g:t.g,cap:s.p,seed:d.seed|0,n:d.n,spec:s,d,lock:!!t.lock};onl=false;save.car=c.id;save.mode=3;save.dnight=0;if(duBig(c))save.big=1;document.body.classList.add('duel');toRound();mpSync(c,dyB());tuneUp();repaint();store()}
 function duOut(){if(!DU)return;if(DY.on)dyClose();DU=null;document.body.classList.remove('duel');Object.assign(save,save.dup);delete save.dup;store();repaint();toRound();tuneUp()}
+// once it is over the phone has let go of the car. put back the tune you raced with, so another go at them is in the same car
+function duMine_(m){if(!DU||!m||typeof m!=='object')return;const c=duC(DU.car),B=duBig(c),a=mpOk(m.a),q=m.q||{},n=v=>Number.isFinite(v)?v:undefined;if(!a)return;const g=DU.g,k=duQ(DU.spec);
+  g.setup={...cleanSetup({...g.setup,[B?'bpsi':'psi']:n(m.p),ts:n(m.t),df:n(q.df),dr:n(q.dr),gear:n(q.gear),susp:n(q.susp)}),...(({tyre,eng,tb,cam,cr,fuel,inj})=>({tyre,eng,tb,cam,cr,fuel,inj}))(k)};ecu(c,B).a=a;mpSync(c,B);tuneUp();repaint();store()}
 // a second look once a second: the clock, wherever you are
 function duTick(){if(!DU)return;const t=duSt();if(!t||!t.end||t.lock)return;const s=duT();if(DY.on){const h=$('dyh').children[1],x=duClk(s)+' left to tune';if(h.textContent!==x)h.textContent=x}const e=$('duk');if(e)e.textContent=duClk(s);
   if(s===60&&!DU.w1){DU.w1=1;sound.beep&&sound.a&&sound.beep(660,.2);if(mode==='race'||mode==='count')big('One minute left',1500,'sm')}
@@ -6182,10 +6186,10 @@ one:()=>{const d=DU.d,s=DU.spec,t=duSt()||{},c=duC(s.c),them=d.them,bl=t.blown?`
 over:()=>{const d=DU.d,w=d.win,A=duR,side=duW==='me'?A&&A.me:A&&A.them,s=DU.spec;const line=(n,o)=>`<tr><td>${duE(n)}</td><td>${o&&o.best?(o.rt/1000).toFixed(3):''}</td><td>${o&&o.best?((o.best-o.rt)/1000).toFixed(3):''}</td><td>${duTot(o)}</td></tr>`;
   const gap=d.me&&d.them&&d.me.best&&d.them.best?Math.abs(d.me.best-d.them.best)/1000:0,B=duL&&duL.belt;
   const grid=m=>{const T=m&&m.a&&m.a[duG];if(!Array.isArray(T)||!Array.isArray(m.a.r)||!Array.isArray(m.a.l))return '<p>No tune to show.</p>';const num_=v=>Number.isFinite(+v)?Math.round(+v):'',v=T.flat().map(Number),lo=Math.min(...v),hi=Math.max(...v);return `<div class="map"><i></i>${m.a.r.slice(0,8).map(r=>`<i>${num_(r)%1000?num_(r):num_(r)/1000+'k'}</i>`).join('')}${m.a.l.slice(0,6).map((p,j)=>`<i>${num_(p)}</i>`+(T[j]||[]).slice(0,8).map(x=>`<u style="background:${duHeat((x-lo)/(hi-lo||1))}">${num_(x)}</u>`).join('')).join('')}</div><p>${duP(s)&&m.p?num_(m.p)+' psi, ':''}${m.t?'launch at '+num_(m.t).toLocaleString()+' rpm, ':''}${m.hp?num_(m.hp).toLocaleString()+' hp on the dyno, ':''}tyres ${18*(s.y===2)+30*(s.y!==2)+(m.q&&num_(m.q.df)||0)} psi front, ${18*(s.y===2)+30*(s.y!==2)+(m.q&&num_(m.q.dr)||0)} rear.</p>`};
-  return `<div class="blt"><b>${w==='me'?gap?'You win by '+gap.toFixed(3):'You win':w==='them'?duE(d.n)+(gap?' wins by '+gap.toFixed(3):' wins'):'Nobody set a time'}</b><span>${B?B.me?'The belt is yours':duE(nName(B.n))+' has the belt':''}</span></div><table class="dtb"><tr><th></th><th>Reaction</th><th>Quarter mile</th><th>Total</th></tr>${line('You',d.me)}${line(d.n,d.them)}</table><p>${duE(duC(s.c).name)}. ${duE(duTxt(s))}.</p>${A&&A.rec?`<button class="tg" data-w="again">Race their best run again</button>`:''}<button class="wide" data-w="re">Rematch</button>${A?`<div class="hd2"><h3>Both tunes</h3></div><div class="b4_"><button class="tg" data-w="me" aria-pressed="${duW==='me'}">You</button><button class="tg" data-w="them" aria-pressed="${duW==='them'}">${duE(d.n)}</button><button class="tg" data-w="gt" aria-pressed="${duG==='t'}">Timing</button><button class="tg" data-w="gf" aria-pressed="${duG==='f'}">Fuel</button></div>${grid(side)}`:'<p>Getting both tunes.</p>'}`}};
+  return `<div class="blt"><b>${w==='me'?gap?'You win by '+gap.toFixed(3):'You win':w==='them'?duE(d.n)+(gap?' wins by '+gap.toFixed(3):' wins'):'Nobody set a time'}</b><span>${B?B.me?'The belt is yours':duE(nName(B.n))+' has the belt':''}</span></div><table class="dtb"><tr><th></th><th>Reaction</th><th>Quarter mile</th><th>Total</th></tr>${line('You',d.me)}${line(d.n,d.them)}</table><p>${duE(duC(s.c).name)}. ${duE(duTxt(s))}.</p>${A&&duTape(A.rec)&&duTape(A.mrec)?`<button class="wide" data-w="watch">Watch the race</button>`:''}${A&&A.rec?`<button class="tg" data-w="again">Race their best run again</button>`:''}<button class="wide" data-w="re">Rematch</button>${A?`<div class="hd2"><h3>Both tunes</h3></div><div class="b4_"><button class="tg" data-w="me" aria-pressed="${duW==='me'}">You</button><button class="tg" data-w="them" aria-pressed="${duW==='them'}">${duE(d.n)}</button><button class="tg" data-w="gt" aria-pressed="${duG==='t'}">Timing</button><button class="tg" data-w="gf" aria-pressed="${duG==='f'}">Fuel</button></div>${grid(side)}`:'<p>Getting both tunes.</p>'}`}};
 const duHeat=t=>{const a=[236,232,215],b=[242,160,78],c=[222,82,72],m=(x,y,k)=>x.map((v,i)=>Math.round(v+(y[i]-v)*k));t=clamp(t,0,1);return `rgb(${(t<.5?m(a,b,t*2):m(b,c,t*2-1)).join()})`};
 function duOpen(){duV='list';duM='';if(DU)duOut();tab('t5');duShow();duLoad()}
-async function duPick(id){const d=duL&&duL.rows.find(d=>d.id===id);if(!d)return;duM='';duR=null;duIn(d);DU.say='';duV='one';duShow();$('dus').scrollTop=0;if(d.over){save.dus=[...new Set([...(save.dus||[]),d.id])].slice(-80);store();try{const r=await duCall('duel_see',{p_id:d.id});if(DU&&DU.id===d.id&&r&&!r.error){duR=r;duShow()}}catch(x){duErr(x);duShow()}}}
+async function duPick(id){const d=duL&&duL.rows.find(d=>d.id===id);if(!d)return;duM='';duR=null;duIn(d);DU.say='';duV='one';duShow();$('dus').scrollTop=0;if(d.over){save.dus=[...new Set([...(save.dus||[]),d.id])].slice(-80);store();try{const r=await duCall('duel_see',{p_id:d.id});if(DU&&DU.id===d.id&&r&&!r.error){duR=r;duMine_(r.me);duShow()}}catch(x){duErr(x);duShow()}}}
 async function duDo(w){if(duB)return;const d=DU&&DU.d,t=DU&&duSt();
   if(w==='new'){duN=duN||{s:duSpec({c:save.car}),min:30,to:''};duV='new';duM='';duShow();$('dus').scrollTop=0;return}
   if(w==='rnd'){duN.to=$('duf').querySelector('input').value;duN.s=duRnd();duShow();return}
@@ -6194,6 +6198,7 @@ async function duDo(w){if(duB)return;const d=DU&&DU.d,t=DU&&duSt();
   if(w==='dyno'){if(!t.lock)dyOpen('t5');return}if(w==='set'){if(!t.lock){tab('t2');setupMenu.h='';carTab('s3');setupMenu()}return}
   if(w==='test'){if(!t.lock){DU.run=0;DU.tape=null;sound.start();begin()}return}
   if(w==='lock'){if(!DU.sure){DU.sure=1;const b=$('duc').querySelector('[data-w="lock"]');b.textContent='Tap again to lock it';setTimeout(()=>{if(DU&&DU.sure){DU.sure=0;if(b.isConnected)b.textContent='Lock it in and race'}},3500);return}DU.sure=0;duLock();return}
+  if(w==='watch'){const a=duTape(duR&&duR.mrec),b=duTape(duR&&duR.rec);if(a&&b)rvGo(a,b);return}
   if(w==='again'){DU.run=-1;DU.tape=duTape(duR&&duR.rec);if(DU.tape){sound.start();begin()}return}
   duB=1;let off=0;try{
     if(w==='start'){sound.start();const r=await duCall('duel_start',{p_id:d.id});if(r.error)throw r;const u=duSt();u.end=Date.now()+(d.mins*60-r.ago)*1000;d.me=d.me||{runs:0,done:false};DU.say='';duM='';store()}
@@ -6231,13 +6236,60 @@ function duBack(){home();tab('t5');duV='one';duM='';duShow();$('dus').scrollTop=
 
 // builds and maps from before injectors ran out are given a set that suits them, once
 if(!save.ijv){for(const c of CARS){const g=save.garage[c.id];let m=0;for(const B of c.id==='evo65'?[false,true]:[false]){const e=ecu(c,B);try{for(const x of e.lib)if(x.e.inj==null){const q=cleanSetup({...x.e});if(x.p!=null)q[B?'bpsi':'psi']=x.p;x.e.inj=injFit(c,q,B,x.a)}m=Math.max(m,injFit(c,g.setup,B,e.a&&e.a.k===EK(c,g.setup,B)?e.a:mpNew(c,g.setup,B,1)))}catch(x){}}if(g.setup.inj==null&&m)g.setup.inj=m}save.ijv=1;store()}
+/* ---------- watching a challenge back: each burnout on its own, the two best runs side by side, then the winner ---------- */
+// sc: 0 your burnout, 1 theirs, 2 the race, 3 the winner. a, b: the two recordings. the runs are the real ones, metre for metre; burnouts are not recorded, so the game drives those
+const RV={on:0,sc:0},RVI={gas:0,brake:0,shift:0},rvC=i=>cars[i],rvN=i=>i?DU.n:nName(save.lb.n),rvTot=i=>{const t=i?RV.b:RV.a;return t.rt+t.sp[4]};
+function rvGo(a,b){RV.on=1;RV.a=a;RV.b=b;RV.w=rvTot(0)<=rvTot(1)?0:1;RV.gap=Math.abs(rvTot(0)-rvTot(1));DU.run=-2;DU.tape=b;{const g=MY(),C=CAR();if(C.paints[a.c.p])g.paint=a.c.p;if(C.rims[a.c.r])g.rim=a.c.r;g.setup.wing=a.c.w;repaint()}sound.start();rvScene(0);begin()}
+function rvScene(s){RV.sc=s;RV.t=0;RV.f=0;RV.cut=1;$('rve').hidden=true;$('rvo').hidden=false;document.body.classList.add('rv');$('rvh').textContent=s<2?rvN(s)+'’s burnout':s===2?rvN(0)+' v '+rvN(1):'';$('rvt').hidden=s<2;$('rvt').classList.remove('up');$('rvs').textContent='Tap to skip';if(s===2)$('rvt').innerHTML=[0,1].map(i=>`<i><b>${duE(rvN(i))}</b><u></u></i>`).join('')}
+function rvOff(){if(!RV.on)return;RV.on=0;document.body.classList.remove('rv');$('rvo').hidden=$('rve').hidden=true}
+// one car at a time through the water, then the smoke
+function rvBurn(dt){const k=RV.sc,own=rvC(k).q;DG.bt+=dt;RV.t+=dt;if(!own.bs_){own.bs_=1;own.x=-24.4;own.v=2.2}
+  [DG.me,DG.him].forEach((q,i)=>{const roll=q.x<HOLD-.02,cook=q.H||0,mine=i===k;let g=mine&&!q.bd?1:0;if(mine&&cook>=1)q.bd=1;
+    if(mine&&roll){q.v+=clamp((g?3.1:0)-q.v,-2.2*dt,3*dt);q.w+=((900+q.v*620)/RPM-q.w)*Math.min(1,dt*6);q.wh=q.v}
+    else{if(g)q.w+=((5900+Math.sin(DG.bt*31)*130)/RPM-q.w)*Math.min(1,dt*5);else q.w=runDown(q.w,900,dt);const s=Math.max(0,q.w*RPM-2600)*.0052;q.wh=q.v+(s-(q.wh-q.v))*Math.min(1,dt*7)+(q.wh-q.v)}
+    if(mine)DG.g=roll?g*.3:g;q.b=clamp((q.b||0)+dt*(g&&!roll?1.1:-1.5),0,.95);
+    const s=q.wh-q.v,sl=mine?[inSlot(q.x),inSlot(q.x-2.51)]:[false,false];sl.forEach((v,j)=>{if(v&&!(q.sl||[])[j])sound.thud(.22)});q.sl=sl;if(sl[0]||sl[1])q.wt=1;if(s>6){if(q.wt>0)q.wt-=dt*1.5;else q.H=cook+dt*.26*s/17}
+    if(!roll){const v=mine&&s>6&&q.x<DRY?.9:0;q.v+=clamp(v-q.v,-7*dt,3.2*dt);if(v===0&&q.v<.02)q.v=0}q.x=Math.min(DRY,q.x+q.v*dt);if(q.x>=DRY)q.v=0;q.wet=sl[0]||sl[1]?q.v>.4?1:0:q.wt>0&&s>3?1:0});
+  // big soft clouds rolling back off the wheels once they are dry
+  {const c=rvC(k),s=own.wh-own.v,h=own.H||0;if(s>6&&h>.06){RV.sm=(RV.sm||0)+dt*46*clamp(h*2.2,.3,1);const r=()=>Math.random()-.5,rw=RIVC2(c).rwd;while(RV.sm>1){RV.sm--;const o=Math.random()<.5?.8:-.8,z=!rw&&Math.random()<.35?1.2:-1.4;puff(c.x+o+r()*.4,c.y+.35,c.z+z-.4,Math.sign(o)*(.4+Math.random()*1.6),.5+Math.random()*1.1,-1.2-Math.random()*1.6,.55,1.9+Math.random()*1.2,1.5+Math.random()*1.3,[.94,.94,.95],.42)}}}
+  if(own.bd&&own.wh-own.v<1.2)RV.f+=dt;if(RV.f>.7)rvNext()}
+function rvNext(){if(RV.sc===0){const q=DG.me;q.x=Math.max(q.x,HOLD);q.v=q.wh=0;q.bd=1;q.wet=0;q.sl=null;rvScene(1)}
+  else if(RV.sc===1){for(const q of [DG.me,DG.him]){q.x=Math.max(q.x,HOLD);q.x0=q.x;q.v=q.wh=q.b=q.wet=0;q.sl=null}DG.ph=0;DG.t=0;rvScene(2)}
+  else if(RV.sc===2){for(let i=0;i<4000&&(DG.me.sp.length<5||DG.him.sp.length<5);i++)step(1/60);parts.forEach(p=>p.l=0);rvScene(3)}}
+// the clock in this race is the light: reaction and time together, so whoever is first over the line has won
+function rvTick(dt){if(!RV.on)return;RV.t+=dt;const t=DG.green&&DG.ph>=2?DG.t-DG.green+AMB:0;
+  if(RV.sc===2){$('rvt').querySelectorAll('i').forEach((e,i)=>{const q=rvC(i).q,d=q.sp.length>4,x=(d?rvTot(i):Math.max(0,t)).toFixed(d?3:1);if(e.children[1].textContent!==x)e.children[1].textContent=x;e.className=d&&i===RV.w?'w':''});if(DG.me.sp.length>4&&DG.him.sp.length>4&&(RV.f+=dt)>.75)rvScene(3)}
+  if(RV.sc===3){if(!RV.end){RV.end=1;$('rvh').textContent=RV.gap?rvN(RV.w)+' wins by '+RV.gap.toFixed(3):'Dead heat';sound.beep(980,.12);sound.beep(1310,.3,.13);const c=rvC(RV.w),K=[[.9,.06,.07],[.95,.75,.10],[.10,.35,.85],[.9,.9,.9],[.12,.6,.25]];
+      for(let i=0;i<150;i++){const r=()=>Math.random()-.5;puff(c.x+r()*7,c.y+3.4+Math.random()*3,c.z+4+Math.random()*26,r()*2,-.4+Math.random()*1.6,c.vz*.72+r()*4,.035+Math.random()*.03,0,2.6+Math.random()*1.6,K[i%5],.98);parts[pi_].sh=2}}
+    if(RV.t>5.5&&$('rve').hidden){$('rve').hidden=false;$('rvs').textContent='';$('rvt').classList.add('up')}}else RV.end=0}
+// slower over the last few metres when it is close
+const rvSlow=()=>{if(RV.sc!==2||!DG||!DG.me)return 1;const a=DG.me,h=DG.him,x=Math.max(a.x,h.x),n=Math.min(a.x,h.x);return RV.gap<.6&&x>MILE-9&&n<MILE+1?.2:1};
+function rvCam(dt){const tall=innerHeight>innerWidth,P=(s,l,h)=>{const p=at(st.t,s,l);return [p.x,p.y+h,p.z]},X=i=>rvC(i).q.x-DG.c0[i],u=RV.t,ln=i=>i?LANE:-LANE;camShake=0;lens=0;let p,t,f;
+  if(RV.sc<2){const i=RV.sc,s=i?1:-1,x=X(i),a=sstep(0,7,u);const b=sstep(2.6,5.2,u);p=P(x+mix(tall?6.6:6.8,.9,b),ln(i)-s*mix(3.0,2.2,a)+s*mix(0,tall?7.0:6.6,b),mix(.6,1.15,a));t=P(x-mix(.4,.1,b),ln(i),tall?.35:.65);f=tall?mix(56,86,b):mix(44,60,b)}
+  else if(RV.sc===2){const A=X(0),B=X(1),hi=Math.max(A,B),lo=Math.min(A,B),m=(hi+lo)/2,g=hi-lo,e=DG.green?DG.t-DG.green:-9;
+    if(DG.ph===0){p=P(4.6,0,1.15);t=P(m-1,0,.5);f=tall?84:62}
+    else if(e<1.0){const k=sstep(-2.2,1,e);p=P(mix(tall?-15:-9.4,tall?-12:-7.2,k),mix(-.5,.4,k),tall?2.5:1.6);t=P(4,0,tall?.5:1.0);f=tall?64:52}
+    else if(hi>MILE-26){const L=MILE+(CAR().D.L-DG.c0[0]);p=P(L+.6,-LANE-5.2,8.2);t=P(L-(tall?1.5:2.6),0,.2);f=tall?66:48}
+    else{const c=e<4.2?0:hi<MILE*.62?1:2;
+      if(c===0){p=P(hi+5.2,-7.4,1.35);t=P(m-.8,-.6,tall?.2:.5);f=tall?92:62}
+      else if(c===1){p=P(hi+11,mix(1.6,-1.6,sstep(4.2,8.5,e)),1.5);t=P(m-1.5,0,tall?.1:.45);f=tall?78:46}
+      else{p=P(lo-14,0,tall?4.2:3.1);t=P(hi+12,0,tall?-.4:.4);f=tall?60:44}}}
+  else{const i=RV.w,c=rvC(i),a=-.5+u*.30,R=tall?6.6:5.8;p=[c.x+Math.sin(a)*R,c.y+1.25+.10*u,c.z+Math.cos(a)*R];t=[c.x,c.y+(tall?.15:.55),c.z];f=tall?58:48;if(p[0]>7.6)p[0]=7.6;if(p[0]<-7.6)p[0]=-7.6}
+  camP=p;camT=t;fov=f;camH=p[1];RV.cut=0}
+// you hear whoever is being shown
+function rvSnd(){if(!RV.on||!DG||!DG.him){sound.upd();return}const i=RV.sc===1?1:RV.sc===3?RV.w:RV.sc===2?(rvC(1).q.x>rvC(0).q.x?1:0):0;if(!i){sound.upd();return}const m=me,q=DG.me;me=rvC(1);DG.me=me.q;try{sound.upd()}finally{me=m;DG.me=q}}
+// both names over the cars
+function rvTag(VP){const E=$('rvn').children;for(let i=0;i<2;i++){const e=E[i],c=RV.on&&cars[i];let ok=c&&(RV.sc===2||RV.sc===3&&i===RV.w&&0);if(ok){const y=c.y+1.75,w=VP[3]*c.x+VP[7]*y+VP[11]*c.z+VP[15],x=(VP[0]*c.x+VP[4]*y+VP[8]*c.z+VP[12])/w,Y=(VP[1]*c.x+VP[5]*y+VP[9]*c.z+VP[13])/w;ok=w>.5&&Math.abs(x)<1.05&&Math.abs(Y)<1.05;if(ok){const n=rvN(i);if(e.textContent!==n)e.textContent=n;e.style.transform=`translate(${((x+1)/2*innerWidth).toFixed(1)}px,${((1-Y)/2*innerHeight).toFixed(1)}px) translate(-50%,-100%)`}}e.hidden=!ok}}
+$('rvo').addEventListener('click',()=>{if(!RV.on||RV.t<.35)return;if(RV.sc<3)rvNext();else if(RV.t>1)RV.t=Math.max(RV.t,5.6)});
+$('rva').addEventListener('click',()=>{const a=RV.a,b=RV.b;rvGo(a,b)});
+$('rvd').addEventListener('click',()=>{rvOff();DU.run=0;DU.tape=null;duBack()});
 /* ---------- game controllers: driving goes through readInput; this is the menus, pause, camera and the prompts. nothing here runs until a controller has been used ---------- */
 const PAD={get(){let L=[];try{L=[...(navigator.getGamepads?.()||[])].filter(p=>p&&p.connected)}catch(e){}if(L.length<2)return L[0]||null;const a=L.find(PAD.busy);if(a)PAD.ix=a.index;return L.find(p=>p.index===PAD.ix)||L[0]}, // of several, the one last touched
   busy:p=>p.buttons.some(b=>b.pressed||b.value>.3)||p.axes.slice(0,4).some(v=>Math.abs(v)>.45),ms:-1e9,bt:-1e9,on:0,eat:0,b:[],t:0,d:'',el:null,c:null,kb:null};
 {const css=`.gpad .pf{outline:4px solid #1a7bff!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important;position:relative;z-index:2}.gpad:not(.drag) .ped,.gpad:not(.drag) #pad{visibility:hidden}.gpad.drag #shift::after{content:"A";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#2f9e44;color:#fff;font:700 17px/26px Arial,sans-serif;text-align:center}
 #gph{display:none;margin:0;font-size:16px;line-height:1.45;color:#4b4d52}.gpad #gph{display:block}#pkb{position:fixed;left:50%;bottom:calc(14px + var(--b,0px));transform:translateX(-50%);z-index:12;background:#16181c;padding:10px;border-radius:8px;display:grid;grid-template-columns:repeat(10,44px);gap:5px}#pkb button{min-height:42px;border-radius:4px;background:#f6f5f1;color:#16181c;font-size:19px;font-weight:700;padding:0}#pkb .w{grid-column:span 2}#xbh{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#16181c;color:#fff;font-size:19px;padding:14px 20px;text-align:center}`;
 let st_=0;const vis=e=>{if(!e||e.hidden)return false;const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&getComputedStyle(e).visibility!=='hidden'};
-const scope=()=>PAD.kb||[$('a2s'),$('inv'),$('nick'),$('ask'),$('lob'),$('rp'),$('res'),$('pause'),$('dyn'),$('menu')].find(vis)||null;
+const scope=()=>PAD.kb||[$('a2s'),$('inv'),$('nick'),$('ask'),$('lob'),$('rve'),$('rvo'),$('rp'),$('res'),$('pause'),$('dyn'),$('menu')].find(vis)||null;
 const list=s=>[...s.querySelectorAll('button,input,a[href],[tabindex="0"],i[data-h],u[data-c]')].filter(e=>!e.disabled&&vis(e)),mid=r=>[r.left+r.width/2,r.top+r.height/2];
 const clear=()=>{if(PAD.el)PAD.el.classList.remove('pf')},view=e=>{const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight||e.closest('#dys,#sbox,#stl,#lbl,#dyk,.pan,.sheet'))e.scrollIntoView({block:'nearest',inline:'nearest'})};
 const set=(e,sc)=>{if(PAD.el!==e){clear();PAD.el=e;if(e){e.classList.add('pf');if(sc)view(e)}}else if(e)e.classList.add('pf');if(e)PAD.c=mid(e.getBoundingClientRect())};
@@ -6253,7 +6305,7 @@ function press(){const s=keep(),e=PAD.el;if(!s||!e)return;PAD.eat=1;
   if(e.matches('u[data-c]')){const m=mid(e.getBoundingClientRect());for(const t of ['pointerdown','pointerup'])e.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,clientX:m[0],clientY:m[1],pointerId:99}));return}
   e.click()}
 const click=id=>{const e=typeof id==='string'?$(id):id;if(vis(e)&&!e.disabled){PAD.eat=1;e.click();return 1}return 0};
-function back(){if(PAD.kb){shut();return}const s=scope();if(!s)return;const q={inv:'invn',nick:'nkx',ask:'askx',lob:'lox',rp:'rp',pause:'res2',dyn:'dyx'}[s.id];if(q)click(q);else if(s.id==='menu')click([...s.querySelectorAll('.bk,#dub')].find(vis));else if(s.id==='a2s')click(s.querySelector('.gi,.ok'))}
+function back(){if(PAD.kb){shut();return}const s=scope();if(!s)return;const q={inv:'invn',nick:'nkx',ask:'askx',lob:'lox',rp:'rp',rvo:'rvo',rve:'rvd',pause:'res2',dyn:'dyx'}[s.id];if(q)click(q);else if(s.id==='menu')click([...s.querySelectorAll('.bk,#dub')].find(vis));else if(s.id==='a2s')click(s.querySelector('.gi,.ok'))}
 // letters and numbers for a plate or a name, since the console's own keyboard does not always come up
 function board(inp){const k=document.createElement('div');k.id='pkb';const num=inp.inputMode==='numeric';k.innerHTML=(num?'1234567890':'1234567890QWERTYUIOPASDFGHJKLZXCVBNM').split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')+`${num?'':'<button class="w" data-k=" ">Space</button>'}<button class="w" data-k="del">Delete</button><button class="w" data-k="ok">Done</button>`;
   k.onclick=e=>{const v=e.target.dataset.k;if(!v)return;if(v==='ok'){shut();return}const m=inp.maxLength>0?inp.maxLength:99;inp.value=v==='del'?inp.value.slice(0,-1):(inp.value+v).slice(0,m);inp.dispatchEvent(new Event('input',{bubbles:true}))};document.body.append(k);PAD.kb=k;PAD.ki=inp;PAD.s=null;keep()}
