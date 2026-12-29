@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="1cf3a6084f";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="4b09514e8f";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -4417,7 +4417,9 @@ let fan_=0,stm=0,conf=0;
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 if(save.co==null)save.co=4;else if(IOS&&!save.cv&&save.co<2)save.co=4;save.cv=1;if(!(save.co>=0&&save.co<5))save.co=4;
 const VOICES=[['In-car',null],['In-car 2',null],['American','Samantha','en-US'],['Australian','Karen','en-AU'],['British','Daniel','en-GB']];
-if(IOS)setInterval(()=>{if(talking())wake()},120); // if the phone pauses the engine for the voice, start it straight back up
+// an iPhone pauses the game's sound while its own voice talks. sometimes it says the sound is running again when it is not: the clock inside it has stopped. so watch that clock, from the first word until well after the last, and restart it
+let vcT=0,vcC=-1,vcN=0;if(IOS)setInterval(()=>{const A=sound.a,t=performance.now();if(!A||document.hidden||!save.sound)return;if(phoned&&(utt||speechSynthesis.speaking))vcT=t+6000;if(t>vcT){vcC=-1;return}
+  if(A.state!=='running'){vcC=-1;vcN=0;wake();return}if(A.currentTime===vcC){if(++vcN>2){vcN=0;vcC=-1;try{A.suspend().then(()=>A.resume()).catch(()=>{})}catch(e){}}}else{vcC=A.currentTime;vcN=0}},100);
 function findVoice(name,lang){const l=speechSynthesis.getVoices(),is=v=>(v.lang||'').replace('_','-')===lang,m=l.filter(v=>is(v)&&(v.name+' '+v.voiceURI).includes(name));
   return m.find(v=>!/enhanced|premium/i.test(v.name+v.voiceURI))||m[0]||l.find(v=>is(v)&&v.default)||l.find(is)||null}
 if(save.co>1)try{speechSynthesis.getVoices()}catch(e){} // some browsers only load the list once asked
@@ -4431,7 +4433,7 @@ function speakClip(t){const A=sound.a,c=clips(t);if(!A||!c.length)return;const t
 const wake=()=>{const A=sound.a;if(A&&A.state!=='running'&&!document.hidden)try{A.resume().catch(()=>{})}catch(e){}};
 let phoned=false;const stopPhone=()=>{if(phoned)try{speechSynthesis.cancel()}catch(e){}phoned=false};
 function speak(t){if(!save.sound||!volOf('vco'))return;if(save.co<2)return speakClip(t);if(!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t);const [,name,lang]=VOICES[save.co]||VOICES[2],v=findVoice(name,lang);if(v)u.voice=v;u.lang=v?v.lang:lang;u.rate=1.1;u.volume=volOf('vco');
-    utt=u;uttEnd=performance.now()+900+t.length*95;u.onend=u.onerror=()=>{if(utt===u)utt=null;wake()};phoned=true;speechSynthesis.speak(u)}catch(e){utt=null}} // the reference is kept: Safari drops a voice nobody is holding
+    utt=u;uttEnd=performance.now()+900+t.length*95;u.onend=u.onerror=()=>{if(utt===u)utt=null;vcT=performance.now()+6000;wake();for(const d of [40,120,250])setTimeout(wake,d)};phoned=true;speechSynthesis.speak(u)}catch(e){utt=null}} // the reference is kept: Safari drops a voice nobody is holding
 function say(t){if(!save.sound)return;pend=null;const busy=talking();hush();stopPhone();utt=null;if(busy)setTimeout(()=>speak(t),90);else speak(t)}
 
 /* ---------- drawing ---------- */
