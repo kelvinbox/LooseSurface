@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="18e6a06093";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="d9cae44703";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3708,7 +3708,7 @@ function dragGrid(){
   const net=NT.live&&NT.room,tape=DU&&DU.run&&DU.tape,lv=net||DU||RG_&&lgOn()?0:clamp(save.drv??2,0,3)|0,L=DLEV[lv],mine=dragCar(dId(save.car),dragTune(CAR(),MY().setup));
   mine.x=WET;DG={ph:-1,bt:0,t:0,me:mine,him:null,green:0,rt:[null,null],foul:[0,0],lamp:0,out:0,tap:0,n:0,msg:0};
   const put=(i,lat,q)=>{const c=newCar(i),p=at(st.t,WET-c0(i),lat);q.x=WET;Object.assign(c,{x:p.x,y:p.y,z:p.z,yaw:p.yaw,idx:p.i,s:((WET-c0(i))%st.t.len+st.t.len)%st.t.len,prog:WET-c0(i),lat,base:lat,q});cars.push(c);return c};
-  DG.rmp=window.RAMP||!DU&&Math.random()<.25?1:0;const c0=i=>(i?net?net.car.C:MATE():CAR()).D.wz?.[0]??WZ[0];
+  DG.rmp=window.RAMP||!DU&&save.rmx?1:0;const c0=i=>(i?net?net.car.C:MATE():CAR()).D.wz?.[0]??WZ[0];
   DG.c0=[c0(0),c0(1)];put(0,-LANE,mine);
   if(tape){const k=duCar(),dq=duQ(DU.spec),h=dragCar(k.id,duOff(()=>dragTune(k.C,dq)));h.net={c:k.C,n:DU.n,tape};DG.him=h;put(1,LANE,h).look=mateLook({c:k.C,paint:k.p,rim:k.r,wing:k.w,plate:DU.n.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7),rally:k.s})}
   if(net){const h=dragCar(net.car.id,dragTune(net.car.C,{tyre:net.car.d?2:0}));h.net={c:net.car.C,n:net.n};DG.him=h;put(1,LANE,h).look=nLook(net)}
@@ -3802,7 +3802,7 @@ function crash(v){const f=[Math.sin(me.yaw),Math.cos(me.yaw)],q=()=>Math.random(
   for(let i=0;i<16;i++)puff(me.x+q()*4,me.y+.3,me.z+f[1]*2+q()*2,q()*3,.6+Math.random()*1.6,q()*3,.5,2.4,1.2+Math.random(),[.55,.50,.42],.30)}
 const dKey=()=>recKey(),KMH=v=>Math.round(v*10)/10;
 function dragEnd(){const q=DG.me;mode='done';endT=T;const ok=!DG.foul[0],b=save.best[dKey()];DG.nb=ok&&(!b||q.sp[4]<b);if(DU)DG.nb=false;else if(ok){const o=save.slip=save.slip||{};if(DG.nb){save.best[dKey()]=q.sp[4];lbAdd(st.d.id,q.sp[4],dId(save.car),st.d.night?2:0);o[dKey()]={rt:DG.rt[0],sp:q.sp,v8:q.kph8,v:q.kph}}store();if(DG.nb||!ghost){gT=q.sp[4];try{localStorage.removeItem(gKey())}catch(e){}keepGhost()}}
-  big(q.sp[4].toFixed(3),1700);sound.beep(980,.12);sound.beep(1310,.3,.13);DG.ro=1;DG.rel=0}
+  if(!DU)rmNext();big(q.sp[4].toFixed(3),1700);sound.beep(980,.12);sound.beep(1310,.3,.13);DG.ro=1;DG.rel=0}
 function dragResults(){if(mode!=='done'||RP.on)return;if(rpWant(dragResults))return;wstEnd();DG.shown=1;big('');show('res');const q=DG.me,h=DG.him,F=DG.foul,n3=v=>v==null?'':v.toFixed(3),rr=i=>F[i]?(DG.rt[i]>0?n3(DG.rt[i])+' red':'Red'):n3(DG.rt[i]),done=q.sp.length>4,hd=h&&h.sp.length>4,name=h&&h.net?h.net.n:MATE().name;DG.had=hd;
   const mt=done?DG.rt[0]+q.sp[4]:99,ht=hd?DG.rt[1]+h.sp[4]:99,win=h?F[0]&&!F[1]?false:F[1]&&!F[0]?true:mt<ht:null,gap=Math.abs(mt-ht);
   $('rh').textContent=!done?EN.b?enNm()+(hd&&!F[1]?'. '+name+' wins':''):EN.bb?hd&&!F[1]?'CVT belt broken. '+name+' wins':'CVT belt broken':'No time':F[0]?'Disqualified':h&&h.net&&!hd&&!F[1]?h.net.gone?'You win. '+name+' left':h.out?'You win. '+name+' didn’t finish':'You’re home first':h?(F[1]?name+' disqualified. You win':(win?'You win':'Beaten')+(hd&&done?' by '+gap.toFixed(3):'')):q.sp[4].toFixed(3)+' s';
@@ -5699,6 +5699,10 @@ function spTag(VP){const e=$('bub'),on=SPX.on&&DG&&DG.sp_>5.4&&document.body.dat
 const spOff=()=>{SPX.on=0;document.body.classList.remove('spc');const e=$('bub');if(e)e.hidden=true};
 function spGo(v){DG.sp_=0;DG.sv=v;DG.so={x:me.x,y:me.y,z:me.z};DG.hv=v;document.body.classList.add('spc');sound.hiss(1.9);sound.thud(1.2);sound.doom&&setTimeout(()=>sound.thud(.8),160);big('')}
 addEventListener('pointerdown',()=>{if(DG&&DG.sp_>3.2&&!DG.fin)DG.fin=DG.t});
+
+// decided once a run has been finished, for the next one: about one in three, never two in a row, never more than three without
+function rmNext(){const was=save.rmx,n=was?0:(save.rmp|0)+1;save.rmp=n;save.rmx=!was&&(n>=3||Math.random()<.3)?1:0;store()}
+if(save.rmx==null)save.rmx=1;
 /* ---------- the people on the start line: one skin over a skeleton, feet that plant, hands on springs ---------- */
 const CRN=31,crJ=(()=>{const J=[[0,.95,0],[0,1.05,0],[0,1.20,0],[0,1.48,-.01],[0,1.57,0]];for(const s of [1,-1])J.push([s*.185,1.42,-.005],[s*.185,1.135,-.005],[s*.185,.98,-.005],[s*.185,.88,-.005],[s*.185,.79,.025],[s*.185,.75,.025],[s*.185,.79,-.015],[s*.185,.75,-.015],[s*.182,.855,.028],[s*.092,.93,0],[s*.092,.505,0],[s*.092,.09,-.01]);J.push([.04,1.42,0],[-.04,1.42,0]);return J})();
 // who they are: height, shoulders, belly, and what they turned up in
