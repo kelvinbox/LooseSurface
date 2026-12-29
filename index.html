@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="79fdc0dbf0";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="52370777b1";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -4611,7 +4611,7 @@ function steerTo(x){let v=clamp((x-touch.sx)/62,-1,1);v=Math.sign(v)*Math.pow(Ma
 hudE.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;if(touch.sid===e.pointerId)steerTo(e.clientX);else if(p.fix){const k=hitPed(e.clientX,e.clientY);if(k!==p.ped){p.ped=k;pedals()}}});
 const lift=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(touch.sid===e.pointerId){touch.sid=null;touch.steer=0;knob.style.transform=''}pedals()};
 hudE.addEventListener('pointerup',lift);hudE.addEventListener('pointercancel',lift);hudE.addEventListener('lostpointercapture',lift);
-for(const t of ['touchstart','touchmove','touchend','gesturestart','dblclick','contextmenu'])document.addEventListener(t,e=>{if(document.body.dataset.v==='hud'&&!(e.target.closest&&e.target.closest('button.sys')))e.preventDefault()},{passive:false});
+for(const t of ['touchstart','touchmove','touchend','gesturestart','dblclick','contextmenu'])document.addEventListener(t,e=>{if(document.body.dataset.v==='hud'&&!(e.target.closest&&e.target.closest('button.sys,#rvo,#rve')))e.preventDefault()},{passive:false});
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=1;if(/Arrow|Space/.test(e.code)&&document.body.dataset.v==='hud')e.preventDefault();if(e.code==='KeyC')nextCam();if((e.code==='Escape'||e.code==='KeyP')&&mode!=='menu')pause(!paused)});
 addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 function readInput(){
@@ -4628,7 +4628,7 @@ for(const n of ['click','touchend'])document.addEventListener(n,()=>setTimeout(f
 for(const n of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{if(fsEl())fsWas=true;else if(fsWas){fsWas=false;if(innerWidth>innerHeight)fsNo=true}}); // left by choice: don't force it back
 addEventListener('resize',()=>{if(fsEl()&&innerWidth<innerHeight){fsWas=false;try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}});
 function pause(v){if(mode==='done'&&DG&&DG.ro&&!DG.shown){dragResults();return}if(mode==='menu'||mode==='done'||mode==='podium')return;paused=v&&!NT.live;$('re').hidden=!!NT.live||!!DU&&DU.run>0;show(v?'pause':'hud');ptr.clear();touch.sid=null;touch.steer=0;knob.style.transform='';pedals();if(v){hush();stopPhone()}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='race'||mode==='count')pause(true);sound.a&&sound.a.suspend()}else sound.a&&sound.a.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if((mode==='race'||mode==='count')&&!RV.on)pause(true);sound.a&&sound.a.suspend()}else sound.a&&sound.a.resume()});
 
 /* ---------- menu ---------- */
 const shell=()=>{const w=MY().setup.wing,k=save.car+w;return bodies[k]||(bodies[k]=carBody(CAR().D,true,w))}; // one body per wing setting
@@ -6259,6 +6259,7 @@ function rvNext(){if(RV.sc===0){const q=DG.me;q.x=Math.max(q.x,HOLD);q.v=q.wh=0;
 // the clock in this race is the light: reaction and time together, so whoever is first over the line has won
 function rvTick(dt){if(!RV.on)return;RV.t+=dt;const t=DG.green&&DG.ph>=2?DG.t-DG.green+AMB:0;
   if(RV.sc===2){$('rvt').querySelectorAll('i').forEach((e,i)=>{const q=rvC(i).q,d=q.sp.length>4,x=(d?rvTot(i):Math.max(0,t)).toFixed(d?3:1);if(e.children[1].textContent!==x)e.children[1].textContent=x;e.className=d&&i===RV.w?'w':''});if(DG.me.sp.length>4&&DG.him.sp.length>4&&(RV.f+=dt)>.75)rvScene(3)}
+  if(RV.sc===3)for(const c of cars.slice(0,2)){const q=c.q,v=q.v2=Math.max(0,(q.v2??q.v)-7.5*dt);if(q.v>v){q.bk=v>.1?1:0;q.v=q.wh=v}} // both pull up and stop there
   if(RV.sc===3){if(!RV.end){RV.end=1;$('rvh').textContent=RV.gap?rvN(RV.w)+' wins by '+RV.gap.toFixed(3):'Dead heat';sound.beep(980,.12);sound.beep(1310,.3,.13);const c=rvC(RV.w),K=[[.9,.06,.07],[.95,.75,.10],[.10,.35,.85],[.9,.9,.9],[.12,.6,.25]];
       for(let i=0;i<150;i++){const r=()=>Math.random()-.5;puff(c.x+r()*7,c.y+3.4+Math.random()*3,c.z+4+Math.random()*26,r()*2,-.4+Math.random()*1.6,c.vz*.72+r()*4,.035+Math.random()*.03,0,2.6+Math.random()*1.6,K[i%5],.98);parts[pi_].sh=2}}
     if(RV.t>5.5&&$('rve').hidden){$('rve').hidden=false;$('rvs').textContent='';$('rvt').classList.add('up')}}else RV.end=0}
@@ -6274,7 +6275,7 @@ function rvCam(dt){const tall=innerHeight>innerWidth,P=(s,l,h)=>{const p=at(st.t
       if(c===0){p=P(hi+5.2,-7.4,1.35);t=P(m-.8,-.6,tall?.2:.5);f=tall?92:62}
       else if(c===1){p=P(hi+11,mix(1.6,-1.6,sstep(4.2,8.5,e)),1.5);t=P(m-1.5,0,tall?.1:.45);f=tall?78:46}
       else{p=P(lo-14,0,tall?4.2:3.1);t=P(hi+12,0,tall?-.4:.4);f=tall?60:44}}}
-  else{const i=RV.w,c=rvC(i),a=-.5+u*.30,R=tall?6.6:5.8;p=[c.x+Math.sin(a)*R,c.y+1.25+.10*u,c.z+Math.cos(a)*R];t=[c.x,c.y+(tall?.15:.55),c.z];f=tall?58:48;if(p[0]>7.6)p[0]=7.6;if(p[0]<-7.6)p[0]=-7.6}
+  else{const i=RV.w,c=rvC(i),a=(i?1:-1)*(.25-.75*Math.cos(u*.25)),R=tall?6.6:5.8;p=[c.x+Math.sin(a)*R,c.y+1.5-.25*Math.cos(u*.2),c.z+Math.cos(a)*R];t=[c.x,c.y+(tall?.15:.55),c.z];f=tall?58:48;if(p[0]>7.6)p[0]=7.6;if(p[0]<-7.6)p[0]=-7.6}
   camP=p;camT=t;fov=f;camH=p[1];RV.cut=0}
 // you hear whoever is being shown
 function rvSnd(){if(!RV.on||!DG||!DG.him){sound.upd();return}const i=RV.sc===1?1:RV.sc===3?RV.w:RV.sc===2?(rvC(1).q.x>rvC(0).q.x?1:0):0;if(!i){sound.upd();return}const m=me,q=DG.me;me=rvC(1);DG.me=me.q;try{sound.upd()}finally{me=m;DG.me=q}}
