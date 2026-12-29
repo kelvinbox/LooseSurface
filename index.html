@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="7858c897fc";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="1cf3a6084f";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3387,6 +3387,11 @@ const ENJ=[{id:'EJ207',t:'2.0 twin cam turbo, 280 PS as it left the factory. The
  {id:'EJ22G',t:'2.2 closed-deck block, turbo: a stronger bottom end, but still an EJ head gasket',T:372,lim:7900,best:7400,win:[4300,5400],sw:[7100,7800],lc:4900,psi:[14,8,44,24,29],sp:1.35,ds:2.15,wh:.75,c:[[8400,.50],[7900,.70],[7300,.80],[6500,.88],[5400,.96],[3700,1],[3000,.88],[2300,.58],[1000,.38]]},
  {id:'EJ257',t:'2.5 turbo: big torque low down, not so keen on revs, and hard on head gaskets',T:407,lim:7000,best:6500,win:[3600,4700],sw:[6200,6900],lc:4400,psi:[14,8,34,19,21],sp:1.6,ds:2.5,wh:.7,c:[[7500,.50],[7000,.70],[6300,.84],[5600,.93],[4000,1],[3000,.97],[2400,.74],[1800,.52],[1000,.40]]}];
 // EL: the engines a car can have. own_: each of those is written out in full
+// the same fours done properly: deck closed in solid, big head studs, a sealing ring for each bore, forged rods and pistons, and the heads opened up. on the end of the list, because builds are saved by their place in it
+const bltJ=(id,n,t,o)=>{const e=ENJ.find(x=>x.id===id),r=v=>v+o.r;return {...e,...o,id:n,t,pt:1,fw:2,Tl:560,tl:.8,hold:[5000,1200,2200],mu:1.24,st:.90,fs:1.44,fall:1.5,lim:r(e.lim),best:r(e.best),sw:e.sw.map(r),win:e.win,c:e.c.map(([v,k])=>[v>5000?v+o.r:v,k])}};
+ENJ.push(bltJ('EJ207','EJ20 built','2.0 closed deck, forged, big head studs. Holds serious boost, but it still has a limit',{r:500,lc:6400,T:340,ds:2.05,psi:[18,10,56,36,31.5]}),
+ bltJ('EJ22G','EJ22 built','2.2 closed deck, forged, big head studs. The strongest one here',{r:400,lc:6200,T:378,ds:2.2,psi:[18,10,56,36,31]}),
+ bltJ('EJ257','EJ25 built','2.5 closed deck, forged, big head studs. More torque, and it still likes fewer revs',{r:400,lc:5700,T:412,ds:2.5,psi:[17,10,46,31,26]}));
 const EL=c=>c.el||(c.rb?ENG:E4G),own_=c=>!!(c.rb||c.el);
 // is it a straight six that is in there? it decides the sound, and how many injectors there are
 const six_=(c,q=MY().setup)=>!!c.rb||!!c.el&&/^RB/.test(engOf(c,q).id);
@@ -3396,7 +3401,7 @@ const CAMS=[{id:'Standard',t:'Smooth and strong from low revs',a:0,b:0},{id:'264
  {id:'272°',t:'Fast road and rally. Pulls harder up top and revs further',a:.055,b:.11},{id:'280°',t:'Race cams. Lumpy idle, lazy low down, screams up top',a:.09,b:.20},{id:'290°',t:'Drag cams. Hardly idles, nothing low down, all of it at the top',a:.12,b:.31}];
 const camOf=(q,big)=>CAMS[q&&q.cam!=null?q.cam:big?KB.cam:0]||CAMS[0];
 // compression, as built: the ratio each engine left the factory with, or was put together with
-const CRE={RB20E:9.5,RB20DE:10,RB20DET:8.5,RB25DE:10,RB25DET:9,RB26DETT:8.5,RB28:8.6,RB30E:9,RB30ET:8.3,RB30DETT:8.5,SR20DET:8.5,SR20DE:10,SR22DET:8.8,EJ207:8,EJ20:10,EJ22G:8,EJ257:8.2,PR25:12,'PR25 turbo':9.5};
+const CRE={RB20E:9.5,RB20DE:10,RB20DET:8.5,RB25DE:10,RB25DET:9,RB26DETT:8.5,RB28:8.6,RB30E:9,RB30ET:8.3,RB30DETT:8.5,SR20DET:8.5,SR20DE:10,SR22DET:8.8,EJ207:8,EJ20:10,EJ22G:8,EJ257:8.2,PR25:12,'PR25 turbo':9.5,'EJ20 built':8,'EJ22 built':8,'EJ25 built':8.2};
 const crDef=(c,q,big)=>big?9:own_(c)?CRE[engOf(c,q).id]:c.id==='evo65'?8.8:8.5;
 const crs=(c,q,big)=>{const d=crDef(c,q,big),L=[];for(let v=8;v<=(own_(c)&&!engOf(c,q).psi?c.el?13:12:11);v+=.5)L.push(v);if(!L.includes(d))L.push(d);return L.sort((a,b)=>a-b)};
 const crOf=(c,q,big)=>q&&q.cr?clamp(q.cr/10,8,c.el?13:12):crDef(c,q,big);
@@ -3406,7 +3411,7 @@ const FU=[{id:'98',t:'Pump gas. Fine at sensible boost, unhappy when leaned on',
 const fuB=(c,big)=>big||c.id==='evo1'?1:0,fuI=(q,c,big)=>q&&q.fuel!=null&&FU[q.fuel]?q.fuel:fuB(c,big);
 // leaned on hard, pump gas has to have its timing pulled
 const fuK=(q,c,big,psi)=>{const i=fuI(q,c,big);return FU[i].k/FU[fuB(c,big)].k*(i?1:1-.006*Math.max(0,psi-18))};
-const fuW=(q,c,big)=>{const i=fuI(q,c,big);return i?FU[i].w-FU[fuB(c,big)].w:fuB(c,big)?big?-15:-9:0};
+const fuW=(q,c,big)=>{const i=fuI(q,c,big);return i?(FU[i].w-FU[fuB(c,big)].w)*(!big&&engOf(c,q,big).fw||1):fuB(c,big)?big?-15:-9:0};
 const P0=(c,q,big)=>{const e=engOf(c,q,big),P=big?BIGPSI:own_(c)?e.psi||null:c.psi;const x=(e.dp||0)-(big?E4G[KB.eng].dp:0)-3.2*(crOf(c,q,big)-crDef(c,q,big))+fuW(q,c,big);return P&&x?[...P.slice(0,4),P[4]+x]:P};
 // a chosen turbo can be asked for a good bit more pressure than its map goes to, at its own risk
 const psiSp_=(c,q,big)=>{const P=P0(c,q,big),t=tbOf(c,q,big);return t?[P[0],P[1],Math.min(P[2],Math.floor((t.su[t.su.length-1][0]*1.25-1)*14.7)),P[3],P[4]*(big?.94:1)]:P};
@@ -3458,7 +3463,7 @@ function enStep(dt,gas,b){
     if(EN.h>EN.tol)enBlow()}
   else EN.h=Math.max(0,EN.h-dt*.015)}
 // the flat fours have a head gasket that gives up well before the rest of the engine does. pressure lifts the head, knock hammers it, heat warps it, and none of that heals
-const GKT={EJ207:4.4,EJ22G:5,EJ257:4,EJ20:0};
+const GKT={EJ207:4.4,EJ22G:5,EJ257:4,EJ20:0,'EJ20 built':-4.6,'EJ22 built':-4.6,'EJ25 built':-3.6};
 const gkMax=(c,q,big)=>{const e=engOf(c,q,big);if(GKT[e.id]==null)return 0;const P=psiSpec(c,q,big);return P?P[4]-GKT[e.id]-.6*fuW(q,c,big):99};
 function gkWear(fel,kn,dt){if(!EN.gm)return 0;const x=fel-EN.gm+EN.gq,p=x>0?.03+.045*x:0,k=kn>.35?.05*Math.pow(kn,1.4):0,h=EN.tm>960?(EN.tm-960)*.0016:0;EN.gz[0]+=p*dt;EN.gz[1]+=k*dt;EN.gz[2]+=h*dt;EN.cz.g+=(p+k+h)*dt;return EN.cz.g>EN.gt}
 const enG=()=>EN.b&&EN.wy==='g',enNm=()=>enG()?'Head gasket gone':'Engine blown';
@@ -3503,16 +3508,16 @@ const TBO=[0,1,2,3,4,5,9,6,7,8,10,11],tbI=(q,big)=>big?q&&q.tb||KB.tb:q&&q.tb|0;
 const tbOf=(c,q,big)=>{const i=tbI(q,big);return i&&TB[i]&&P0(c,q,big)?TB[i]:null};
 // table lookup for tables that go up
 const upT=(t,x)=>{if(x<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(x<t[i][0]){const a=t[i-1],b=t[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return t[t.length-1][1]};
-const LITRE={RB20DET:2,RB25DET:2.5,RB26DETT:2.57,RB28:2.77,RB30ET:2.96,RB30DETT:2.96,SR20DET:2,SR20DE:2,SR22DET:2.2,EJ207:1.99,EJ20:1.99,EJ22G:2.21,EJ257:2.46,PR25:2.49,'PR25 turbo':2.49,'2.0':2,'2.1':2.12,'2.4':2.35,'2.3':2.3};
+const LITRE={RB20DET:2,RB25DET:2.5,RB26DETT:2.57,RB28:2.77,RB30ET:2.96,RB30DETT:2.96,SR20DET:2,SR20DE:2,SR22DET:2.2,EJ207:1.99,EJ20:1.99,EJ22G:2.21,EJ257:2.46,PR25:2.49,'PR25 turbo':2.49,'EJ20 built':1.99,'EJ22 built':2.21,'EJ25 built':2.46,'2.0':2,'2.1':2.12,'2.4':2.35,'2.3':2.3};
 // how well the engine breathes over its own rev range, with no turbo in the way
 const VE=[[0,.5],[.13,.58],[.27,.76],[.40,.90],[.53,.97],[.67,1],[.80,.99],[.90,.955],[1,.89],[1.08,.74],[1.2,.5]];
 const effAt=(t,pr,w)=>{const a=upT(t.su,pr),b=upT(t.ch,pr),x=(w-a)/Math.max(b-a,1);return clamp(t.pk-.17*Math.pow((x-.55)/.5,2),.5,t.pk)};
 // how dense the air is after the intercooler, beside air that was never compressed. it takes out three quarters of the heat
 const dens=(pr,e)=>1/(1+.25*(Math.pow(pr,.283)-1)/e*1.02);
 // crank horsepower from each lb/min of air, and how well the head flows: a street engine, one built to race, and the 736 hp drag tune on C16
-const FUEL=(e,c,big)=>big?[12.055,1.06]:e.id==='RB30DETT'||c.id==='evo1'?[10.7,1.07]:[10.1,1];
+const FUEL=(e,c,big)=>big?[12.055,1.06]:e.id==='RB30DETT'||e.pt||c.id==='evo1'?[10.7,1.07]:[10.1,1];
 // what each engine's own turbo can feed it before it is flat out, in hp at the wheels
-const CAP={RB20DET:235,RB25DET:330,RB26DETT:460,RB28:500,RB30ET:265,RB30DETT:760,'PR25 turbo':315,SR20DET:250,SR22DET:300,EJ207:320,EJ22G:350,EJ257:345,evo65:330,evo3:295,evo1:510,big:940};
+const CAP={RB20DET:235,RB25DET:330,RB26DETT:460,RB28:500,RB30ET:265,RB30DETT:760,'PR25 turbo':315,SR20DET:250,SR22DET:300,EJ207:320,EJ22G:350,EJ257:345,'EJ20 built':350,'EJ22 built':380,'EJ25 built':375,evo65:330,evo3:295,evo1:510,big:940};
 const capF=(c,q,big)=>{const e=engOf(c,q),h=big?736:own_(c)?crankHp(specE(c,q,false)):c.id==='evo1'?402:crankHp(DSPEC[c.id]);return (CAP[big?'big':own_(c)?e.id:c.id]||h*1.3)/h};
 // the whole rev range on one turbo at one boost setting: b is the share of the asked-for boost that turns up, T the torque were it all there
 function tbRun(S,e,t,psi,big,c,q){
@@ -4824,7 +4829,7 @@ const mpCopy=A=>JSON.parse(JSON.stringify(A)),dyB=()=>CAR().id==='evo65'&&DR()&&
 // everything a car needs to run on a map
 // how much spraying water, and methanol, does on each fuel. pump gas has nothing else cooling the charge. a methanol engine is already drenched, so more of it does nothing and the water only a little
 // injectors, by what one flows in cc a minute. 0 is whatever the engine came with. IJS: those, by engine or car
-const INJ=[0,850,1200,1650,2200,3200,4400],IJS={RB20E:190,RB20DE:270,RB20DET:270,RB25DE:270,RB25DET:370,RB26DETT:440,RB28:550,RB30E:270,RB30ET:270,RB30DETT:850,SR20DET:370,SR20DE:260,SR22DET:550,EJ207:510,EJ20:260,EJ22G:550,EJ257:560,PR25:330,'PR25 turbo':650,evo65:560,evo3:510,evo1:1000};
+const INJ=[0,850,1200,1650,2200,3200,4400],IJS={RB20E:190,RB20DE:270,RB20DET:270,RB25DE:270,RB25DET:370,RB26DETT:440,RB28:550,RB30E:270,RB30ET:270,RB30DETT:850,SR20DET:370,SR20DE:260,SR22DET:550,EJ207:510,EJ20:260,EJ22G:550,EJ257:560,PR25:330,'PR25 turbo':650,'EJ20 built':850,'EJ22 built':850,'EJ25 built':850,evo65:560,evo3:510,evo1:1000};
 const ijStd=(c,q,big)=>big?1600:own_(c)?IJS[engOf(c,q,big).id]:IJS[c.id],ijI=q=>q&&INJ[q.inj]?q.inj:0,ijCC=(c,q,big)=>INJ[ijI(q)]||ijStd(c,q,big),ijCy=(c,q)=>six_(c,q)?6:4,ijL=(c,q,big)=>INJ.map((_,i)=>i).filter(i=>!i||INJ[i]>ijStd(c,q,big)*1.15);
 const WMK=[[1,1],[.7,.7],[.45,.35],[.25,0]];
 function mpArm(c,q,big,A=mpGet(c,q,big)){if(!A)return null;const P=psiSpec(c,q,big),S=specOf(c,q,big);
@@ -5953,7 +5958,7 @@ if(!save.bld||typeof save.bld!=='object')save.bld={};
 const lbB=car=>{const c=CAR(),q=MY().setup,big=car!==c.id;return {e:EL(c).indexOf(engOf(c,q,big)),t:P0(c,q,big)?tbI(q,big):-1}};
 // the Evo engines go by their size in the game. these are the blocks they are built on
 const EVC={'2.0':['4G63','2.0 litre'],'2.1':['4G64','2.1 litre, destroked'],'2.3':['4G63','2.3 litre, stroked'],'2.4':['4G64','2.4 litre, stroked']},
-  LTX={RB20E:'2.0',RB20DE:'2.0',RB20DET:'2.0',RB25DE:'2.5',RB25DET:'2.5',RB26DETT:'2.6',RB30E:'3.0',RB30ET:'3.0',RB28:'2.8',RB30DETT:'3.0',SR20DET:'2.0',SR20DE:'2.0',SR22DET:'2.2',EJ207:'2.0',EJ20:'2.0',EJ22G:'2.2',EJ257:'2.5',PR25:'2.5','PR25 turbo':'2.5'};
+  LTX={RB20E:'2.0',RB20DE:'2.0',RB20DET:'2.0',RB25DE:'2.5',RB25DET:'2.5',RB26DETT:'2.6',RB30E:'3.0',RB30ET:'3.0',RB28:'2.8',RB30DETT:'3.0',SR20DET:'2.0',SR20DE:'2.0',SR22DET:'2.2',EJ207:'2.0',EJ20:'2.0',EJ22G:'2.2',EJ257:'2.5',PR25:'2.5','PR25 turbo':'2.5','EJ20 built':'2.0','EJ22 built':'2.2','EJ25 built':'2.5'};
 const lbBT=x=>{const c=CARS.find(c=>c.id===x.c||c.id+'x'===x.c),b=x.b;if(!c||!b||typeof b!=='object')return null;const e=EL(c)[b.e];if(!e)return null;const v=EVC[e.id],na=b.t<0||!P0(c,{eng:b.e},x.c!==c.id),t=TB[b.t];
   return [['Engine',v?v[0]:e.id.replace(' turbo','')],['Capacity',v?v[1]:LTX[e.id]+' litre'+(e.id==='SR22DET'?', stroked':'')],['Turbo',na?'None':b.t>0&&t?t.id:/TT$/.test(e.id)?'Standard twins':'Standard']]};
 // a time worth sending waits here until there is signal
