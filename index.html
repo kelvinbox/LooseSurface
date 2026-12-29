@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="70eb50b393";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="a86bf6b42d";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -68,7 +68,7 @@ label{display:flex;align-items:center;gap:8px}
 <div class="sp" id="s2"><div class="row wrap"><div class="sw" id="paints" role="group" aria-label="Paint"></div><div class="sw" id="rims" role="group" aria-label="Wheels"></div></div>
 <div class="row"><label for="plate">Plate <input id="plate" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="tg" id="ten">Ten-spoke</button><button class="tg" id="trim">Stickers</button></div></div>
 <div class="sp" id="s3" hidden><p id="hint" aria-live="polite"></p><div id="sbox"><div class="seg five" id="pre" role="group" aria-label="Ready-made setups"></div><div class="sr ty"><b>Tyres</b><div class="seg four" id="tyr" role="group" aria-label="Tyres"></div></div><div id="bst"></div><div id="sets"></div></div></div></div>
-<div class="tp" id="t3"><div class="hb"><button class="bk" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><b>Settings</b></div><div id="stl"><h3>Controls</h3><button class="ln" id="auto">Auto gas</button><button class="ln" id="flip">Swap sides</button><h3>Sound</h3><button class="ln" id="snd">Sound</button><div class="vl"><label for="vfx">Effects volume</label><input type="range" id="vfx" min="0" max="100" step="5"><output></output></div><div class="vl"><label for="vco">Voice volume</label><input type="range" id="vco" min="0" max="100" step="5"><output></output></div><button class="ln" id="vc">Voice<span></span></button><h3>Racing</h3><button class="ln" id="dmg">Damage</button><button class="ln" id="gst">Ghost car</button><button class="ln" id="kil">Road kill</button><h3>Graphics</h3><button class="ln" id="gfx">Best graphics</button><div class="tgs"></div><claude-share></claude-share><details id="abt"><summary>Map and voice credits</summary><p id="cr">Gold Rush, Pikes Peak, Ruapuna, Dunedin, Levels and Teretonga layouts: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Hills: LINZ and USGS height data. In-car voices: Flite, Carnegie Mellon University.</p></details><p id="ver"></p></div></div>
+<div class="tp" id="t3"><div class="hb"><button class="bk" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><b>Settings</b></div><div id="stl"><h3>Controls</h3><button class="ln" id="auto">Auto gas</button><button class="ln" id="flip">Swap sides</button><h3>Sound</h3><button class="ln" id="snd">Sound</button><div class="vl"><label for="vfx">Effects volume</label><input type="range" id="vfx" min="0" max="100" step="5"><output></output></div><div class="vl"><label for="vco">Voice volume</label><input type="range" id="vco" min="0" max="100" step="5"><output></output></div><button class="ln" id="vc">Voice<span></span></button><h3>Racing</h3><button class="ln" id="dmg">Damage</button><button class="ln" id="dmd">Damage affects driving</button><button class="ln" id="gst">Ghost car</button><button class="ln" id="kil">Road kill</button><h3>Graphics</h3><button class="ln" id="gfx">Best graphics</button><div class="tgs"></div><claude-share></claude-share><details id="abt"><summary>Map and voice credits</summary><p id="cr">Gold Rush, Pikes Peak, Ruapuna, Dunedin, Levels and Teretonga layouts: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Hills: LINZ and USGS height data. In-car voices: Flite, Carnegie Mellon University.</p></details><p id="ver"></p></div></div>
 <div class="tp" id="t4"><div class="hb"><button class="bk" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><b>Leaderboard</b></div><div id="lbh"><button class="tg" id="lbp" aria-label="Previous stage">&#8249;</button><b id="lbn" aria-live="polite"></b><button class="tg" id="lbx" aria-label="Next stage">&#8250;</button></div><div id="lbl"></div><div class="row"><span id="lbu"></span><button class="tg" id="lbj">Add your name</button></div></div>
 <button class="go" id="go">Start race</button></div></section>
 <section id="dyn" hidden><div id="dyt"><button class="ic" id="dyx" aria-label="Back to the garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><p id="dyh" aria-live="polite"><b></b><span></span></p></div>
@@ -4081,10 +4081,10 @@ if(save.dup&&typeof save.dup==='object'){Object.assign(save,save.dup);delete sav
 if(typeof save.car==='number')save.car=(CARS[save.car]||CARS[0]).id;if(!CARS.some(c=>c.id===save.car))save.car=CARS[0].id;
 if(!save.garage||typeof save.garage!=='object'){const A=(v,i,d)=>Array.isArray(v)?v[i]:i?undefined:d;save.garage={};CARS.slice(0,2).forEach((c,i)=>save.garage[c.id]={paint:A(save.paints,i,save.paint),rim:A(save.rims,i,save.rim),plate:A(save.plates,i,save.plate)});for(const k of['paints','rims','plates','paint','rim','plate'])delete save[k]}
 for(const c of CARS){const g=save.garage[c.id]=save.garage[c.id]||{};g.paint|=0;g.rim|=0;if(!c.rims[g.rim])g.rim=0;if(typeof g.plate!=='string')g.plate=c.plate;g.setup=cleanSetup(g.setup)}
-if(!save.won||typeof save.won!=='object')save.won={};if(![0,1,2,3,4].includes(save.mode))save.mode=0;if(![0,1,2,3].includes(save.sky))save.sky=0;if(![0,1,2].includes(save.diff))save.diff=1;
+if(!save.won||typeof save.won!=='object')save.won={};if(![0,1,2,3,4].includes(save.mode))save.mode=0;if(![0,1,2,3].includes(save.sky))save.sky=0;if(![0,1,2].includes(save.diff))save.diff=1;if(save.dmd==null)save.dmd=true;
 const CUP=[[0,0],[1,1],[3,0],[4,2],[2,3]],PTS=[10,8,6,5,4,3,2,1]; // championship rounds: stage, conditions
 if(save.champ&&!(Array.isArray(save.champ.pts)&&save.champ.pts.length===8&&save.champ.round>=0&&save.champ.round<CUP.length))save.champ=null;
-const DIFF=[['Easy',.925,1.22],['Normal',1,1],['Hard',1.05,.95]],diff=()=>DIFF[save.mode===1&&save.champ?save.champ.diff:save.diff]||DIFF[1];
+const DIFF=[['Easy',.94,1.22,0],['Normal',1.04,1,.3],['Hard',1.115,.95,1]] /* name, pace, time allowed, how hard they race you */,diff=()=>DIFF[save.mode===1&&save.champ?save.champ.diff:save.diff]||DIFF[1];
 const skyName=(d,k)=>d.snow?['Day','Blizzard','Night','Storm'][k]:['Day','Rain','Night','Storm'][k];
 const recKey=()=>st.d.strip?dRec():st.d.id+CAR().rec+(st.d.sky?'@'+st.d.sky:'');
 const store=()=>{try{localStorage.setItem('loose-surface',JSON.stringify(save))}catch(e){}};
@@ -4108,6 +4108,7 @@ function resetGrid(){
 
 /* ---------- driving ---------- */
 const DRF={sl:15,lk:.95,as:.45,mx:1.15,mu:1.12,rw:1.7,am:.98,hl:.15,sp:.32,kd:4,a0:.62,ks:5}; // drift cars: more lock, steering that follows the slide, drive through the back
+const RHD={on:1,f:.25,g:.15,a:.23,k:15,d:1.2,y:1.35,yk:9}; // rally handling
 const G=17;let ASSIST=.24,PW=[.24,.16];
 const trk=c=>c.run&&st.t.alt||st.t; // the run to the start line, where a stage has one
 function ground(c,dx,dz){const p=project(trk(c),c.x+dx,c.z+dz,c.idx);return surf(st.t,p)}
@@ -4117,21 +4118,22 @@ const AX=1.17,BX=1.34,tyre=x=>Math.sin(1.5*Math.atan(7.4*x));
 function drive(c,dt,I){
   const t=trk(c),d=st.d,DK=d.drift?DRF:0;const f=[Math.sin(c.yaw),Math.cos(c.yaw)],r=[-f[1],f[0]];
   let vF=c.vx*f[0]+c.vz*f[1],vL=c.vx*r[0]+c.vz*r[1];const sp=Math.hypot(vF,vL),off=Math.abs(c.lat)>d.hw+.3;
+  if(c===me)dmgDrive(c,dt);
   c.st+=(I.steer-c.st)*Math.min(1,dt*TU.rate);
   const MP=c===me?TU.mp:null,mR=MP?c.rpm*TU.sl:0,mB=MP&&MP.P?mpB(MP,mR):1,mH=MP&&MP.A.al.on&&!EN.tb&&mode==='race'?alH(MP.A.al):0;c.boost+=((I.gas>.3&&!TU.na&&!(EN.tb&&c===me)?(TU.tb&&c===me?bcAt(TU.S,mR||c.rpm*TU.rs):1)*mB:I.gas>.3?0:mH*mB)-c.boost)*dt*(I.gas>.3?TU.sp*TU.spool:5*(1-.75*mH));
   if(MP)c.mq=mpAt(MP,mR,MP.P*c.boost,{g1:c.gear<=1,h:EN.ht,dry:EN.dry});
   const slip=sp>1.5?Math.atan2(vL,Math.max(vF,1.5)):0,ab=Math.abs(slip);
   // steering: modest lock turning in, full lock when steering into the slide
   const into=clamp(c.st*Math.sign(slip)*4,0,1)*sstep(.05,.22,ab),lock=mix(.60*TU.lock/(1+Math.max(0,vF)/(DK?DK.sl:15)),DK?DK.lk:.62,into);
-  c.delta=clamp(c.st*lock+(vF>4?clamp(slip,-1,1)*(DK?DK.as:ASSIST):0),DK?-DK.mx:-.66,DK?DK.mx:.66);
+  c.delta=clamp(c.st*lock+(vF>4?clamp(slip,-1,1)*(DK?DK.as:ASSIST):0)+(c===me?DV.p*sstep(3,12,vF)+DV.s*Math.sin(T*41)*sstep(10,25,vF):0),DK?-DK.mx:-.66,DK?DK.mx:.66);
   if(c.air<=.05){
     const mu=d.grip*TU.mu*(DK?DK.mu:1)*(off?TU.off:1)*(depth(c)>.05?.86:1),lift=!I.gas&&!I.brake&&vF>8?1:0;
-    let a=I.gas*(8.6*(TU.lo||1)+TU.boost*c.boost)*(TU.cb&&c===me?1-TU.cb*(1-sstep(.30,.68,c.rpm/7500)):1)*TU.pull*TU.pw*(c===me?(MP?c.mq.k:1)*(c.gear>1?TU.adb:TU.adl)*(CAR().cvt?cvtPw():1):1)*(1-Math.pow(clamp(vF/(53*TU.top),0,1),2.1));
+    let a=I.gas*(8.6*(TU.lo||1)+TU.boost*c.boost)*(TU.cb&&c===me?1-TU.cb*(1-sstep(.30,.68,c.rpm/7500)):1)*TU.pull*TU.pw*(c===me?(MP?c.mq.k:1)*(c.gear>1?TU.adb:TU.adl)*(CAR().cvt?cvtPw():1):1)*(1-Math.pow(clamp(vF/(53*TU.top),0,1),2.1));if(c===me&&a>0)a*=DV.w;
     if(DK)a*=1-DK.sp*sstep(.18,.60,ab); // wheels spinning: angle costs speed, so the slide settles by itself
-    if(I.brake){if(vF>.8)a-=13.5*TU.stop*I.brake*(d.snow?.8:1);else a-=5.5*I.brake*(vF>-9?1:0)}
+    if(I.brake){if(vF>.8)a-=13.5*TU.stop*(c===me?DV.b:1)*I.brake*(d.snow?.8:1);else a-=5.5*I.brake*(vF>-9?1:0)}
     if(I.hand)a-=5*Math.sign(vF)*Math.min(1,Math.abs(vF));
     const wd=depth(c);a-=vF*wd*1.25*TU.water;
-    a-=vF*(.035+TU.low)+(off?vF*.13:0)+(I.gas<.1&&!I.brake?Math.sign(vF)*Math.min(Math.abs(vF),1)*1.6:0);
+    a-=vF*(.035+TU.low+(c===me?DV.d:0))+(off?vF*.13:0)+(I.gas<.1&&!I.brake?Math.sign(vF)*Math.min(Math.abs(vF),1)*1.6:0);
     // weight transfer: noses down off the gas or on the brakes, and rolls side to side
     c.wx=mix(c.wx||0,clamp((-a*.010+lift*.045)*TU.dive,-.09,.13),Math.min(1,dt*7));
     const R=-c.yr,roll=clamp(vF*R/12,-1.2,1.2),pr=c.wy||0;c.wy=mix(pr,roll,Math.min(1,dt*TU.swing));
@@ -4139,10 +4141,15 @@ function drive(c,dt,I){
     const swing=Math.max(0,(roll-c.wy)*-Math.sign(c.wy||1));c.sw=mix(c.sw||0,swing,Math.min(1,dt*10));
     const nf=BX/(AX+BX)+c.wx,nr=1-nf;
     const rg=(1-I.gas*(DK?Math.max(CAR().rwd||1,DK.rw):CAR().rwd||1)*TU.slide*(PW[0]*(1-clamp(vF/90,0,.45))+PW[1]*sstep(.10,.34,ab)*(1-.6*into))-TU.br*I.brake)*(I.hand?.30:1)*CAR().rear*(1-clamp(c.sw*TU.flick,0,TU.flick))*(1+TU.wing*Math.min(1,vF*vF/1200))*(TU.rp||1),fg=(1-TU.bf*I.brake-TU.push*I.gas)*(TU.fp||1);
-    const v=Math.max(vF,3),sf=c.delta-Math.atan2(vL+R*AX,v),sr=-Math.atan2(vL-R*BX,v);
-    const Ff=mu*1.04*nf*fg*tyre(sf),Fr=mu*1.04*nr*rg*tyre(sr);
+    const v=Math.max(vF,3);
+    // the front tyres hold best a little short of their limit. asking for more lock than that used to throw the grip away and send the car wide, so past it the wheels are only turned as far as they can use
+    if(!DK&&RHD.on&&c===me&&!I.hand&&vF>6&&c.st*c.delta>0){const wf=Math.atan2(vL+R*AX,v),s=Math.sign(c.st),x=(c.delta-wf)*s,m=RHD.f;if(x>m)c.delta=wf+s*(m+(x-m)*RHD.g)}
+    const sf=c.delta-Math.atan2(vL+R*AX,v),sr=-Math.atan2(vL-R*BX,v);
+    const Ff=mu*1.04*nf*fg*tyre(sf)*(c===me?DV.g:1),Fr=mu*1.04*nr*rg*tyre(sr)*(c===me?DV.r:1);
     let dR=(AX*Ff*Math.cos(c.delta)-BX*Fr)/CAR().iz-R*(.55+3.4*(1-Math.abs(I.steer))*(1-sstep(.12,.36,ab))); // settles once you let the wheel go straight
-    if(DK){const q=clamp((slip-(c.psl??slip))/dt,-4,4);c.psl=slip;c.sr=mix(c.sr||0,q,Math.min(1,dt*30));dR+=(c.sr*DK.kd+Math.sign(slip)*Math.max(0,ab-DK.a0)*DK.ks)*sstep(.10,.24,ab)}const am=DK?DK.am:.58;if(ab>am)dR+=Math.sign(slip)*(ab-am)*7-R*1.1*sstep(am,am+.22,ab); // help grows as the angle gets silly
+    if(DK){const q=clamp((slip-(c.psl??slip))/dt,-4,4);c.psl=slip;c.sr=mix(c.sr||0,q,Math.min(1,dt*30));dR+=(c.sr*DK.kd+Math.sign(slip)*Math.max(0,ab-DK.a0)*DK.ks)*sstep(.10,.24,ab)}const am=DK?DK.am:.58;if(!DK&&RHD.on&&c===me&&!I.hand&&vF>9&&c.st*slip<0){const q=ab-RHD.a*(1+.5*I.brake);if(q>0)dR+=Math.sign(slip)*q*RHD.k*Math.abs(c.st)-R*RHD.d*sstep(0,.12,q)} // steering further into a slide: it hangs at an angle that still drives forward
+    if(!DK&&RHD.on&&c===me&&!I.hand&&vF>9){const m=RHD.y*mu/vF,x=Math.abs(R)-m;if(x>0)dR-=Math.sign(R)*x*RHD.yk} // and it is not flung round any faster than the tyres could ever carry it
+    if(ab>am)dR+=Math.sign(slip)*(ab-am)*7-R*1.1*sstep(am,am+.22,ab); // help grows as the angle gets silly
     let R2=R+dR*dt,L2=vL+(Ff*Math.cos(c.delta)+Fr)*dt;
     const drag=Ff*Math.sin(c.delta);vF+=(a-drag*.55)*dt;
     if(sp>8&&I.gas>.3)vF+=Math.abs(Ff+Fr)*Math.abs(Math.sin(slip))*(DK?DK.hl:TU.haul)*dt; // four driven wheels pull it through
@@ -4167,6 +4174,13 @@ function drive(c,dt,I){
   if(t.obs&&hitBlocks(t,c,f))p=project(t,c.x,c.z,p.i);
   follow(c,p,dt);if(c.run&&c.prog>14)c.run=0;
 }
+// what the damage does to the way it drives. a bent front corner pulls to its own side and gives up some grip, a bent tail lets go sooner, and a smashed nose loses power as it overheats
+const DV={p:0,g:1,r:1,w:1,b:1,d:0,s:0,ht:0};
+function dmgDrive(c,dt){const D=c.dm;Object.assign(DV,{p:0,g:1,r:1,w:1,b:1,d:0,s:0});if(!save.dmg||!save.dmd||st.d.drift||mode!=='race'&&mode!=='done'){if(mode==='count')DV.ht=0;return}
+  const k=v=>clamp((v-.18)/1.1,0,1),L=k(D.f[0]),R=k(D.f[1]),F=Math.max(L,R),S=Math.max(k(D.s[0]),k(D.s[1])),B=Math.max(k(D.r[0]),k(D.r[1]));
+  if(D.f[0]>.75||D.f[1]>.75)DV.ht=Math.min(1,DV.ht+dt*.022*F);
+  DV.p=(R-L)*.080+(k(D.s[1])-k(D.s[0]))*.014;DV.g=1-.17*F-.05*S;DV.r=1-.14*B-.05*S;DV.w=1-.14*F-.30*DV.ht;DV.b=1-.18*F;DV.d=.020*F+.004*S;DV.s=F>.45?(F-.45)*.016:0;
+  const m=F>.35&&Math.abs(R-L)>.22?R>L?1:2:0;if(m&&!c.t1){c.t1=1;big('Bent steering: pulls '+(m===1?'right':'left'),1700,'sm')}else if(DV.ht>.35&&!c.t2){c.t2=1;big('Overheating: losing power',1700,'sm')}}
 const HWD=.88,HLN=2.12;
 /* hay bales and marker boards: nothing holds them down, so the car sends them flying and they cost it speed. they are put back once you are well past */
 function looseInit(st){st.loose=[];for(const p of st.props)if((p.k==='bale'||p.k==='clip')&&p.dat){for(const b of p.bk)b.r+=22;for(let i=0;i<p.dat.length;i+=8){const h=p.dat.slice(i,i+4);st.loose.push({p,i,h,x:h[0],y:h[1],z:h[2],a:h[3],vx:0,vy:0,vz:0,vr:0,go:0,off:0,t:-9,b:p.k==='bale'})}}}
@@ -4199,12 +4213,18 @@ function follow(c,p,dt){
 }
 function rival(c,dt){
   if(c.run&&c.prog>14)c.run=0;const t=trk(c);let v=t.V[c.idx]*c.skill;const gap=c.prog-me.prog;
-  if(mode==='race'){v*=1-.09*sstep(25,160,gap)+.035*sstep(30,120,-gap)}else if(mode!=='done')v=0;if(t.open&&c.prog>0)v=Math.min(v,Math.sqrt(Math.max(0,11*(t.gap*t.ds-c.prog-14-c.i*7))));
+  const AG=diff()[3]*[1,.75,1,.6,.9,.7,.8][c.i-1];
+  if(mode==='race'){v*=1-(.09-.025*AG)*sstep(25,160,gap)+(.035+.045*AG)*sstep(30,120,-gap)}else if(mode!=='done')v=0;if(t.open&&c.prog>0)v=Math.min(v,Math.sqrt(Math.max(0,11*(t.gap*t.ds-c.prog-14-c.i*7))));
   let want=c.base-clamp(t.K[(c.idx+8)%t.N]*-90,-1,1)*st.d.hw*.35;
-  for(const o of cars)if(o!==c){let q=o.prog-c.prog;if(q>0&&q<13&&Math.abs(o.lat-c.lat)<2.3){want=o.lat+(c.lat>o.lat?2.8:-2.8);if(q<6.5&&Math.abs(o.lat-c.lat)<1.9)v=Math.min(v,Math.max(o.vF-1.2,o===me?2.5:v*.6))}}
+  for(const o of cars)if(o!==c){let q=o.prog-c.prog;if(q>0&&q<13&&Math.abs(o.lat-c.lat)<2.3){// room to pass on whichever side has it, and down the inside if there is a bend coming
+      const s0=c.lat>o.lat?1:-1,W_=st.d.hw-.9,kb=t.K[(c.idx+Math.round((6+c.vF*.5)/t.ds))%t.N],s1=AG>.4&&Math.abs(kb)>.008?Math.sign(kb):s0,fit=s=>o.lat+s*2.35>-W_&&o.lat+s*2.35<W_,s=fit(s1)?s1:-s1;want=o.lat+(AG>.4?s*2.35:s0*2.8);
+      if(q<6.5&&Math.abs(o.lat-c.lat)<1.9)v=Math.min(v,Math.max(o.vF-1.2+1.6*AG,o===me?2.5:v*.6))}}
+  // against you, the good ones race: a tow and a late lunge when close behind, cover the side you are going for when in front, and lean on you when alongside
+  if(AG>.2&&mode==='race'&&!me.air){if(gap<-2&&gap>-26)v*=1+.05*AG;else if(gap>4.5&&gap<17&&me.vF>c.vF-1)want=mix(want,clamp(me.lat,-st.d.hw+1.2,st.d.hw-1.2),.75*AG);
+    if(Math.abs(gap)<4.5&&Math.abs(me.lat-c.lat)>1.7&&Math.abs(me.lat-c.lat)<4)want=me.lat+Math.sign(c.lat-me.lat)*mix(2.3,1.72,AG)}
   const om=t.om&&!c.run?t.om[(c.idx+3)%t.N]:0;if(om)want=mix(want,t.off[(c.idx+Math.round(c.vF*.16)+1)%t.N]+c.base*.12,om);
   want=clamp(want,-st.d.hw+.9,st.d.hw-.9);
-  c.vF+=clamp(v-c.vF,-11*dt,(9*(1-c.vF/75))*dt);const dl=clamp(want-c.lat,-1,1)*Math.min(om?7:3.2,.5+c.vF*(om?.42:.15));
+  c.vF+=clamp(v-c.vF,-11*dt,((9+2*AG)*(1-c.vF/75))*dt);const dl=clamp(want-c.lat,-1,1)*Math.min(om?7:3.2,.5+c.vF*(om?.42:.15));
   const p=at(t,c.s+c.vF*dt,c.lat+dl*dt),k=t.K[p.i];c.x=p.x;c.z=p.z;
   // drift: a sprung slide angle (+ is a right-hander). Flick away before a sharp bend, throw it in, hold, then catch it
   const load=m=>{const q=t.K[(p.i+Math.round(c.vF*m/t.ds))%t.N];return clamp(q*c.vF*c.vF,-11,11)},style=[1,.8,1.2,.9,1.3,.85,1.1][c.i-1]||1;
@@ -4225,8 +4245,8 @@ function bump(){for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){c
         if(a!==me){const back=a.prog<b.prog?a:b,front=back===a?b:a;back.vF=Math.max(back.vF-9*HZ,Math.min(back.vF,front.vF-1.5),3);continue}
         const rv=(b.vx-a.vx)*nx+(b.vz-a.vz)*nz;if(rv<0){if(a===me){a.vx+=nx*rv*.55;a.vz+=nz*rv*.55;a.yr+=(nx*Math.cos(a.yaw)-nz*Math.sin(a.yaw))*-u*Math.min(.5,-rv*.05);if(-rv>2.5){a.hit=-rv;dent(-rv*.9,nx,nz)}}else a.vF=Math.max(4,a.vF+rv*.3);
           b.vF=clamp(b.vF-rv*.35*(v<0?1:-1),Math.min(b.vF,st.t.V[b.idx]*.55),60)}}}}}
-function botInput(){const c=me,t=trk(c),oi=(Math.round((c.s+4+c.vF*.42)/t.ds)%t.N+t.N)%t.N,la=t.om&&!c.run&&t.om[oi]>.4?4+c.vF*.34:6+c.vF*.42,p=at(t,c.s+la,t.om&&!c.run?t.off[(Math.round((c.s+la)/t.ds)%t.N+t.N)%t.N]*t.om[oi]:0);const sl=c.vF>8?Math.atan2(c.vx,c.vz)-c.yaw:0;let e=Math.atan2(p.x-c.x,p.z-c.z)-c.yaw+Math.atan2(Math.sin(sl),Math.cos(sl))*.45;e=Math.atan2(Math.sin(e),Math.cos(e));const V=t.V[(c.idx+3)%t.N]*(bot.pace||.96);
-  return {steer:clamp(-e*2.6-c.yr*-.22*(Math.abs(c.slip||0)>.15?1:0)+(Math.abs(c.slip||0)>.3?c.slip*1.1:0),-1,1),gas:c.vF<V?1:0,brake:c.vF>V+2.5?1:0,hand:0}}
+let botInput=function(){const c=me,t=trk(c),oi=(Math.round((c.s+4+c.vF*.42)/t.ds)%t.N+t.N)%t.N,la=t.om&&!c.run&&t.om[oi]>.4?4+c.vF*.34:6+c.vF*.42,p=at(t,c.s+la,t.om&&!c.run?t.off[(Math.round((c.s+la)/t.ds)%t.N+t.N)%t.N]*t.om[oi]:0);const sl=c.vF>8?Math.atan2(c.vx,c.vz)-c.yaw:0;let e=Math.atan2(p.x-c.x,p.z-c.z)-c.yaw+Math.atan2(Math.sin(sl),Math.cos(sl))*.45;e=Math.atan2(Math.sin(e),Math.cos(e));const V=t.V[(c.idx+3)%t.N]*(bot.pace||.96);
+  return {steer:clamp(-e*2.6-c.yr*-.22*(Math.abs(c.slip||0)>.15?1:0)+(Math.abs(c.slip||0)>.3?c.slip*1.1:0),-1,1),gas:c.vF<V?1:0,brake:c.vF>V+2.5?1:0,hand:0}};
 
 /* ---------- race rules ---------- */
 const fmt=s=>{const m=Math.floor(s/60);return m+':'+(s%60).toFixed(2).padStart(5,'0')};
@@ -4360,7 +4380,7 @@ function smash(front,side){const q=()=>Math.random()-.5,fx=Math.sin(me.yaw),fz=M
   for(let i=0;i<34;i++){puff(X+q()*.4,me.y+.62+q()*.15,Z+q()*.4,me.vx*(.6+Math.random()*.35)+q()*5,.6+Math.random()*3.2,me.vz*(.6+Math.random()*.35)+q()*5,.012+Math.random()*.022,0,.6+Math.random()*.5,C[i%C.length],.95);parts[pi_].sh=1}
   sound.glass()}
 const hang=()=>!me.dm.lost&&Math.max(...me.dm.f)>.45;
-function dmgUni(u,on,part=0){const D=me.dm;if(!on){gl.uniform4f(u.uDmg,0,0,0,0);gl.uniform4f(u.uDmS,0,0,0,0);return}const m=inCar||mode!=='menu'&&save.cam===2&&mode!=='done'?1:BC.on?3:2,f=D.f.map(v=>Math.min(v,m));gl.uniform4f(u.uDmg,f[0],f[1],D.r[0],D.c);gl.uniform4f(u.uDmS,D.s[0],D.s[1],part+Math.min(.4,(D.roof||0)*.4),D.r[1])} // from the seat the bonnet never folds up far enough to hide the road
+function dmgUni(u,on,part=0){const D=me.dm;if(!on){gl.uniform4f(u.uDmg,0,0,0,0);gl.uniform4f(u.uDmS,0,0,0,0);return}const m=inCar||mode!=='menu'&&save.cam===2&&mode!=='done'?1:BC.on?3:2,f=D.f.map(v=>Math.min(v,m));gl.uniform4f(u.uDmg,f[0],f[1],D.r[0],D.c);const sc=inCar?.36:9;gl.uniform4f(u.uDmS,Math.min(sc,D.s[0]),Math.min(sc,D.s[1]),part+(inCar?0:Math.min(.4,(D.roof||0)*.4)),D.r[1])} // nor does a stoved-in side come through the trim // from the seat the bonnet never folds up far enough to hide the road
 function results(ok){if(mode!=='done')return;if(ok&&rpWant(results,ok))return;big('');show('res');$('rt').className='';$('next').textContent='Next stage';$('again').hidden=false;$('again').textContent=ok?'Race again':'Try again';if(save.mode===1&&ok){cupResults();return}
   $('rh').textContent=save.mode===2&&ok?st.d.name:ok?(finPos===1?'You won '+st.d.name:place_(finPos)+' on '+st.d.name):EN.b?enNm():'Out of time';
   const b=save.best[recKey()];$('rt').innerHTML=(ok?`<tr><td>Total</td><td>${fmt(laps.reduce((a,c)=>a+c,0))}</td></tr>`:`<tr><td>Position</td><td>${place_(pos())}</td></tr>`)+laps.map((l,i)=>`<tr><td>Lap ${i+1}</td><td>${fmt(l)}</td></tr>`).slice(st.t.open?1:0).join('')+(b?`<tr><td>${st.t.open?'Best climb':'Best lap'}</td><td>${fmt(b)}</td></tr>`:'');
@@ -4666,7 +4686,7 @@ function menu(){
   $('stages').classList.toggle('d3',df);$('stages').classList.toggle('d2',dr);$('stages').innerHTML=dr?STRIPS.map((q,i)=>{const s=STAGES[q],b=save.best[dRec(s.id)];return `<button data-i="${i}" aria-pressed="${i===stripN()}"><b>${s.name}</b><span>${b?'Best '+b.toFixed(3):s.mm?'Waikato, sticky prep':'Christchurch'}</span></button>`}).join(''):df?DFS.map((q,i)=>{const s=STAGES[q],b=save.best[kk(s)];return `<button data-i="${i}" aria-pressed="${i===(save.dt|0)}"><b>${s.name}</b><span>${b?'Best '+pts(dPts(b)):s.note}</span></button>`}).join(''):STAGES.slice(0,STRIP).map((s,i)=>`<button data-i="${i}" aria-pressed="${i===save.stage}"><b>${s.name}</b><span>${save.best[kk(s)]?'Best '+fmt(save.best[kk(s)]):s.note}</span></button>`).join('');
   if(cup){const r=C?C.round:0,ord=C?C.pts.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]):null;$('rounds').innerHTML=CUP.map(([s,k],i)=>`<li class="${i<r?'done':i===r?'now':''}"><b>${STAGES[s].name}</b> <span>${skyName(STAGES[s],k)}</span></li>`).join('');
     $('cupn').textContent=C&&r?`You are ${place_(ord.findIndex(o=>o[1]===0)+1)} on ${C.pts[0]} points`+(ord[0][1]?`. ${NAMES[ord[0][1]-1]} leads on ${ord[0][0]}.`:`, ${C.pts[0]-ord[1][0]} ahead of ${NAMES[ord[1][1]-1]}.`):save.won.gold?save.won.purple?'Five rounds. You have both championship paints.':'Win it on Hard to unlock midnight purple.':'Win it to unlock champion gold paint.';$('cupx').hidden=!(C&&r)}
-  hub();$('dmg').setAttribute('aria-pressed',save.dmg);$('kil').setAttribute('aria-pressed',save.gore);$('gst').setAttribute('aria-pressed',save.ghost);
+  hub();$('dmg').setAttribute('aria-pressed',save.dmg);$('dmd').setAttribute('aria-pressed',!!save.dmd&&save.dmg);$('dmd').hidden=!save.dmg;$('kil').setAttribute('aria-pressed',save.gore);$('gst').setAttribute('aria-pressed',save.ghost);
   {const c=CAR(),q=$('cn').children;q[0].textContent=c.name;q[1].textContent=`${c.note}. ${CARS.indexOf(c)+1} of ${CARS.length}`;$('cb').innerHTML=['Power','Grip','Agility'].map((n,k)=>`<i style="--v:${c.bars[k]/5}">${n}</i>`).join('')}setupMenu();if(document.activeElement!==$('plate'))$('plate').value=MY().plate;
   $('paints').innerHTML=CAR().paints.map((p,i)=>owned(i)&&`<button data-i="${i}" aria-label="${p[0]}" aria-pressed="${i===MY().paint}" style="--c:${p[2]}"></button>`).filter(Boolean).join('');
   $('rims').innerHTML=CAR().rims.map((p,i)=>`<button data-i="${i}" aria-label="${p[0]} wheels" aria-pressed="${i===MY().rim}" style="--c:${p[1]}"></button>`).join('');
@@ -4707,7 +4727,7 @@ $('ask').addEventListener('submit',e=>{e.preventDefault();if($('aska').value.tri
 for(const k of ['vfx','vco']){if(!(save[k]>=0&&save[k]<=100))save[k]=100;const e=$(k),f=()=>{e.nextElementSibling.textContent=e.value+'%'};e.value=save[k];f();
   e.addEventListener('input',()=>{save[k]=+e.value;f();sound.vol()});e.addEventListener('change',()=>{store();sound.start();if(k==='vco')say('Medium left, long');else setTimeout(()=>{sound.thud(.9);sound.beep(880,.25,.1)},60)})}
 const tog=(id,k,f)=>$(id).addEventListener('click',()=>{save[k]=!save[k];store();menu();f&&f()});
-tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad&&!LV;ql=save.fast?2:0;RS=1;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{sound.vol();menu()});tog('flip','flip');
+tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad&&!LV;ql=save.fast?2:0;RS=1;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('dmd','dmd');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{sound.vol();menu()});tog('flip','flip');
 $('plate').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7);MY().plate=e.target.value;store();clearTimeout(menu.t);menu.t=setTimeout(repaint,250)});
 $('go').addEventListener('click',()=>onl&&DR()?NT.re?nRematch(NT.re):nLobby():begin());$('again').addEventListener('click',()=>nAgain());$('re').addEventListener('click',begin);$('res2').addEventListener('click',()=>pause(false));
 const home=()=>{lgOff();rvOff();spOff();wstEnd();nLeave();nOff();mode='menu';paused=false;lens=0;toRound();show('menu');tab(DU?'t5':'t0');menu();$('tune').hidden=false;if(DU)duShow()};
