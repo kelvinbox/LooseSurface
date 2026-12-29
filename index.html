@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="1f2aca4ffe";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="520c49b07a";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -175,13 +175,14 @@ const UA_=navigator.userAgent,HAND=/iPhone|iPad|iPod|Android/.test(UA_)||/Macint
 if(!HAND)try{const o=JSON.parse(localStorage.getItem('loose-surface-gfx')||'null');if(o&&(XBOX||o.x||Date.now()-o.t<6048e5))LV=o.l|0}catch(e){}if(XBOX&&!LV)LV=1;
 // can this device draw to a floating point, multisampled buffer? (0 = no, use the plain path)
 const HDRS=(()=>{if(LV)return 0;try{const g=document.createElement('canvas').getContext('webgl2');if(!g||!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float')))return 0;const s=[...(g.getInternalformatParameter(g.RENDERBUFFER,g.RGBA16F,g.SAMPLES)||[])];const n=s.includes(4)?4:s.includes(2)?2:1;g.getExtension('WEBGL_lose_context')?.loseContext();return n}catch(e){return 0}})();
-const gl=canvas.getContext('webgl2',{antialias:!HDRS,alpha:false,powerPreference:'high-performance'});
+const gl=canvas.getContext('webgl2',LV?{antialias:LV<2,alpha:false}:{antialias:!HDRS,alpha:false,powerPreference:'high-performance'});
 let GPU_='';if(gl&&!HAND)try{const e=gl.getExtension('WEBGL_debug_renderer_info');GPU_=String(gl.getParameter(e?e.UNMASKED_RENDERER_WEBGL:gl.RENDERER));if(/xbox|srakmd|arden|lockhart|scorpio|durango/i.test(GPU_)){XBOX=true;LV=LV||1}}catch(e){}
 // most points to draw: 1080p on a computer or console, less once it has shown it cannot take that
-const CAP_=()=>HAND?0:LV>1?520000:LV?1440000:2100000;
+const CAP_=()=>HAND?0:LV>2?230000:LV>1?520000:LV?1440000:2100000;
 if(gl){gl.getExtension('EXT_color_buffer_float');gl.getExtension('EXT_color_buffer_half_float')}
 const A={pos:0,nrm:1,col:2,mat:3,ip:4,is:5};
 function program(vs,fs){
+  if(LV){const c=PC_.get(vs+'\0'+fs);if(c)return c}
   const p=gl.createProgram();
   for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);
     gl.shaderSource(o,'#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n'+s);gl.compileShader(o);
@@ -495,13 +496,36 @@ const FS_F=`in float a;out vec4 o;void main(){float l=length(gl_PointCoord-.5);f
 
 let P={},noise,shTex,shFbo;const SH=LV>1?1024:2048;
 function initGL(){
-  P={g:program(VS_G,FS_G),p:program(VS_P,FS_P),c:program(VS_C,FS_C),sky:program(VS_SKY,FS_SKY),d:program(VS_D,FS_D),t:program(VS_T,FS_T),sc:program(VS_SC,FS_0),sp:program(VS_SP,FS_SP),f:program(VS_F,FS_F),w:program(VS_W,FS_W),rn:program(VS_RN,FS_RN),sea:program(VS_W,FS_SEA),pe:program(VS_PE,FS_P),pes:program(VS_PE,FS_SP)};
+  P={g:LV?P.g:program(VS_G,FS_G),p:program(VS_P,FS_P),c:program(VS_C,FS_C),sky:program(VS_SKY,FS_SKY),d:program(VS_D,FS_D),t:program(VS_T,FS_T),sc:program(VS_SC,FS_0),sp:program(VS_SP,FS_SP),f:program(VS_F,FS_F),w:program(VS_W,FS_W),rn:program(VS_RN,FS_RN),sea:program(VS_W,FS_SEA),pe:program(VS_PE,FS_P),pes:program(VS_PE,FS_SP)};
   noise=noiseTex();gravTex=gravelTex();grassTex=grassyTex();leafTex=leafSheet();initPost();
   shTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SH,SH,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
   for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   shFbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shFbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 }
+/* ---------- the careful start, for consoles: build one drawing program at a time without holding the graphics up, then bring the picture in a layer at a time. if it still falls over, the screen says which step it was on */
+let NOTE_='';const PC_=new Map(),note_=t=>{NOTE_=t;const e=$('load');if(e&&!e.hidden&&!window.HOLD)e.innerHTML='Getting the car off the trailer<br><small style="opacity:.7">'+t+'</small>'};
+const nap=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(()=>requestAnimationFrame(f));setTimeout(f,120)});
+// simpler versions of the drawing programs. the branches for one kind of road are fixed when it is built, so the others cost nothing
+const gdV=d=>d.city?'C':d.strip?'S':d.tar?'T':'';
+function leanF(fs,v){let s=fs.replace(/ s\+=texture\(uShT,vec3\(p\.xy\+vec2\(1\.6,\.5\)[^\n]*\n/,'').replace('s*.125','s*.25').replace('const float t=1./2048.','const float t=1./'+SH+'.');
+  if(v!=null)s=s.replace(/uCity>\.5/g,v==='C'?'true':'false').replace(/uStrip>\.5/g,v==='S'?'true':'false').replace(/uTar>\.5/g,v?'true':'false').replace(/mp\.b>\.02/g,v==='S'?'mp.b>.02':'false');
+  return s.replace('if(m.b>.3&&lD>.5&&abs(L.z)>1.65&&abs(L.x)>.32)','if(false)').replace('if(uDmg.w>.02&&m.r>.9','if(false&&m.r>.9').replace('if(uNmOn>.5&&uArch>0.)','if(false)')}
+const kP=(a,b)=>a+'\0'+b;
+// start it, then keep checking back until the graphics side says it is done
+async function linkA(name,vs,fs){const k=kP(vs,fs);if(PC_.has(k))return PC_.get(k);note_('Building: '+name);await nap();const H='#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n',p=gl.createProgram(),S=[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].map(([t,s])=>{const o=gl.createShader(t);gl.shaderSource(o,H+s);gl.compileShader(o);gl.attachShader(p,o);return o});gl.linkProgram(p);gl.flush();
+  const e=gl.getExtension('KHR_parallel_shader_compile'),t0=performance.now();do await nap();while(e&&!gl.isContextLost()&&!gl.getProgramParameter(p,e.COMPLETION_STATUS_KHR)&&performance.now()-t0<60000);
+  if(gl.isContextLost())await new Promise(()=>{});if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(name+': '+(gl.getProgramInfoLog(p)||S.map(o=>gl.getShaderInfoLog(o)).join(' ')||'would not build').slice(0,160));
+  const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace('[0]','')]=gl.getUniformLocation(p,a.name)}const r={p,u,name};PC_.set(k,r);return r}
+const leanG=async d=>{P.g=await linkA('the road'+(gdV(d)?' '+gdV(d):''),VS_G,leanF(FS_G,gdV(d)))};
+async function leanBuild(){const L=[['the sky',VS_SKY,FS_SKY],['shadows',VS_SC,FS_0],['plant shadows',VS_SP,FS_SP],['people shadows',VS_PE,FS_SP],['the car',VS_C,FS_C],['plants',VS_P,FS_P],['people',VS_PE,FS_P],['smoke',VS_D,FS_D],['tyre marks',VS_T,FS_T],['snow',VS_F,FS_F],['rain',VS_RN,FS_RN],['water',VS_W,FS_W],['the sea',VS_W,FS_SEA],['splashes',VS_SH,FS_SH],['drops',VS_DR,FS_DR],['gauges',VS_K,FS_K]];for(const [n,v,f] of L){await linkA(n,v,leanF(f));PC_.set(kP(v,f),PC_.get(kP(v,leanF(f))))}}
+// the other kinds of road, quietly, once the menu is up
+async function leanRest(){for(const v of [{tar:1},{},{tar:1,strip:1},{tar:1,city:1}]){await new Promise(r=>setTimeout(r,1500));while(mode==='race'||mode==='count')await new Promise(r=>setTimeout(r,2000));await linkA('road '+gdV(v),VS_G,leanF(FS_G,gdV(v)))}}
+// the first pictures: one more kind of thing drawn each time, waiting for the graphics to finish before going on
+async function leanDraw(){const ok=new Set(),W_={},px=new Uint8Array(4);let cur=null,next=null;const up=gl.useProgram.bind(gl);gl.useProgram=p=>{cur=p;up(p)};
+  for(const k of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){const o=W_[k]=gl[k].bind(gl);gl[k]=(...a)=>{if(ok.has(cur)||cur===next||!next&&(next=cur))o(...a)}}
+  try{for(let i=0;i<40;i++){next=null;tick(1/60);render();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);await nap();if(gl.isContextLost())await new Promise(()=>{});if(!next)break;ok.add(next);const n=[...PC_.values()].find(q=>q.p===next);note_('Drawing: after '+(n?n.name:'?')+', step '+(i+1));await nap()}}
+  finally{for(const k in W_)delete gl[k];delete gl.useProgram}}
 /* ---------- surface textures, painted at load ---------- */
 let leafTex,gravTex,grassTex;
 function gravelTex(){ // rg normal, b height, a stone brightness; tiles
@@ -4247,7 +4271,7 @@ function opaque(eye,VP,VM,PJ,SM,CM,mirror){
   if(DY.on){dyDraw(eye,VP,SM,u,M4,tex);return}
   tex(signTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uBrake,0);gl.uniform1f(u.uArch,0);M4(place(0,0,0));gl.bindVertexArray(st.sign.v);gl.drawArrays(gl.TRIANGLES,0,st.sign.n);
   const FP_=planes(VP);common(P.p,eye,VP,SM);if(!mirror)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);stats.tri=drawProps(FP_,eye,false,mirror)/3;gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(!mirror)drawPests(eye,190,VP,SM,P.pe);
-  u=common(P.g,eye,VP,SM);const C=st.C;gl.uniform3fv(u.uA,C.A);gl.uniform3fv(u.uB,C.B);gl.uniform3fv(u.uRock,C.rock);gl.uniform3fv(u.uR1,C.r1);gl.uniform3fv(u.uR2,C.r2);gl.uniform1f(u.uStrata,d.strata);{const f=st.t.ford;f?gl.uniform4f(u.uFord,f.x,f.z,f.L,1):gl.uniform4f(u.uFord,0,0,0,0)}gl.uniform4f(u.uCar,me.x,me.z,0,clamp(1-(me.y-(me.gh??me.y))*1.4,0,1));gl.uniform2f(u.uCarD,Math.sin(me.yaw),Math.cos(me.yaw));
+  if(LV)P.g=program(VS_G,leanF(FS_G,gdV(d)));u=common(P.g,eye,VP,SM);const C=st.C;gl.uniform3fv(u.uA,C.A);gl.uniform3fv(u.uB,C.B);gl.uniform3fv(u.uRock,C.rock);gl.uniform3fv(u.uR1,C.r1);gl.uniform3fv(u.uR2,C.r2);gl.uniform1f(u.uStrata,d.strata);{const f=st.t.ford;f?gl.uniform4f(u.uFord,f.x,f.z,f.L,1):gl.uniform4f(u.uFord,0,0,0,0)}gl.uniform4f(u.uCar,me.x,me.z,0,clamp(1-(me.y-(me.gh??me.y))*1.4,0,1));gl.uniform2f(u.uCarD,Math.sin(me.yaw),Math.cos(me.yaw));
   gl.bindVertexArray(st.road.v);if(st.rb){for(const b of st.rb)if(Math.hypot(b.c[0]-eye[0],b.c[2]-eye[2])<(envPass?160:1500)&&vis(FP_,b.c,b.r))gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,b.s*4)}else{const N=st.t.N,q=Math.round(330/st.t.ds),bk=RP.on?Math.round(260/st.t.ds):24,a=Math.round(mode==='menu'?me.idx-q:me.idx-bk),n=Math.min(N,mode==='menu'?q*2:q+bk);let s=(a+N)%N,l=n;while(l>0){const k=Math.min(l,N-s);gl.drawElements(gl.TRIANGLES,k*st.rq,gl.UNSIGNED_INT,s*st.rq*4);l-=k;s=0}}
   gl.bindVertexArray(st.ter.v);for(const c of st.ch)if(vis(FP_,c.c,c.r))gl.drawElements(gl.TRIANGLES,c.n,gl.UNSIGNED_INT,c.s*4);
   if(st.seaM){common(P.sea,eye,VP,SM);gl.bindVertexArray(st.seaM.v);gl.drawElements(gl.TRIANGLES,st.seaM.n,gl.UNSIGNED_INT,0)}
@@ -4493,14 +4517,16 @@ function boot(){
   if(!gl){if(HAND){$('load').textContent='This game needs WebGL 2. Update iOS or try Safari.';return}
     // a computer or console browser refuses graphics for a while after a few resets. wait it out, then ask for less
     try{sessionStorage.removeItem('gfx');if(!LV)localStorage.setItem('loose-surface-gfx',JSON.stringify({l:1,t:Date.now(),x:1}))}catch(x){}
-    $('load').innerHTML='The browser has switched graphics off for this page, which usually lasts a couple of minutes.<br>Leave this open and it will try again by itself. Quitting the browser completely is quicker.'+gfxInfo();setTimeout(()=>location.reload(),125000);return}
+    $('load').innerHTML='The browser has switched graphics off for this page, which usually lasts a couple of minutes.<br>Leave this open and it will try again by itself. If that does not work, restart the Xbox or computer.'+(()=>{try{const n=JSON.parse(localStorage.getItem('loose-surface-gfx')).n;return n?'<br>Last time it stopped at: '+n:''}catch(x){return ''}})()+gfxInfo();setTimeout(()=>location.reload(),125000);return}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('load').hidden=false;window.HOLD=true;if(HAND){$('load').textContent='The graphics were reset. Reload the page to carry on.';return}
     // on a console or a computer: come back by itself, asking for less
-    let k=0;try{k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({l:Math.min(2,LV+1),t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
-    if(k<2){$('load').textContent='Trying again with lighter graphics';setTimeout(()=>location.reload(),1500)}else $('load').innerHTML='The browser keeps dropping the graphics.<br>Close the other tabs, quit the browser completely, then open the game again.'+gfxInfo()});
+    let k=0;try{k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({l:Math.min(3,LV+1),n:NOTE_,t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
+    if(k<2){$('load').textContent='Trying again with lighter graphics';setTimeout(()=>location.reload(),1500)}else $('load').innerHTML='The browser keeps dropping the graphics.<br>Close the other tabs, then restart the Xbox or computer before trying again.<br>It stopped at: '+(NOTE_||'the menu')+gfxInfo()});
+  if(LV){(async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);note_('Loading the stage');await nap();boot2()}catch(e){$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
+function boot2(){
   try{initGL();e1Load(()=>{looks={};if(meTex&&CAR().D.e1)repaint()});initWater();quality();initDraw();makeSigns();rivMesh=carBody(HATCH,false);whMesh=carWheel();wh5=fiveSpoke();wh10=tenSpoke();whO=[outWheel(1),outWheel(0)];whS=[sixSpoke(0),sixSpoke(0)];whS[0].r=sixSpoke(1);whS[1].r=sixSpoke(1,1);whW=[starFive(0),starFive(1)];wh3=[carWheel(false,.985),fiveSpoke(1),fiveSpoke(1,7),fiveSpoke(1,16),fiveSpoke(0,10),fiveSpoke(1,3)];calMesh=caliperMesh();podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()});
     rivTex=paintAtlas(HATCH,{plate:'RALLY',rally:true,num:'7',scale:.5,flap:'#17181a'});if(!STAGES[save.stage]||save.stage>=STRIP)save.stage=0;if(!owned(MY().paint))MY().paint=0;if(save.mode===1){const q=CUP[save.champ?save.champ.round:0];save.stage=q[0];save.sky=q[1]}repaint();loadStage(stageI());
-    show('menu');menu();$('load').hidden=true;requestAnimationFrame(frame)}catch(e){$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}
+    show('menu');menu();if(LV){leanDraw().then(()=>{note_('');NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})});return}$('load').hidden=true;requestAnimationFrame(frame)}catch(e){$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}
 }
 // wait briefly for the lettering so the car decals use it
 const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all(['italic 900 40px "Barlow Condensed"','700 40px "Barlow Condensed"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1800))]).catch(()=>{}):Promise.resolve();
