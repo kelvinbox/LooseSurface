@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="cb4553a920";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="7858c897fc";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2830,7 +2830,7 @@ function buildSigns(t){
     SPL.slice(0,4).forEach(([,s],i)=>{for(const e of [1,-1]){const p=at(t,s,e*(d.hw+1.75));R([p.x,p.y+1.55,p.z],[-p.tz,0,p.tx],U,1.5,.75,[i*256,1536,i*256+256,1664]);pole(p.x,p.y+.9,p.z,.4,.08)}});
     for(const e of [1,-1]){const p=at(t,t.lap,e*(d.hw+2.9));pole(p.x,p.y,p.z+.35,5,.22);R([p.x,p.y+4.6,p.z],[-p.tz,0,p.tx],U,3.6,1.0,[128,11*128+2,896,12*128-2]);R([p.x,p.y+3.55,p.z],[-p.tz,0,p.tx],U,3.6,1.0,[20,8*128+2,1004,9*128-2]);
       // legs, casing and a name along the top for the time board, further on where you can still see it from the line
-      const b=at(t,t.lap+62,e*(d.hw+6.8));for(const o of [-4.2,4.2])pole(b.x+o,b.y,b.z,4.8,.4);for(const g of [.12,-.12])R([b.x,b.y+7.6,b.z+g],[-b.tz,0,b.tx],U,12.5,6.4,[20,1412,60,1530],false);R([b.x,b.y+11.5,b.z],[-b.tz,0,b.tx],U,12.5,1.34,[0,10*128+2,1024,11*128-2])}
+      const b=at(t,t.lap+62,e*(d.hw+6.8));for(const o of [-4.2,4.2])pole(b.x+o,b.y,b.z,6,.4);for(const g of [.12,-.12])R([b.x,b.y+8.8,b.z+g],[-b.tz,0,b.tx],U,12.5,6.4,[20,1412,60,1530],false);R([b.x,b.y+12.7,b.z],[-b.tz,0,b.tx],U,12.5,1.34,[0,10*128+2,1024,11*128-2])}
     for(let i=0;i<3;i++)R([(7.6+i*2.05)*(d.mm?-1:1),1.25,863],[-1,0,0],U,1.9,.95,d.mm?[512,642,1024,894]:[0,642,512,894]);
     {const p=at(t,-34,0),L_=at(t,-34,-(d.hw+3)),Q=at(t,-34,d.hw+3);pole(L_.x,p.y,L_.z,6.4);pole(Q.x,p.y,Q.z,6.4);R([p.x,p.y+6,p.z],[-p.tz,0,p.tx],U,20,1.7,[0,8*128+2,1024,9*128-2])}
     return vao(new Float32Array(o),[[0,3],[1,3],[2,2]])}
@@ -2909,6 +2909,7 @@ function buildStage(d){
   const crowd=(s,n)=>{for(let i=0;i<n;i++){const l=(d.strip&&!d.mm||rnd()<.5?-1:1)*(d.hw+6.2+rnd()*2.2),p=at(t,s+(rnd()-.5)*46,l);if(dry(p.x,p.z,.6)||t.vm&&t.room(p.i,l)<8.6)continue;const up=d.strip?bankTop(t,p,l):0;(st.fans||(st.fans=[])).push([p.x,p.y+up+1.5,p.z]);add('man',p.x,p.y+up-.05,p.z,Math.atan2(l>0?p.tz:-p.tz,l>0?-p.tx:p.tx)+(rnd()-.5)*.8,.95+rnd()*.12)}};
   if(d.strip){for(const s of d.mm?[26,48,70,95,125,160]:[22,70,120,175,230,285,340,395])crowd(s,d.mm?44:34)}else if(!d.city&&!d.drift)crowd(0,90);if(d.strip||d.city||d.drift){}else if(t.open){crowd(t.lap,90);for(let i=1;i<t.cps;i++)crowd(t.lap*i/t.cps,26);t.notes.forEach((n,i)=>{if(n.sev===3&&i%2)crowd(n.s+14,11)})}else{crowd(t.len/3,46);crowd(t.len*2/3,46);for(const n of t.notes)if(n.sev!==1)crowd(n.s+18,16)}
   if(!d.drift)for(const n of t.notes)if(n.sev===3){for(let i=0;i<4;i++){const p=at(t,n.s+8+i*1.4,n.dir*(d.hw+2.4));add('bale',p.x,p.y,p.z,p.yaw+1.57,1)}}
+  if(d.strip)st.twr=towersPlace(d,t,lists,add);
   if(d.open){st.ao=null;st.aob=[0,0,0,0]}else{st.ao=bakeAO(lists,x0,z0,x1,z1);st.aob=[x0,z0,1/(x1-x0),1/(z1-z0)]}
   st.props=[];
   if(lists.man){for(const a of lists.man){const h=Math.abs(Math.sin(a[0]*12.9898+a[2]*78.233)*43758.5453)%1,v=h<.20?0:h<.33?1:h<.52?2:h<.69?3:h<.86?4:h<.95?5:6;(lists['man'+v]||(lists['man'+v]=[])).push(a)}delete lists.man}
@@ -3886,7 +3887,6 @@ function mmProps(d,t,add){const side=(k,s,l,n=1)=>{const p=at(t,s,l);add(k,p.x,p
   side('xtree',6.2,0);side('garage',41,52);side('tower',-24,15);side('club',-62,30);side('shed',4,54);side('shed',140,-60);side('garage',162,-70);
   for(let s=20;s<166;s+=12)side('bank',s,-(w+4.5));for(let s=20;s<76;s+=12)side('bank',s,w+4.5);
   wall('wallc',[[866,9.5],[905,14.5]]);wall('tyres',[[931.5,-9],[931.5,9]]);wall('fence',[[934,-30],[937,-10],[937,30]]);
-  for(const [s,e] of TWL(d))side('light',s,e*(w+3.2));
   // cars parked on the terraces, looking on
   for(let q=0;q<2;q++)for(let i=0;i<20;i++)if(rnd()<.85)add('pc'+(rnd()*7|0),24+q*11+rnd(),0,-10+i*3+rnd()*.4,Math.PI/2+(rnd()-.5)*.08,1,1,.5);
   // the blocks of old pines on the left, close and dark
@@ -3911,7 +3911,6 @@ function stripProps(d,t,add){if(d.mm){mmProps(d,t,add);return}const L=-1,side=(k
   const wall=(k,P,y=-.02)=>{for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(l/6));for(let j=0;j<n;j++){const u=(j+.5)/n;add(k,-mix(a[1],b[1],u),y,mix(a[0],b[0],u),Math.atan2(-(b[1]-a[1]),b[0]-a[0]),1,1,.5)}}};
   wall('tyres',[[120,24],[150,27],[222,30],[330,29],[384,30]]);wall('tyres',[[893,15],[890,40],[889,56],[891,78],[887,100],[872,118],[846,129]]);wall('fence',[[899,15],[896,40],[895,56],[897,80],[893,104],[876,123],[848,134],[790,140]]);
   wall('wallc',[[866,-9.5],[905,-14.5]]);wall('tyres',[[931.5,-12],[931.5,12.5]]);wall('fence',[[934,-40],[937,-12],[940,14],[946,60],[956,130]]);
-  for(const [s,e] of TWL(d))side('light',s,e*(w+3.2));
   // shelter belts and the poplars along the road, as on the plains
   for(let i=0;i<150;i++){const s=-90+i*6.7+rnd()*3;add('pine',at(t,s,-118-rnd()*7).x,0,s,rnd()*6,1.25+rnd()*.5);if(i%2)add('poplar',at(t,s,-96).x+rnd()*2,0,s,rnd()*6,.95+rnd()*.35)}
   for(let i=0;i<120;i++){const s=-90+i*8.4+rnd()*4;add('pine',at(t,s,196+rnd()*8).x,0,s,rnd()*6,1.2+rnd()*.6)}
@@ -5604,7 +5603,7 @@ function tbDraw(){if(!tbC){tbC=document.createElement('canvas');tbC.width=1024;t
     // the dots of the panel
     g.fillStyle='rgba(0,0,0,.16)';for(let x=0;x<512;x+=5)g.fillRect(X+x,0,1.4,256);for(let y=0;y<256;y+=5)g.fillRect(X,y,512,1.4);g.restore()});
   gl.activeTexture(gl.TEXTURE2);if(!tbT){tbT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tbT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE)}gl.bindTexture(gl.TEXTURE_2D,tbT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,tbC);gl.generateMipmap(gl.TEXTURE_2D)}
-function boards(eye,VP,SM){if(!tbP)tbP=program(VS_K,FS_TB);if(!tbV){const o=[];[-1,1].forEach((e,i)=>{const x=-e*(7+6.8),y=7.6,w=6,h=3,z=TBS,u0=i*.5,u1=u0+.5,P=(a,b,s,t,Z)=>[x+a*w,y+b*h,Z,0,0,1,s,t];for(const f of [1,-1]){const Z=z-f*.6,A=P(f,1,u0,0,Z),B=P(-f,1,u1,0,Z),C=P(-f,-1,u1,1,Z),D=P(f,-1,u0,1,Z);o.push(...A,...B,...C,...A,...C,...D)}});tbV=vao(new Float32Array(o),[[0,3],[1,3],[2,2]])}
+function boards(eye,VP,SM){if(!tbP)tbP=program(VS_K,FS_TB);if(!tbV){const o=[];[-1,1].forEach((e,i)=>{const x=-e*(7+6.8),y=8.8,w=6,h=3,z=TBS,u0=i*.5,u1=u0+.5,P=(a,b,s,t,Z)=>[x+a*w,y+b*h,Z,0,0,1,s,t];for(const f of [1,-1]){const Z=z-f*.6,A=P(f,1,u0,0,Z),B=P(-f,1,u1,0,Z),C=P(-f,-1,u1,1,Z),D=P(f,-1,u0,1,Z);o.push(...A,...B,...C,...A,...C,...D)}});tbV=vao(new Float32Array(o),[[0,3],[1,3],[2,2]])}
   tbDraw();const u=common(tbP,eye,VP,SM);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tbT);gl.uniform1i(u.uTex,2);gl.uniformMatrix4fv(u.uM,false,place(0,0,0));gl.bindVertexArray(tbV.v);gl.drawArrays(gl.TRIANGLES,0,tbV.n)}
 /* rubber from your own burnouts and launches. it stays down for the rest of the session */
 function rubber(c,a,awd){const s=a.wh-a.v;if(s<3.5||a.x>70||a.wet){c.rb=null;return}const f=[Math.sin(c.yaw),Math.cos(c.yaw)],R=c.rb||(c.rb={}),step=a.v<3?.14:.6,al=clamp(.30+s*.028,0,.85)*(a.v<3?1:.75),D=c===me?CAR().D:c.look?c.look.D:HATCH,wz=D.wz||WZ;
@@ -5659,8 +5658,12 @@ function slipDraw(eye,VP,SM){if(!DG||!CR||!CR.sl||!slT)return;const H=slHand();i
     f=Math.max(0,hd(sub(W,H),z0))+.05,ex=hd(sub(W,H),x0)-.062,ey=hd(sub(W,H),y0)+.086,G=[0,1,2].map(i=>H[i]+x0[i]*ex+y0[i]*ey+z0[i]*f),P=[0,1,2].map(i=>mix(G[i],p[i],k)+(i===1?Math.sin(k*Math.PI)*.05:0)),Z=norm(sub(E,P)),X=norm(cross([0,1,0],Z)),Y=cross(Z,X),u=common(ckP,eye,VP,SM);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,slT);gl.uniform1i(u.uTex,2);gl.uniformMatrix4fv(u.uM,false,basis(X,Y,Z,P));if(k>0)gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(slV.v);gl.drawArrays(gl.TRIANGLES,0,slV.n);gl.enable(gl.DEPTH_TEST);
   if(k<.02){if(!slG)slThumb();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,slGT);const a=norm([-1,-.42,0]),D=[0,1,2].map(i=>X[i]*a[0]+Y[i]*a[1]),U=cross(Z,D),T=[0,1,2].map(i=>P[i]+X[i]*.066-Y[i]*.088+Z[i]*.004);gl.uniformMatrix4fv(u.uM,false,basis(D,U,Z,T));gl.bindVertexArray(slG.v);gl.drawArrays(gl.TRIANGLES,0,slG.n)}}
 /* ---------- floodlight towers down the strip, and the big time boards past the finish ---------- */
-// metres past the start, and which side. at Ruapuna the circuit crosses on the right, so the towers there go where there is room
-const TWL=d=>{const o=[];for(let s=-40;s<MILE+260;s+=62)o.push([s===456?484:s,-1]);if(d.mm)for(let s=-9;s<MILE+200;s+=62)o.push([s,1]);else for(const s of [-40,22,252,314,376])o.push([s,1]);return o},TWH=22.6;
+// they stand well back, behind the crowd. each looks for clear ground near where it would like to be, off the roads and away from the buildings
+const TWBX={garage:[-1.6,9.3,10.2],club:[-2.3,11.5,12.5],tower:[-.6,4.4,3.5],shed:[-.4,14.4,9.4],bank:[-.2,6.8,6.1]},TWR_={pine:3.2,tree:3,poplar:2.5,bush:1.6,rig:8,trlr:5,awn0:3.2,awn1:3.2,awn2:3.2,hoodup:3,wallc:3,tyres:3,fence:1,cfence:3},TWK=1.25;
+function towersPlace(d,t,lists,add){const O=[];for(const k in lists)if(!['tuft','fern','dry','light','xtree','rope','cone'].includes(k))for(const a of lists[k])O.push([a[0],a[2],a[3],TWBX[k],k.startsWith('pc')?2.6:TWR_[k]||1.2]);
+  const clear=(r,s)=>{if(stripSd(r,s)<3.2)return 0;for(const [x,z,y,b,R] of O){const X=-r-x,Z=s-z;if(b){const c=Math.cos(y),n=Math.sin(y),u=X*c-Z*n,v=X*n+Z*c;if(u>b[0]-1.8&&u<b[1]+1.8&&Math.abs(v)<b[2]+1.8)return 0}else if(X*X+Z*Z<(R+1.3)**2)return 0}return 1};
+  const out=[];MM=d.mm|0;for(const e of [-1,1])for(let n=0;n<11;n++){const s0=(e<0?-40:-9)+n*62;let best=null,bs=1e9;for(let o=-24;o<=24;o+=2)for(let l=21;l<=46;l++){const q=Math.abs(l-27)+Math.abs(o)*.45;if(q<bs&&clear(e*l,s0+o)){bs=q;best=[e*l,s0+o]}}
+    if(best){const [r,s]=best,y=d.mm?mmHill(r,s):0;add('light',-r,y-.05,s,e>0?Math.PI:0,TWK,TWK,.5,.5);out.push([-r,y,s,e])}}return out}
 function towerMesh(bx){const g='#8d9194',k='#5b6064';let y=0;for(const [w,h] of [[.62,7.4],[.48,7.2],[.35,6.4]]){for(const a of [1,-1])for(const b of [1,-1])bx(a*w-.055,a*w+.055,y,y+h,b*w-.055,b*w+.055,g);for(let j=0;j<4;j++){const Y=y+j*h/4;for(const a of [1,-1]){bx(-w,w,Y,Y+.07,a*w-.035,a*w+.035,g);bx(a*w-.035,a*w+.035,Y,Y+.07,-w,w,g);}}y+=h}
   bx(-1.0,.9,20.7,20.8,-3.6,3.6,k);for(const z of [-3.6,0,3.6])bx(.10,.22,20.7,25.1,z-.07,z+.07,k);for(const h of [21.6,22.9,24.2,25.1])bx(.06,.18,h-.05,h+.05,-3.7,3.7,k);
   for(let r=0;r<3;r++)for(let c=0;c<6;c++){const Y=21.65+r*1.28,z=-3.05+c*1.22;bx(-.42,.06,Y-.46,Y+.46,z-.48,z+.48,'#33373b');bx(-.46,-.42,Y-.40,Y+.40,z-.42,z+.42,'#f2f1e8')}}
@@ -5669,7 +5672,7 @@ const VS_LB=`layout(location=0)in vec4 a;layout(location=1)in vec4 b;uniform mat
 const FS_LB=`precision highp float;in vec2 q;in float k;out vec4 o;void main(){float l=length(q);if(l>1.||k<.004)discard;float a=k>50.?0.:pow(1.-l,2.);o=vec4(vec3(1.,.975,.90)*k*a,0.);}`;
 let lbP=null,lbV=null,lbN=0,lbS=null;
 function towersDraw(eye,VP,VM){const d=st.d;if(!d.strip||!d.night||DY.on||SPX.on)return;if(!lbP){const P0=program(VS_LB,FS_LB);lbP=P0}
-  if(lbS!==st){lbS=st;const o=[];for(const [s,e] of TWL(d)){const p=at(st.t,s,e*(d.hw+4.9)),n=e<0?-1:1;for(let r=0;r<3;r++)for(let c=0;c<6;c++)o.push(p.x+n*.46,p.y+21.63+r*1.28,p.z-3.05+c*1.22,0,n,.62,9,0);o.push(p.x+n*.6,p.y+23,p.z,0,n,9.5,.16,1)}
+  if(lbS!==st){lbS=st;const o=[];for(const [x,y,z,e] of st.twr||[]){const n=e<0?-1:1,K=TWK,p={x,y,z};for(let r=0;r<3;r++)for(let c=0;c<6;c++)o.push(p.x+n*.46*K,p.y+(21.65+r*1.28)*K,p.z+(-3.05+c*1.22)*K,0,n,.74,9,0);o.push(p.x+n*.6,p.y+23*K,p.z,0,n,12,.16,1)}
     if(lbV)gl.deleteVertexArray(lbV);lbV=gl.createVertexArray();gl.bindVertexArray(lbV);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(o),gl.STATIC_DRAW);for(const i of [0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16);gl.vertexAttribDivisor(i,1)}lbN=o.length/8}
   const u=lbP.u;gl.useProgram(lbP.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform3fv(u.uEyeV,eye);gl.uniform3f(u.uRt,VM[0],VM[4],VM[8]);gl.uniform3f(u.uUp,VM[1],VM[5],VM[9]);gl.bindVertexArray(lbV);gl.drawArraysInstanced(gl.TRIANGLES,0,6,lbN)}
 // the boards light themselves: every segment is its own lamp, so they are at their brightest after dark
