@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="707a7ff79b";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="3adb76f71d";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -510,7 +510,11 @@ let NOTE_='',leftAt='';const PC_=new Map(),note_=t=>{NOTE_=t;const e=$('load');i
 const nap=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(()=>requestAnimationFrame(f));setTimeout(f,120)});
 // simpler versions of the drawing programs. the branches for one kind of road are fixed when it is built, so the others cost nothing
 const gdV=d=>d.city?'C':d.strip?'S':d.tar?'T':'';
-function leanF(fs,v){let s=!LV?fs:fs.replace(/ s\+=texture\(uShT,vec3\(p\.xy\+vec2\(1\.6,\.5\)[^\n]*\n/,'').replace('s*.125','s*.25').replace('const float t=1./2048.','const float t=1./'+SH+'.');
+// some graphics drivers run a discard that sits inside an untaken branch, which cut the front bumper off a sound car. here each one is a single test worked out in numbers first
+const flatCut=fs=>fs.replace('if(uWhl>.5){vec2 q=','{vec2 q=').replace('if(q.y>uWell.z&&distance(q','if(uWhl>.5&&q.y>uWell.z&&distance(q')
+  .replace('if(uDmS.z>.5){bool bm','{bool bm').replace('if(uDmS.z<1.5?bm:uDmS.z<2.5?!bm:uDmS.z<3.5?bm||hd||wg:uDmS.z<4.5?!hd:!wg)discard;}','float b1=bm?1.:0.,h1=hd?1.:0.,w1=wg?1.:0.,pz=floor(uDmS.z+.5);vec4 pk=vec4(equal(vec4(pz),vec4(1.,2.,3.,4.)));float ct=pk.x*b1+pk.y*(1.-b1)+pk.z*max(b1,max(h1,w1))+pk.w*(1.-h1)+step(4.5,pz)*(1.-w1);if(ct>.5)discard;}')
+  .replace('if(uArch>0.&&abs(L.x)>.63){float r=min(distance(L.zy,uWell.xz),distance(L.zy,uWell.yz));if(r<uWell.w)discard;}','{float r=min(distance(L.zy,uWell.xz),distance(L.zy,uWell.yz));if(uArch>0.&&abs(L.x)>.63&&r<uWell.w)discard;}');
+function leanF(fs,v){fs=flatCut(fs);let s=!LV?fs:fs.replace(/ s\+=texture\(uShT,vec3\(p\.xy\+vec2\(1\.6,\.5\)[^\n]*\n/,'').replace('s*.125','s*.25').replace('const float t=1./2048.','const float t=1./'+SH+'.');
   if(v!=null)s=s.replace(/uCity>\.5/g,v==='C'?'true':'false').replace(/uStrip>\.5/g,v==='S'?'true':'false').replace(/uTar>\.5/g,v?'true':'false').replace(/mp\.b>\.02/g,v==='S'?'mp.b>.02':'false');
   return !LV?s:s.replace('if(m.b>.3&&lD>.5&&abs(L.z)>1.65&&abs(L.x)>.32)','if(false)').replace('if(uDmg.w>.02&&m.r>.9','if(false&&m.r>.9').replace('if(uNmOn>.5&&uArch>0.)','if(false)')}
 const kP=(a,b)=>a+'\0'+b;
@@ -4234,8 +4238,8 @@ function speak(t){if(!save.sound)return;if(save.co<2)return speakClip(t);if(!win
 function say(t){if(!save.sound)return;pend=null;const busy=talking();hush();stopPhone();utt=null;if(busy)setTimeout(()=>speak(t),90);else speak(t)}
 
 /* ---------- drawing ---------- */
-let W=0,H=0,ql=0;const QL=[2,1.6,1.3,1];
-function resize(){let r=Math.min(window.devicePixelRatio||1,QL[ql]);const cap=CAP_(),n_=innerWidth*innerHeight*r*r;if(cap&&n_>cap)r*=Math.sqrt(cap/n_);const w=Math.round(innerWidth*r),h=Math.round(innerHeight*r);if(w!==W||h!==H){W=canvas.width=w;H=canvas.height=h}}
+let W=0,H=0,ql=0,RS=1,fps_=60;const QL=[2,1.6,1.3,1];
+function resize(){let r=Math.min(window.devicePixelRatio||1,QL[ql]);const cap=CAP_(),n_=innerWidth*innerHeight*r*r;if(cap&&n_>cap)r*=Math.sqrt(cap/n_);if(LEAN)r*=RS;const w=Math.round(innerWidth*r),h=Math.round(innerHeight*r);if(w!==W||h!==H){W=canvas.width=w;H=canvas.height=h}}
 let pBuf,pVao,skyVao;
 function initDraw(){skyVao=gl.createVertexArray();pVao=gl.createVertexArray();gl.bindVertexArray(pVao);buf(new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   pBuf=buf(new Float32Array(PN*8),gl.ARRAY_BUFFER,gl.DYNAMIC_DRAW);for(const [l,o] of [[4,0],[5,16]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,o);gl.vertexAttribDivisor(l,1)}
@@ -4420,7 +4424,7 @@ addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(con
 function readInput(){
   if(bot){Object.assign(inp,botInput());return}
   const K=(...a)=>a.some(k=>keys[k])?1:0;let s=touch.steer+K('ArrowRight','KeyD')-K('ArrowLeft','KeyA'),g=Math.max(touch.gas,K('ArrowUp','KeyW')),b=Math.max(touch.brake,K('ArrowDown','KeyS')),h=Math.max(touch.hand,K('Space')),sh=Math.max(touch.shift||0,K('Space','ShiftLeft','ShiftRight','KeyE'));
-  let gp;try{gp=[...(navigator.getGamepads?.()||[])].find(p=>p&&p.connected)}catch(e){}
+  const gp=PAD.get();
   if(gp){const x=gp.axes[0]||0;if(Math.abs(x)>.12)s+=Math.sign(x)*(Math.abs(x)-.12)/.88;s+=(gp.buttons[15]?.pressed?1:0)-(gp.buttons[14]?.pressed?1:0);g=Math.max(g,gp.buttons[7]?.value||0);b=Math.max(b,gp.buttons[6]?.value||0);const A0=gp.buttons[0]?.pressed&&!PAD.eat;h=Math.max(h,A0||gp.buttons[2]?.pressed?1:0);sh=Math.max(sh,A0||gp.buttons[5]?.pressed?1:0)}inp.shift=sh;
   if(save.auto&&!b)g=1;inp.steer=clamp(s,-1,1);inp.gas=b?0:g;inp.brake=b;inp.hand=h}
 const nextCam=()=>{save.cam=[3,2,0,1][save.cam]??0;store()}; // behind, driver's seat, bonnet, bumper
@@ -4499,7 +4503,7 @@ const askEnd=()=>{$('ask').hidden=true;$('aska').blur();window.scrollTo(0,0)};
 $('kil').addEventListener('click',()=>{if(save.gore){save.gore=false;store();menu();resetGrid()}else askSum('Road kill is gory. Answer this to turn it on.')});
 $('ask').addEventListener('submit',e=>{e.preventDefault();if($('aska').value.trim()===''){$('aska').focus();return}if(+$('aska').value===sum){askEnd();save.gore=true;store();menu();resetGrid()}else askSum('Not quite. Try this one.')});$('askx').addEventListener('click',askEnd);
 const tog=(id,k,f)=>$(id).addEventListener('click',()=>{save[k]=!save[k];store();menu();f&&f()});
-tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad&&!LV;ql=save.fast?2:0;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{if(sound.m)sound.m.gain.value=save.sound?.85:0});tog('flip','flip');
+tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad&&!LV;ql=save.fast?2:0;RS=1;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{if(sound.m)sound.m.gain.value=save.sound?.85:0});tog('flip','flip');
 $('plate').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7);MY().plate=e.target.value;store();clearTimeout(menu.t);menu.t=setTimeout(repaint,250)});
 $('go').addEventListener('click',()=>onl&&DR()?NT.re?nRematch(NT.re):nLobby():begin());$('again').addEventListener('click',()=>nAgain());$('re').addEventListener('click',begin);$('res2').addEventListener('click',()=>pause(false));
 const home=()=>{wstEnd();nLeave();nOff();mode='menu';paused=false;lens=0;toRound();show('menu');tab(DU?'t5':'t0');menu();$('tune').hidden=false;if(DU)duShow()};
@@ -4533,7 +4537,9 @@ function frame(n){
   requestAnimationFrame(frame);const dt=Math.min(.1,(n-last)/1000||.016);last=n;
   if(document.hidden||window.HOLD)return;
   // drop resolution if the phone cannot hold the frame rate
-  if(mode==='race'&&!paused){fr++;slow+=dt>.024?1:0;capd+=dt>.031&&dt<.036?1:0;if(fr===90){const cap=capd>76;capd=0;if(slow>45&&cap&&(ql||quality.lp)&&!save.fast){ql=0;quality.lp=1} // held at a steady 30 by the phone itself, as in Low Power Mode: turning things down gains nothing
+  // a console settles it on the menu too, because slow drawing makes the buttons feel dead. a slightly softer picture goes first, the lighting effects after that
+  if(LEAN){fps_+=(1/Math.max(dt,.001)-fps_)*.03;if(!paused){fr++;slow+=dt>.024?1:0;if(fr===90){if(slow>45){if(RS>.75)RS*=.86;else if(HDR&&!save.fast){HDR=false;RS=1}else if(RS>.5)RS*=.86}fr=slow=0}}}
+  else if(mode==='race'&&!paused){fr++;slow+=dt>.024?1:0;capd+=dt>.031&&dt<.036?1:0;if(fr===90){const cap=capd>76;capd=0;if(slow>45&&cap&&(ql||quality.lp)&&!save.fast){ql=0;quality.lp=1} // held at a steady 30 by the phone itself, as in Low Power Mode: turning things down gains nothing
     else if(slow>45){if(ql<2)ql++;else if(HDR&&!save.fast)HDR=false;else if(ql<3)ql++}fr=slow=0}}
   tick(dt);render()}
 function tick(dt){
@@ -4557,7 +4563,7 @@ function boot(){
     let k=0;try{stepAt('');k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:Math.min(3,LV+1),n:NOTE_,t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
     if(k<2){$('load').textContent='Trying again with lighter graphics';setTimeout(()=>location.reload(),1500)}else $('load').innerHTML='The browser keeps dropping the graphics.<br>Close the other tabs, then restart the Xbox or computer before trying again.<br>It stopped at: '+(NOTE_||'the menu')+gfxInfo()});
   if(LEAN){try{const o=localStorage.getItem('loose-surface-step');stepAt('');if(o)leftAt=o;const q=o?+(localStorage.getItem('loose-surface-stepn')||0)+1:0;localStorage.setItem('loose-surface-stepn',q);if(q>1&&LV<3)localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:LV+1,n:o,t:Date.now(),x:1}))}catch(x){}
-    (async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);await leanLoad();await leanDraw();stepAt('');try{localStorage.removeItem('loose-surface-stepn')}catch(x){}$('ver').insertAdjacentHTML('beforeend','<br>Picture '+canvas.width+' x '+canvas.height+(LV?', step '+LV+' down':', full effects'));$('gfx').addEventListener('click',()=>{if(!save.fast)try{localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:0,t:Date.now(),x:XBOX?1:0}))}catch(x){}});NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})}catch(e){if(e.lost)return;$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
+    (async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);await leanLoad();await leanDraw();stepAt('');try{localStorage.removeItem('loose-surface-stepn')}catch(x){}$('ver').insertAdjacentHTML('beforeend','<br><span id="pic"></span>');const pic_=()=>{$('pic').textContent='Picture '+canvas.width+' x '+canvas.height+(LV?', step '+LV+' down':HDR?', full effects':', plain lighting')+', '+Math.round(fps_)+' a second'};pic_();setInterval(()=>{if(mode==='menu')pic_()},1500);$('gfx').addEventListener('click',()=>{if(!save.fast)try{localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:0,t:Date.now(),x:XBOX?1:0}))}catch(x){}});NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})}catch(e){if(e.lost)return;$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
 const BOOT=[['basic textures',()=>initGL()],['the first Evo',()=>{e1Load(()=>{looks={};if(meTex&&CAR().D.e1)repaint()})}],['water',()=>{initWater();quality()}],['drawing set-up',()=>initDraw()],['signs',()=>makeSigns()],['rival car body',()=>{rivMesh=carBody(HATCH,false)}],
   ['wheels',()=>{whMesh=carWheel();wh5=fiveSpoke();wh10=tenSpoke();whO=[outWheel(1),outWheel(0)];whS=[sixSpoke(0),sixSpoke(0)];whS[0].r=sixSpoke(1);whS[1].r=sixSpoke(1,1);whW=[starFive(0),starFive(1)];wh3=[carWheel(false,.985),fiveSpoke(1),fiveSpoke(1,7),fiveSpoke(1,16),fiveSpoke(0,10),fiveSpoke(1,3)];calMesh=caliperMesh()}],
   ['podium',()=>{podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()})}],
@@ -5754,7 +5760,8 @@ function duBack(){home();tab('t5');duV='one';duM='';duShow();$('dus').scrollTop=
 // builds and maps from before injectors ran out are given a set that suits them, once
 if(!save.ijv){for(const c of CARS){const g=save.garage[c.id];let m=0;for(const B of c.id==='evo65'?[false,true]:[false]){const e=ecu(c,B);try{for(const x of e.lib)if(x.e.inj==null){const q=cleanSetup({...x.e});if(x.p!=null)q[B?'bpsi':'psi']=x.p;x.e.inj=injFit(c,q,B,x.a)}m=Math.max(m,injFit(c,g.setup,B,e.a&&e.a.k===EK(c,g.setup,B)?e.a:mpNew(c,g.setup,B,1)))}catch(x){}}if(g.setup.inj==null&&m)g.setup.inj=m}save.ijv=1;store()}
 /* ---------- game controllers: driving goes through readInput; this is the menus, pause, camera and the prompts. nothing here runs until a controller has been used ---------- */
-const PAD={on:0,eat:0,b:[],t:0,d:'',el:null,c:null,kb:null};
+const PAD={get(){let L=[];try{L=[...(navigator.getGamepads?.()||[])].filter(p=>p&&p.connected)}catch(e){}if(L.length<2)return L[0]||null;const a=L.find(PAD.busy);if(a)PAD.ix=a.index;return L.find(p=>p.index===PAD.ix)||L[0]}, // of several, the one last touched
+  busy:p=>p.buttons.some(b=>b.pressed||b.value>.3)||p.axes.slice(0,4).some(v=>Math.abs(v)>.45),ms:-1e9,bt:-1e9,on:0,eat:0,b:[],t:0,d:'',el:null,c:null,kb:null};
 {const css=`.gpad .pf{outline:4px solid #1a7bff!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important;position:relative;z-index:2}.gpad:not(.drag) .ped,.gpad:not(.drag) #pad{visibility:hidden}.gpad.drag #shift::after{content:"A";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#2f9e44;color:#fff;font:700 17px/26px Arial,sans-serif;text-align:center}
 #gph{display:none;margin:0;font-size:16px;line-height:1.45;color:#4b4d52}.gpad #gph{display:block}#pkb{position:fixed;left:50%;bottom:calc(14px + var(--b,0px));transform:translateX(-50%);z-index:12;background:#16181c;padding:10px;border-radius:8px;display:grid;grid-template-columns:repeat(10,44px);gap:5px}#pkb button{min-height:42px;border-radius:4px;background:#f6f5f1;color:#16181c;font-size:19px;font-weight:700;padding:0}#pkb .w{grid-column:span 2}#xbh{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#16181c;color:#fff;font-size:19px;padding:14px 20px;text-align:center}`;
 let st_=0;const vis=e=>{if(!e||e.hidden)return false;const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&getComputedStyle(e).visibility!=='hidden'};
@@ -5782,9 +5789,9 @@ const shut=()=>{if(PAD.kb){PAD.kb.remove();PAD.kb=null;PAD.s=null;const s=scope(
 const hint=()=>{const h=$('xbh');if(h)h.remove()};
 function wake_(){PAD.on=1;document.body.classList.add('gpad');hint();if(!st_){st_=1;document.head.insertAdjacentHTML('beforeend',`<style>${css}</style>`);const p=document.createElement('p');p.id='gph';p.innerHTML='Left stick steers, right trigger is gas, left trigger is brake.<br>A or X: handbrake. A or RB: launch and change gear in drag.<br>Y: camera. Menu: pause.';$('pause').querySelector('.bt').before(p)}keep()}
 const sleep_=()=>{PAD.on=0;document.body.classList.remove('gpad');clear()};
-function tick_(n){requestAnimationFrame(tick_);let g;try{g=[...navigator.getGamepads()].find(p=>p&&p.connected)}catch(e){}if(!g){if(PAD.on)sleep_();return}
+function tick_(n){const g=PAD.get();if(PAD.busy&&g&&PAD.busy(g))PAD.bt=n;if(!g){if(PAD.on)sleep_();return}
   const B=g.buttons.map(b=>b.pressed||b.value>.5?1:0),was=PAD.b,hit=i=>B[i]&&!was[i],ax=i=>Math.abs(g.axes[i]||0)>.5?Math.sign(g.axes[i]):0,any=B.some((v,i)=>v&&!was[i])||g.axes.slice(0,4).some(v=>Math.abs(v)>.5);PAD.b=B;if(!B[0])PAD.eat=0;
-  if(any&&!PAD.on){wake_();return}if(!PAD.on)return;if(any&&sound.a&&sound.a.state!=='running'&&save.sound)sound.a.resume().catch(()=>{});
+  if(any&&!PAD.on){wake_();if(!CON)return}if(!PAD.on)return;if(any&&sound.a&&sound.a.state!=='running'&&save.sound)sound.a.resume().catch(()=>{});
   const s=scope(),hud_=document.body.dataset.v==='hud';
   if(!s){clear();if(hud_){if(hit(9)||hit(8))pause(!paused);if(hit(3))nextCam()}return}
   const dt=Math.min(.1,(n-(PAD.n||n))/1000);PAD.n=n;keep();
@@ -5793,13 +5800,19 @@ function tick_(n){requestAnimationFrame(tick_);let g;try{g=[...navigator.getGame
   if(Math.abs(g.axes[3]||0)>.2){const p=PAD.el&&PAD.el.closest('#dys,#sbox,#stl,#lbl,.sheet')||[...s.querySelectorAll('#dys,#sbox,#stl,#lbl')].find(vis);if(p)p.scrollTop+=g.axes[3]*dt*900}
   const x=(B[15]?1:0)-(B[14]?1:0)||ax(0),y=(B[13]?1:0)-(B[12]?1:0)||ax(1),d=x||y?(x&&!y?x+',0':'0,'+y):'';
   if(d!==PAD.d){PAD.d=d;PAD.t=n+380;if(d)move(...d.split(',').map(Number))}else if(d&&n>PAD.t){PAD.t=n+95;move(...d.split(',').map(Number))}
-  if(hit(0))press();else if(hit(1))back();else if(hit(9)){if(s.id==='pause')click('res2');else if(s.id==='menu')click('go');else if(s.id==='dyn')click('dyr')}
+  if(hit(0)){if(n-PAD.ms>4000)press()}else if(hit(1))back();else if(hit(9)){if(s.id==='pause')click('res2');else if(s.id==='menu')click('go');else if(s.id==='dyn')click('dyr')}
   else if(hit(4)||hit(5)){const q=hit(5)?1:-1;if(s.id==='dyn'){const L=[...$('dyk').children].filter(vis),i=L.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(L[i+q])click(L[i+q])}else if(s.id==='menu'){if(!click(q>0?'cx':'cp')){const K=[...$('kinds').children],i=K.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(vis($('kinds'))&&K[i+q])click(K[i+q])}}}}
-let run=0;const go=()=>{if(!run){run=1;requestAnimationFrame(tick_)}};addEventListener('gamepadconnected',go);
+// on a console the buttons are read on a clock of their own, so a quick press still counts while the picture is slow to draw
+const CON=XBOX||LEAN&&/Edg\//.test(navigator.userAgent);let run=0;const loop=n=>{requestAnimationFrame(loop);tick_(n)},go=()=>{if(!run){run=1;if(CON)setInterval(()=>tick_(performance.now()),12);else requestAnimationFrame(loop)}};addEventListener('gamepadconnected',go);
+if(CON){try{navigator.gamepadInputEmulation='gamepad'}catch(e){}go();
+  // the browser also turns the controller into arrow keys, Enter and Back. those copies are dropped, or every press would count twice and wake the keyboard controls
+  const copy=v=>{const k=v.keyCode;if(k>=195&&k<=218)return true;if(!/^(Arrow|Enter|Space|Escape|Tab|Backspace|Page|Home|End|BrowserBack|GoBack)/.test(v.code||v.key||''))return false;const g=PAD.get();return !!g&&(PAD.busy(g)||performance.now()-PAD.bt<250)};
+  for(const t of ['keydown','keypress','keyup'])addEventListener(t,v=>{if(v.isTrusted&&copy(v)){v.preventDefault();v.stopImmediatePropagation();v.pad=1}},true);
+  addEventListener('mousemove',v=>{if(v.isTrusted&&(v.movementX||v.movementY))PAD.ms=performance.now()},true)}
 // a finger, a mouse or a key takes over again straight away
-for(const e of ['pointerdown','mousemove','keydown'])addEventListener(e,v=>{if(v.isTrusted&&PAD.on&&!(e==='mousemove'&&!(v.movementX||v.movementY)))sleep_()},true);
+for(const e of ['pointerdown','mousemove','keydown'])addEventListener(e,v=>{if(v.isTrusted&&!v.pad&&PAD.on&&!(e==='mousemove'&&!(v.movementX||v.movementY)))sleep_()},true);
 // Edge on an Xbox starts with the controller moving a cursor, and only the player can change that
-if(XBOX||LEAN&&/Edg\//.test(navigator.userAgent)){document.head.insertAdjacentHTML('beforeend',`<style>${css.slice(css.indexOf('#xbh'))}</style>`);const h=document.createElement('div');h.id='xbh';h.innerHTML='On an Xbox, hold the <b>Menu</b> button and pick <b>Use game controls</b> to drive with the controller';document.body.append(h);h.onclick=hint}}
+if(CON){document.head.insertAdjacentHTML('beforeend',`<style>${css.slice(css.indexOf('#xbh'))}</style>`);const h=document.createElement('div');h.id='xbh';h.innerHTML='On an Xbox, hold the <b>Menu</b> button and pick <b>Use game controls</b> to drive with the controller';document.body.append(h);h.onclick=hint}}
 /* ---------- add to Home Screen (website copy only) ---------- */
 (function(){
   const N=navigator,U=N.userAgent,inst=N.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
