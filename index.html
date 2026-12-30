@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="6ea362c2e6";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="88f56dcc56";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3271,7 +3271,7 @@ const sound={vol(){if(!this.m)return;const t=this.a.currentTime;this.m.gain.setT
   o.tune=rb?1.05:k?1:C.tune||1;o.ly=L.map(l=>{const s=A.createBufferSource(),v=g(0,o.lp);s.buffer=l.b;s.loop=true;s.connect(v);s.start(0,Math.random()*l.b.duration);o.n.push(s);return {...l,s,v}});
   o.sq=[[930,16],[1270,16],[3000,.35]].map(([q,Q])=>{const s=A.createBufferSource(),v=g(0,o.pan),b=f('bandpass',q,Q,v);s.buffer=this.nb;s.loop=true;s.connect(b);s.start(0,Math.random());o.n.push(s);return {b,v}})},
  othEnd(){const o=this.o_;if(!o)return;this.o_=null;for(const s of o.n)try{s.stop()}catch(e){}for(const n of [o.out,o.pan,o.lp,o.w])try{n.disconnect()}catch(e){}},
- oth(on,n,dt){const h=DG&&!DG.ls&&!(RV&&RV.on)?DG.him:null,want=h&&DG.ph<=1?1:0;if(!want||!h){const o=this.o_;if(o){o.out.gain.setTargetAtTime(0,n,.25);if((o.q+=dt)>1.6||!DG)this.othEnd()}return}
+ oth(on,n,dt){const h=DG&&!DG.ls&&!(RV&&RV.on)?DG.him:null,want=h&&DG.ph<=1&&mode!=='menu'?1:0;if(!want||!h){const o=this.o_;if(o){o.out.gain.setTargetAtTime(0,n,.25);if((o.q+=dt)>1.6||!DG)this.othEnd()}return}
   if(this.o_&&(this.o_.a!==this.a||this.o_.k!==this.othV().k))this.othEnd();if(!this.o_)this.othGo();const o=this.o_,c=cars.find(x=>x.q===h);if(!c)return;o.q=0;const s=(p,v,k=.05)=>p.setTargetAtTime(v,n,k),bu=DG.ph<0,sp=Math.max(0,h.wh-h.v),bn=bu?clamp(sp/16,0,1):0,go=bu&&sp>2?1:0;
   // once the burnouts are over it drops to an idle and rolls up beside you
   o.r+=((bu?Math.max(950,h.w*RPM):1000)-o.r)*Math.min(1,dt*(bu?14:3.2));o.ld=mix(o.ld,go,Math.min(1,dt*9));const rs=o.r*o.tune,on_=o.ly.filter(l=>l.on),xs=Math.log(rs);
