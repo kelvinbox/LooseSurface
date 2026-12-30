@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="c7061a5096";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="70ddad6555";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3612,9 +3612,9 @@ const LXS=[['Standard','The liners it was cast with',0]],LXE=[...LXS,['Closed de
  'RB26 N1':{t:'The race version of the 2.6. Thicker walls and more metal round the head studs',ks:[['Standard',2.568,1,1],['Stroker 2.8',2.77,.97,1.08]],s:47,hd:[2,1],sd:23,z:.9,up:.8,x:3},
  RB30:{t:'3.0 tall iron block from the Holden, with a twin cam head put on it',ks:[['Standard',2.962,.96,1.12],['Stroker 3.2',3.2,.93,1.2]],s:43,hd:[2,1],sd:22,z:.9,up:.7,x:4},
  SR20:{t:'2.0 alloy four',ks:[['Standard',1.998,1,1],['Stroker 2.2',2.2,.965,1.1]],s:31,hd:[3,4],sd:20,z:.85,up:.75,sl:LXA,x:5},
- EJ20:{t:'2.0 alloy flat four',ks:[['Standard',1.994,1,1],['Stroker 2.1',2.1,.98,1.06]],s:25,hd:[5,6],sd:21,z:.8,up:.45,sl:LXE,x:6},
- EJ22:{t:'2.2 closed deck from the factory. The one everybody wants',ks:[['Standard',2.212,1,1],['Stroker 2.3',2.33,.98,1.06]],s:31,hd:[5,6],sd:23,z:.8,up:.45,sl:LXA,x:7},
- EJ25:{t:'2.5 alloy flat four. Big bores, thin walls',ks:[['Standard',2.457,.94,1.1],['Stroker 2.6',2.58,.92,1.15]],s:22,hd:[6,5],sd:19,z:.76,up:.4,sl:LXE,x:8},
+ EJ20:{t:'2.0 alloy flat four',ks:[['Standard',1.994,1,1],['Stroker 2.1',2.1,.98,1.06]],s:25,hd:[5,6],sd:21,z:.8,g:.63,up:.45,sl:LXE,x:6},
+ EJ22:{t:'2.2 closed deck from the factory. The one everybody wants',ks:[['Standard',2.212,1,1],['Stroker 2.3',2.33,.98,1.06]],s:31,hd:[5,6],sd:23,z:.8,g:.65,up:.45,sl:LXA,x:7},
+ EJ25:{t:'2.5 alloy flat four. Big bores, thin walls',ks:[['Standard',2.457,.94,1.1],['Stroker 2.6',2.58,.92,1.15]],s:22,hd:[6,5],sd:19,z:.76,g:.59,up:.4,sl:LXE,x:8},
  '4G63':{t:'2.0 iron four. Famous for taking a beating',ks:[['Standard',1.997,1,1,1],['Stroker 2.1',2.13,.97,1.1,1.06],['Stroker 2.3',2.3,.94,1.2,1.12]],s:58,sd:27,z:1.02,up:1,x:9},
  '4G64':{t:'2.4 iron four. Taller, with bigger bores',ks:[['Standard',2.35,.89,1.32,1.19],['Destroked 2.1',2.12,1.08,.9,1.02]],s:50,sd:26,z:1,up:1,x:10},
  PR25:{t:'2.5 alloy four',ks:[['Standard',2.488,1,1]],s:21.5,hd:[7],sd:17,z:.7,up:.4,sl:LXA,x:11}},
@@ -3626,12 +3626,12 @@ const LXS=[['Standard','The liners it was cast with',0]],LXE=[...LXS,['Closed de
  {id:'Evo 4-8',t:'The usual Evo head',fl:0,v:LX4},{id:'Evo 9 MIVEC',t:'Variable inlet cam, so boost turns up sooner',fl:.008,fu:.95,v:LX4},{id:'Evo 1-3',t:'The early head',fl:0,v:LX4},{id:'VR-4 big port',t:'Bigger ports from the Galant. More up top, a little later to wake',fl:.02,fu:1.025,v:LX4}],
  LXQ=[['Cast','As the factory fitted. Quiet, and brittle when it knocks'],['Forged 4032','Tough, and a snug fit in the bore',36],['Forged 2618','The race alloy. Takes the most punishment',52]],
  LXR=[['Standard','As the factory fitted',0,0],['Forged H-beam','The usual upgrade',38,1100],['Forged I-beam','Heavier in the beam, for big power',52,2300],['Aluminium','Drag racing rods. Light, and they cushion the hit',57,2600]],
- LXO=[['Standard','As it was cast',0,1],['Ported','Cleaned up and opened out',.035,1],['Race ported','As big as it will go. More at the top, later to wake',.058,1.035]],
+ LXO=[['Standard','As it was cast',0,1],['Mild port','Cleaned up and smoothed out, not much bigger',.035,1],['Race ported','As big as it will go. More at the top, later to wake',.058,1.035]],
  LXG=[['Standard','Fine with mild cams and standard revs',0],['Uprated singles','Stiffer. Stops the valves floating with bigger cams',1000],['Dual, titanium caps','Two springs a valve and light retainers, for big revs',2350]],
- LXK=[['Standard','Composite, as the factory fitted'],['MLS','Layers of steel, with big head studs',38],['Copper','Solid copper, with big head studs. Takes more heat and pressure',47],['Copper, O-ringed','A wire ring let in round every bore. The one for silly boost',62]];
+ LXK=[['Standard','Composite, as the factory fitted'],['MLS','Layers of steel, with big head studs',48],['Copper','Solid copper, with big head studs. Takes more heat and pressure',53],['Copper, O-ringed','A wire ring let in round every bore. The one for silly boost',62]];
 const LXC=c=>c.id==='s14'?['SR20','RB20','RB25','RB26','RB26 N1','RB30']:c.id==='wrx'?['EJ20','EJ22','EJ25']:c.id==='outlander'?['PR25']:own_(c)?['RB20','RB25','RB26','RB26 N1','RB30']:['4G63','4G64'],
  lxHd=(c,b)=>(b.hd||(c.id==='evo65'?[8,9]:[10,11])).map(i=>LXH[i]),
- lxDf=(c,big)=>big?'10202201223':c.id==='evo1'?'10002202123':'1'+(c.id==='r32'?2:c.rb?1:0)+'000000000';
+ lxDf=(c,big)=>big?'10202201221':c.id==='evo1'?'10002202123':'1'+(c.id==='r32'?2:c.rb?1:0)+'000000000';
 // the parts lists for whatever is picked, and what is picked, each kept to something that exists
 function lxSel(c,q,big){const d=String(q.lb||lxDf(c,big)).padEnd(11,'0').slice(1).split('').map(Number),n=LXC(c),at=(L,i)=>Math.min(i,L.length-1),b0=at(n,d[0]),b=LXB[n[b0]],hd=lxHd(c,b),h=hd[at(hd,d[5])],
   L=[n.map(x=>[x,LXB[x].t]),b.ks.map((k,i)=>[k[0],k[1].toFixed(1)+' litres'+(!i?'':k[1]>b.ks[0][1]?'. More torque and sooner on boost, a few less revs':'. Loves revs, wakes up later')]),b.sl||LXS,LXQ,LXR,hd.map(x=>[x.id,x.t]),LXO,h.v,LXG,LXK];return {L,s:d.map((v,i)=>i<10?at(L[i],v):0),b,h,n:n[b0]}}
@@ -3640,7 +3640,7 @@ const LXT=['Block','Crank','Sleeves','Pistons','Rods','Head','Porting','Valves',
 function lxEng(c,q,big){const K=c.id+(big?1:0)+q.lb;if(lxM[K])return lxM[K];const {L,s,b,h,n}=lxSel(c,q,big),k=b.ks[s[1]],own=own_(c),z=b.z,
   fl=h.fl+LXO[s[6]][2]+h.v[s[7]][2],vb=1+fl,kf=10.1+.6*clamp(fl/.06,0,1),fu=(h.fu||1)*LXO[s[6]][3],sv=b.sl?b.sl[s[2]][2]:0;
   const J=[[s[3]?LXQ[s[3]][2]*z:b.sd,'pistons',s[3]?L[3][s[3]][0].replace('Forged','forged')+' pistons':'cast pistons'],[s[4]?LXR[s[4]][2]*z:b.sd-.5,'rods',(s[4]?L[4][s[4]][0][0].toLowerCase()+L[4][s[4]][0].slice(1):'standard')+' rods'],[sv===2?58*z:sv?b.s*1.32:b.s,'block',sv===2?'sleeved block':'block']].sort((a,b)=>a[0]-b[0]),sd=Math.round(J[0][0]*2)/2;
-  const lt=k[1].toFixed(1),id=n+' '+lt+(b.hd&&b.hd.length>1&&s[5]?' '+h.id+' head':s[5]?' '+h.id.replace('Evo 9 ','').replace('VR-4 big port','VR-4')+' head':''),e={blk:1,id,ky:id+' '+lxN(s),bx:b.x*4+s[1],sd,wk:J[0][2],gk:s[9]?LXK[s[9]][2]*z:b.sd+2,gn:s[9]===3?'O-ringed copper':s[9]?LXK[s[9]][0]==='MLS'?'MLS':'copper':'standard',kf,vb,fu,sp_:s[8],t:lt+' litres, put together part by part'};
+  const lt=k[1].toFixed(1),id=n+' '+lt+(b.hd&&b.hd.length>1&&s[5]?' '+h.id+' head':s[5]?' '+h.id.replace('Evo 9 ','').replace('VR-4 big port','VR-4')+' head':''),e={blk:1,id,ky:id+' '+lxN(s),bx:b.x*4+s[1],sd,wk:J[0][2],gk:s[9]?LXK[s[9]][2]*(b.g||z):b.sd+2,gn:s[9]===3?'O-ringed copper':s[9]?LXK[s[9]][0]==='MLS'?'MLS':'copper':'standard',kf,vb,fu,sp_:s[8],t:lt+' litres, put together part by part'};
   const rv=(lim,u)=>{const r=LXR[s[4]][3],g=LXG[s[8]][2];e.rs=lim+300+Math.min(r,g)*u;e.rk=g<=r?(s[8]?'valve springs':'standard valve springs'):(s[4]?'':'standard ')+'rods'};
   LITRE[id]=k[1];CRE[id]=c.id==='wrx'?8:c.id==='outlander'?9.5:8.5;
   if(own){const o0=EL(c).find(x=>x.id===h.w),D=DSPEC[c.id],o={T:D.T,lim:D.lim,best:D.best,win:D.win,sw:D.sw,c:D.c,ds:D.spool,sp:1.35,...o0},l0=LITRE[h.w],v=k[1]/l0,re=Math.pow(1/v,.35)*(b.ks.length>1?Math.sqrt(k[2]):1),rf=re*(1+fl*1.2),r5=x=>Math.round(x*rf/50)*50;
