@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="de687ddb85";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="c7061a5096";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3430,7 +3430,7 @@ const CAMS=[{id:'Standard',t:'Smooth and strong from low revs',a:0,b:0},{id:'264
 const camOf=(q,big)=>CAMS[q&&q.cam!=null?q.cam:big?KB.cam:0]||CAMS[0];
 // compression, as built: the ratio each engine left the factory with, or was put together with
 const CRE={RB20E:9.5,RB20DE:10,RB20DET:8.5,RB25DE:10,RB25DET:9,RB26DETT:8.5,RB28:8.6,RB30E:9,RB30ET:8.3,RB30DETT:8.5,SR20DET:8.5,SR20DE:10,SR22DET:8.8,EJ207:8,EJ20:10,EJ22G:8,EJ257:8.2,PR25:12,'PR25 turbo':9.5,'EJ20 built':8,'EJ22 built':8,'EJ25 built':8.2,'SR20 built':8.5,'SR22 built':8.8};
-const crDef=(c,q,big)=>big?9:own_(c)?CRE[engOf(c,q).id]:c.id==='evo65'?8.8:8.5;
+const crDef=(c,q,big)=>big?q&&q.lb?8.5:9:own_(c)?CRE[engOf(c,q).id]:c.id==='evo65'?8.8:8.5;
 const crs=(c,q,big)=>{const d=crDef(c,q,big),L=[];for(let v=8;v<=(own_(c)&&!engOf(c,q).psi?c.el?13:12:11);v+=.5)L.push(v);if(!L.includes(d))L.push(d);return L.sort((a,b)=>a-b)};
 const crOf=(c,q,big)=>q&&q.cr?clamp(q.cr/10,8,c.el?13:12):crDef(c,q,big);
 // fuel: k, power from the same air beside pump gas; sp, how much more exhaust it makes to spin the turbo
