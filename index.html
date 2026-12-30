@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="3a956a6e07";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="35fc7ec163";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3616,7 +3616,7 @@ function tacho(rpm,lim,o={}){TA.L={rpm,lim,o};const e=$('tac'),M=Math.ceil((lim+
 /* ---------- drag racing: engine, clutch, gearbox and tyres worked out in small steps, so times come from how you drive ---------- */
 // torque curve on full boost (share of the peak), ratios and weights of the two cars, driver included
 const DSPEC={
-  evo65:{m:1440,T:368,R:.317,Ie:.19,g:[2.785,1.950,1.407,1.031,.761],f:4.529,lim:7650,best:7100,psi:17,win:[5000,6250],sw:[6850,7550],cda:.70,spool:2.1,
+  evo65:{m:1440,T:368,R:.308,Ie:.19,g:[2.785,1.950,1.407,1.031,.761],f:4.529,lim:7650,best:7100,psi:17,win:[5000,6250],sw:[6850,7550],cda:.70,spool:2.1,
     c:[[8000,.52],[7500,.70],[7000,.82],[6500,.90],[5800,.97],[4800,1],[3200,1],[2600,.88],[2000,.62],[1000,.42]]},
   evo3:{m:1330,T:314,R:.306,Ie:.17,g:[2.750,1.684,1.160,.862,.617],f:5.443,lim:7550,best:7000,psi:15,win:[4800,5900],sw:[6750,7450],cda:.68,spool:2.4,
     c:[[8000,.50],[7500,.72],[7000,.85],[6200,.96],[5200,1],[3400,1],[2700,.86],[2000,.60],[1000,.40]]}};
