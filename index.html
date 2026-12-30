@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="24ff893cae";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="d27c12e212";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3958,8 +3958,18 @@ function lsProps(d,t,add,rnd){const put=(k,s,l,yaw,n,m=n,sink=.05)=>{const p=at(
 function lsSigns(t,R,pole){const d=t.d,U=[0,1,0],B=(s,uv,w,h,y)=>{for(const e of [1,-1]){const p=at(t,s,e*(d.hw+2.6));R([p.x,p.y+y,p.z],[-p.tz,0,p.tx],U,w,h,uv);pole(p.x,p.y,p.z+.06,y,.10)}},row=(s,r,go=4.6)=>{const c=at(t,s,0),w=2*(d.hw+go);for(const e of [1,-1]){const p=at(t,s,e*(d.hw+go));pole(p.x,p.y-1,p.z,7.6)}R([c.x,c.y+5.8,c.z],[-c.tz,0,c.tx],U,w,1.7,[0,r*128+2,1024,r*128+126])};
   row(0,8);row(LSA,9);row(LSB,11);[[1000,0],[2000,1],[2500,2],[2800,3],[LSB+940,0],[LSB+1940,1],[LSB+2440,2]].forEach(([s,i])=>B(s,[i*256,1536,i*256+256,1664],2.2,1.1,1.9));
   for(const s of [LSA,LSB])for(const e of [1,-1]){const p=at(t,s,e*(d.hw+.9));pole(p.x,p.y,p.z,.9,.18)}}
+/* what the quarter mile never lasts long enough to show. a real shape pushes more air than the strip's figure, tyres drag more and more as they stand up at speed,
+   an engine flat out for a minute gets hot and gives less, and over about 270 the body starts to lift and the wheel goes light */
+const LSP={cd:.15,rr:45,pc:372e3,tc:17,fade:.15,min:.72,hm:5,l0:74,l1:108};
+const lsLift=v=>sstep(LSP.l0,LSP.l1,v)*(1-.14*(MY().setup.wing||0));
+function lsHard(q,dt){const S=q.S,v=q.v;if(!q.go)return;
+  q.v=Math.max(0,v-dt*(.6*S.cda*q.tu.cda*LSP.cd*v*v/S.m+9.81*.013*Math.pow(v/LSP.rr,2)));
+  if(q.k0==null){q.k0=q.k;q.hs=0;q.m0=EN.max}
+  const w=q.mq&&q.mq.wet?Math.min(1,q.mq.wet):0,P=q.sh?0:Math.max(0,q.te*q.w*.86)*(1-.28*w),c=LSP.pc*(.55+.45*Math.min(1,v/60));
+  q.hs=Math.max(0,q.hs+dt*(P/c-1)/LSP.tc);const h=Math.max(0,q.hs-.75);q.k=q.k0*Math.max(LSP.min,1-LSP.fade*h);if(!EN.na)EN.max=q.m0-LSP.hm*h;
+  if(h>.25&&!q.hot&&mode==='race'){q.hot=1;big('Running hot: losing power',1800,'sm')}}
 /* the run. DG is there so the engine, turbo, tune and sound are the very ones the strip uses; ls marks the ones that have no tree and no other lane */
-function lsGrid(){CR=null;spOff();parts.forEach(p=>p.l=0);const q=dragCar(dId(save.car),dragTune(CAR(),MY().setup));q.ls=1;const c=newCar(0),p=at(st.t,0,1.2);DG={ls:1,ph:1,t:0,me:q,him:null,green:0,rt:[null,null],foul:[0,0],n:0,msg:0,c0:[0,0],lat:1.2,vl:0,sr:0,top:0,W:(Math.random()<.5?-1:1)*(1.6+Math.random()*3.6),sd:Math.random()*99,at0:Math.random()*6};
+function lsGrid(){CR=null;spOff();parts.forEach(p=>p.l=0);const q=dragCar(dId(save.car),dragTune(CAR(),MY().setup));q.ls=1;const c=newCar(0),p=at(st.t,0,1.2);DG={ls:1,ph:1,t:0,me:q,him:null,green:0,rt:[null,null],foul:[0,0],n:0,msg:0,c0:[0,0],lat:1.2,vl:0,sr:0,top:0,W:(Math.random()<.5?-1:1)*(2+Math.random()*4.2),sd:Math.random()*99,at0:Math.random()*6};
   Object.assign(c,{x:p.x,y:p.y,z:p.z,yaw:p.yaw,idx:p.i,s:0,prog:0,lat:1.2,base:1.2,q});cars.push(c)}
 const lsWind=()=>{const D=DG,s=D.me.x,t=D.t,ex=mix(1,.22,lsBlk(s,D.W>0?-1:1)),g=1+.42*Math.sin(t*1.7+D.sd)+.30*Math.sin(t*3.1+D.sd*2)+.22*Math.sin(t*.63+D.sd*3);return D.W*ex*g};
 function lsStep(dt){const I=inp,q=DG.me,t=st.t,d=st.d,run=mode==='race';DG.t+=dt;
@@ -3968,7 +3978,7 @@ function lsStep(dt){const I=inp,q=DG.me,t=st.t,d=st.d,run=mode==='race';DG.t+=dt
   if(run&&!q.go&&thr>.1&&!q.dead){q.go=true;DG.went=DG.t}
   const k=q.S,up=q.go&&q.lk&&!q.sh&&q.g<4&&!k.cvt&&q.w*RPM>Math.min(k.best,k.lim-150);
   if(q.nt>24&&!q.nx){q.nx=1;if(run)big('Nitrous bottle empty',1500,'sm')}
-  dragPhys(q,dt,thr,up);cvtWear(q,dt);if(up&&q.sh>SHT-.012){sound.shift();if(q.b>.5)me.crack=.40+Math.random()*.25}
+  dragPhys(q,dt,thr,up);lsHard(q,dt);cvtWear(q,dt);if(up&&q.sh>SHT-.012){sound.shift();if(q.b>.5)me.crack=.40+Math.random()*.25}
   // coming back down through the box
   if(q.go&&q.g>0&&!q.sh&&q.lk&&!k.cvt){const r=q.w*RPM*k.g[q.g-1]/k.g[q.g];if(r<k.best*(thr>.5?.80:.62)){q.g--;q.w=r/RPM}}
   // brakes. past the timing lights it stops itself in time, whatever you do
@@ -3977,12 +3987,12 @@ function lsStep(dt){const I=inp,q=DG.me,t=st.t,d=st.d,run=mode==='race';DG.t+=dt
   DG.sr+=((run||mode==='done'?I.steer:0)-DG.sr)*Math.min(1,dt*7);const v=q.v,w=lsWind(),lim=v*.16;
   if(DG.cr){const c=DG.cr;c.t+=dt;c.w*=1-dt*.55;c.y+=c.w*dt;q.v=Math.max(0,q.v-dt*(7.5+v*.05));if(q.v<2.2){q.v=0;q.go=false}q.wh=q.v;DG.vl*=1-dt*.8;DG.lat+=DG.vl*dt;const L=d.hw+6.2;if(Math.abs(DG.lat)>L){DG.lat=Math.sign(DG.lat)*L;if(!c.h){c.h=1;if(q.v>4){const f=Math.sign(DG.lat);me.dt=-9;dent(Math.min(40,q.v*.8),-f,.35);me.dt=-9;dent(Math.min(40,q.v*.6),-f*.2,1);sound.thud(1.1);camShake=.8;q.v*=.55;c.w*=-.5}}DG.vl=0}
     if(c.t>.35&&Math.random()<dt*40&&q.v>4)puff(me.x+(Math.random()-.5)*3,me.y+.3,me.z,(Math.random()-.5)*5,1+Math.random()*2,q.v*.3,.6,3,1.2,[.42,.36,.24],.35)}
-  else{const a=DG.sr*Math.min(4.6,v*.17)+w*v*.0042+DG.lat/d.hw*.22*sstep(8,30,v)+(off>0?Math.sin(DG.t*23)*2.2*sstep(10,50,v):0);
-    DG.vl+=a*dt;DG.vl*=1-dt*(I.steer?.9:1.7);DG.vl=clamp(DG.vl,-lim,lim);DG.lat+=DG.vl*dt;
+  else{const lf=lsLift(v),a=DG.sr*Math.min(4.6,v*.17)+w*v*.0042*(1+1.25*lf)+lf*(Math.sin(q.x*.0137+DG.sd)*1.1+Math.sin(q.x*.0331+DG.sd*3)*.9)+DG.lat/d.hw*.22*sstep(8,30,v)+(off>0?Math.sin(DG.t*23)*2.2*sstep(10,50,v):0);
+    DG.vl+=a*dt;DG.vl*=1-dt*(I.steer?.9:1.7)*(1-.45*lf);DG.vl=clamp(DG.vl,-lim,lim);DG.lat+=DG.vl*dt;
     if(off>0){q.v=Math.max(0,q.v-dt*(.8+off*2.2)*sstep(1,12,v));camShake=Math.max(camShake,.05+.10*sstep(5,60,v));if(!DG.of){DG.of=1;if(v>12)sound.thud(.3)}}else DG.of=0;
     if(off>.75&&v>33||off>2.4&&v>18){const s=Math.sign(DG.lat);DG.cr={t:0,w:-s*(1.6+v*.035),y:0,v,h:0};DG.vl+=s*Math.min(9,v*.09);big('Off the road',1800,'sm');sound.thud(.8);camShake=.6}
     else DG.lat=clamp(DG.lat,-d.hw-6,d.hw+6)}
-  if(v>40)camShake=Math.max(camShake,Math.min(.05,(v-40)*.0007));
+  if(v>40)camShake=Math.max(camShake,Math.min(.05,(v-40)*.0007)+.05*lsLift(v));
   if(q.go&&!DG.cr){const vv=Math.max(q.v,.5);if(x0<LSA&&q.x>=LSA){DG.k0=DG.t-(q.x-LSA)/vv;DG.top=0;if(run){sound.beep(980,.12);big('Timing',1100,'sm')}}if(run&&q.x>=LSA)DG.top=Math.max(DG.top,q.v);if(run&&x0<LSB&&q.x>=LSB&&DG.k0!=null){DG.km=DG.t-(q.x-LSB)/vv-DG.k0;DG.rl=q.g>=4&&!k.cvt&&q.w*RPM>k.lim*.975;lsEnd()}}
   const c=me,p=at(t,q.x,DG.lat);DG.hd=mix(DG.hd||0,Math.atan2(DG.vl,Math.max(6,v))*1.25,Math.min(1,dt*9));
   c.x=p.x;c.z=p.z;c.yaw=p.yaw-DG.hd+(DG.cr?DG.cr.y:0);c.vF=v;c.vx=p.tx*v-p.tz*DG.vl;c.vz=p.tz*v+p.tx*DG.vl;c.vL=0;c.yr=0;c.delta=-DG.sr*.10*(1+6/(4+v));const sl=Math.max(0,q.wh-v);
@@ -3995,7 +4005,7 @@ function lsStep(dt){const I=inp,q=DG.me,t=st.t,d=st.d,run=mode==='race';DG.t+=dt
 function lsEnd(){const s=DG.km,k=recKey(),b=save.best[k];mode='done';endT=T;DG.ro=1;DG.nb=!b||s<b;big(kmT(s),3200,'sm');sound.beep(980,.12);sound.beep(1310,.3,.13);
   if(bot)return;if(DG.nb){save.best[k]=s;lbAdd(st.d.id,s,dId(save.car),save.dnight?2:0);(save.lst=save.lst||{})[k]=Math.round(DG.top*36)/10}store();if(DG.nb||!ghost){try{localStorage.removeItem(gKey())}catch(e){}const g=gT;keepGhost();gT=g}}
 function lsResults(){if(mode!=='done'||!DG||!DG.ls||RP.on)return;DG.shown=1;big('');show('res');const q=DG.me,s=DG.km,b=save.best[recKey()],row=(a,c,k='')=>`<tr${k?` class="${k}"`:''}><td>${a}</td><td>${c}</td></tr>`;
-  const o=s?kmO(s):0,tip=EN.b||EN.tb||EN.bb?enTx():DG.cr?`Off the road at ${Math.round(DG.cr.v*3.6)} km/h. Small corrections, and hold it into the wind in the open.`:!s?'No timed run. Hold the gas and keep it straight for four kilometres.':o>380?'Quicker than the outright record here, a bike at 380 km/h.':o>348?'Quicker than the 1996 car record here: 348 km/h.':DG.rl?'It ran out of revs in top. Taller gears would go faster.':o>316?'Past Ray Williams’ 316 km/h from March 1996. The 348 is next.':'The car record here from 1996 is 348 km/h.';
+  const o=s?kmO(s):0,tip=EN.b||EN.tb||EN.bb?enTx():DG.cr?`Off the road at ${Math.round(DG.cr.v*3.6)} km/h. Small corrections, and hold it into the wind in the open.`:!s?'No timed run. Hold the gas and keep it straight for four kilometres.':o>380?'Quicker than the outright record here, a bike at 380 km/h.':o>348?'Quicker than the 1996 car record here: 348 km/h.':q.hot?'It got hot and lost power on the way. Less boost, water-meth, or easing up to speed will help.':DG.rl?'It ran out of revs in top. Taller gears would go faster.':o>316?'Past Ray Williams’ 316 km/h from March 1996. The 348 is next.':'The car record here from 1996 is 348 km/h.';
   $('rh').textContent=!s?EN.b?enNm():EN.bb?'CVT belt broken':'No time':kmT(s);$('rt').className='slip';
   $('rt').innerHTML=(s?row('Flying kilometre',kmT(s),'me')+row('Time',s.toFixed(3)+' s')+row('Top speed',Math.round(DG.top*36)/10+' km/h'):'')+(b?row(DG.nb&&s?'New best':'Best',kmT(b)):'')+(s?row('Crosswind',Math.round(Math.abs(DG.W)*3.6)+' km/h from the '+(DG.W>0?'left':'right')):'')+`<tr class="un"><td colspan="2">${tip}</td></tr>`+knRow();
   $('next').hidden=true;$('again').hidden=false;$('again').textContent='Run again';$('again').disabled=false;nAgainUI();lbNote()}
