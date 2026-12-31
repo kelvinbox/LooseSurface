@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="ebeb4ce5f8";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="905574badc";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1129,7 +1129,7 @@ function paintAtlas(D,opt){
     const W0=k3?[.975,.93,.835,.24,.33,.36]:sal?[.93,.89,.80,.17,.255,.285]:[.99,.95,.86,.06,.15,.17];
     // windscreen: a gentle sweep across the cowl and the header, sides that follow the pillars at an even width, rounded top corners
     const scr=SCR(D,W0);
-    poly('#0b0c0e','plastic',scr(.024));poly('#0e1418','glass',scr(0));
+    if(D.tail)poly('#0b0c0e','plastic',scr(.024).map(p=>p[0]>.72?[p[0]+.034,p[1]]:p));poly('#0b0c0e','plastic',scr(.024));poly('#0e1418','glass',scr(0));
     poly('#0b0c0e','plastic',[[gR[0]+.03,-.62],[gR[0]+.03,.62],[gR[1]-.05,.74],[gR[1]-.05,-.74]]);poly('#0e1418','glass',[[gR[0],-.57],[gR[0],.57],[gR[1],.68],[gR[1],-.68]]);
     for(let i=1;i<7;i++){const z=mix(gR[0],gR[1],i/7);line([[z,-.55],[z,.55]],.004,'#2a2a2a','glass')}
     if(D.tail){poly('#c90a14','decal',scr(0,W0[5]+.185,W0[5],.055)); // the Tommi Makinen Edition strip, always on this one
@@ -1137,7 +1137,7 @@ function paintAtlas(D,opt){
     else if(rally){poly('#16181c','decal',scr(0,W0[5]+.185,W0[5],.055));
       const w=UV.T([0,0,W0[5]+.092]),keep=T;T=[1,0,0,1,0,0];both('#ffffff','decal',c=>{c.save();c.translate(w[0],w[1]);c.rotate(Math.PI/2);c.font='italic 900 34px "Barlow Condensed",Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('LOOSE SURFACE',0,0);c.restore()});T=keep}
     if(!D.e1)line([[W0[0]-.01,-.1],[W0[2]-.06,-.62]],.012);if(!D.e1)line([[W0[0]-.03,.45],[W0[1]-.10,-.02]],.012);
-    if(D.e1){}else line([[1.05,-.74],[1.02,0],[1.05,.74]],.012);if(D.e1){}else if(k3)two(s=>line([[1.05,s*.74],[1.55,s*.728],[1.82,s*.700],[1.95,s*.668],[2.03,s*.648],[2.10,s*.640]],.007));else two(s=>line(D.tail?[[1.05,s*.74],[1.7,s*.72],[1.95,s*.665],[2.12,s*.640]]:[[1.05,s*.74],[1.7,s*.72],[2.0,s*.63],[2.06,0]],.007));
+    if(D.e1||D.tail){}else line([[1.05,-.74],[1.02,0],[1.05,.74]],.012);if(D.e1){}else if(k3)two(s=>line([[1.05,s*.74],[1.55,s*.728],[1.82,s*.700],[1.95,s*.668],[2.03,s*.648],[2.10,s*.640]],.007));else two(s=>line(D.tail?[[.82,s*.750],[1.05,s*.74],[1.7,s*.72],[1.95,s*.665],[2.12,s*.640]]:[[1.05,s*.74],[1.7,s*.72],[2.0,s*.63],[2.06,0]],.007));
     if(D.e1)e1Top({poly,line,circ,both,scr,two,gR,BODY});
     else if(k3){two(s=>{poly('#0a0a0b','plastic',[[1.542,s*.044],[1.538,s*.378],[1.318,s*.398],[1.318,s*.044]]);line([[1.548,s*.040],[1.544,s*.384]],.005,'rgba(5,0,2,.4)','paint');line([[2.0,s*.355],[1.55,s*.430],[1.04,s*.550]],.010,HI,'paint')});poly('#0a0a0b','plastic',[[1.27,-.44],[1.25,-.555],[1.155,-.585],[1.165,-.455]]);for(let i=0;i<6;i++)line([[1.25-i*.016,-.455],[1.24-i*.016,-.57]],.003,'#3a3d41','metal');two(s=>circ('#0c0c0d','plastic',1.075,s*.30,.012));line([[-1.62,-.66],[-1.59,0],[-1.62,.66]],.007);two(s=>line([[-1.62,s*.66],[-2.10,s*.62]],.007))}
     else if(D.tail){two(s=>{const v=TMV.map(p=>[p[0],s*p[1]]);poly('#090a0b','plastic',v);both('#8d9194','metal',c=>{const pa=(dz,dx)=>{c.beginPath();TMV.forEach((a,i)=>i?c.lineTo(a[0]+dz,s*(a[1]+dx)):c.moveTo(a[0]+dz,s*(a[1]+dx)));c.closePath()};c.save();pa(0,0);c.clip();pa(.040,-.020);c.fill();pa(.040,-.020);c.clip();c.strokeStyle='#33363a';c.lineWidth=.0026;c.beginPath();for(let k=-1;k<1;k+=.0125){c.moveTo(1.55,k);c.lineTo(1.80,k+.25);c.moveTo(1.55,k);c.lineTo(1.80,k-.25)}c.stroke();c.restore()});
