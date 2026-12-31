@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="c38aa36143";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="ebeb4ce5f8";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -734,6 +734,8 @@ function dragWing(m,edge,q){const uv=swUV('boot'),z0=-1.50,z1=-2.40-q*.10,y0=edg
 }
 // Evo 3 bonnet: flat over the nose, then the middle lifts between two creases that spread towards the screen
 const crx3=z=>curve([[2.0,.330],[1.60,.400],[1.05,.520]],z);
+// the 6.5's bonnet vents, measured off a photo of a real one: two small slanted openings close to the middle
+const TMV=[[1.605,.072],[1.580,.345],[1.640,.352],[1.722,.318],[1.772,.225],[1.782,.082],[1.765,.070]];
 function hood3(X,z){if(z<1)return 0;const w=Math.abs(X)/crx3(z),f=sstep(1.98,1.52,z);return f*(.019*(1-sstep(.93,1.08,w))+.005*(1-w*w)*(w<1?1:0)-.006*Math.exp(-Math.pow((w-1.18)/.12,2)))*sstep(1.0,1.10,z)}
 // Evo 3 body from photos: three sets of heights (nose, doors, tail) that melt into each other along the side, so every crease can sit where it should
 const E3={F:[.19,.225,.240,.249,.262,.285,.34,.40,.432,.446,.458,.480,.510,.532,.546,.554,.600,.632,.641,.667],
@@ -877,7 +879,7 @@ function carBody(D,wing,q=0){
   const U=D.out?OUV:D.s14?UV:D.c33?LUV:UV;m.grid('t',c=>[c[0],0,c[2]],U.T,D===HATCH?16:44,D===HATCH?64:84,top);m.t=m.t.filter(t=>{if(t.g!=='t')return true;const Z=t.v.map(p=>p[2]),x=Math.max(...t.v.map(p=>Math.abs(p[0])));return !(Math.max(...Z)<D.zA-.20&&Math.min(...Z)>D.zD+.32&&x<.74)}); // open under the glass
   if(D.tail){ // rims round the two vents, and a hollow under each
     const sy=(X,z)=>{const s0=z/.965;return edge(s0)+.032*(1-Math.pow(X/(wAt(Math.min(s0,zc))*sh),2))*sstep(0,.55,L-s0)+hood(X,s0)};
-    for(const s of [1,-1]){const v=[[1.53,.110],[1.51,.390],[1.320,.445],[1.325,.085]];v.forEach((a,i)=>{const b=v[(i+1)%4],h=i===2?.015:.0095;m.tube('vr'+s+i,swUV('paint'),6,8,(t,k)=>{const z=mix(a[0],b[0],k),X=s*mix(a[1],b[1],k),q=t*Math.PI*2,dx=b[1]-a[1],dz=b[0]-a[0],l=Math.hypot(dx,dz);return [X+s*Math.cos(q)*.010*-dz/l,sy(X,z)+Math.sin(q)*h,z+Math.cos(q)*.010*dx/l]})})}}
+    for(const s of [1,-1]){TMV.forEach((a,i)=>{const v=TMV,b=v[(i+1)%v.length],h=.0055;m.tube('vr'+s+i,swUV('paint'),6,8,(t,k)=>{const z=mix(a[0],b[0],k),X=s*mix(a[1],b[1],k),q=t*Math.PI*2,dx=b[1]-a[1],dz=b[0]-a[0],l=Math.hypot(dx,dz);return [X+s*Math.cos(q)*.007*-dz/l,sy(X,z)+Math.sin(q)*h,z+Math.cos(q)*.007*dx/l]})})}}
   // cabin
   const rz=(z,u)=>z-(z>.0?.13*sstep(0,.9,z):-.09*sstep(-.7,D.zD,z))*u*u;
   const yb=z=>edge(z)-.03,xr=(y,z)=>((D.cab||.80)-(D.tum||.40)*Math.max(0,y-yb(z))-(D.brl||0)*Math.pow(Math.max(0,y-yb(z)),2))*(D.tap?1-D.tap*sstep(1.70,2.25,-z)-(D.out?.06*sstep(2.10,2.24,-z):0):1);
@@ -1138,13 +1140,13 @@ function paintAtlas(D,opt){
     if(D.e1){}else line([[1.05,-.74],[1.02,0],[1.05,.74]],.012);if(D.e1){}else if(k3)two(s=>line([[1.05,s*.74],[1.55,s*.728],[1.82,s*.700],[1.95,s*.668],[2.03,s*.648],[2.10,s*.640]],.007));else two(s=>line(D.tail?[[1.05,s*.74],[1.7,s*.72],[1.95,s*.665],[2.12,s*.640]]:[[1.05,s*.74],[1.7,s*.72],[2.0,s*.63],[2.06,0]],.007));
     if(D.e1)e1Top({poly,line,circ,both,scr,two,gR,BODY});
     else if(k3){two(s=>{poly('#0a0a0b','plastic',[[1.542,s*.044],[1.538,s*.378],[1.318,s*.398],[1.318,s*.044]]);line([[1.548,s*.040],[1.544,s*.384]],.005,'rgba(5,0,2,.4)','paint');line([[2.0,s*.355],[1.55,s*.430],[1.04,s*.550]],.010,HI,'paint')});poly('#0a0a0b','plastic',[[1.27,-.44],[1.25,-.555],[1.155,-.585],[1.165,-.455]]);for(let i=0;i<6;i++)line([[1.25-i*.016,-.455],[1.24-i*.016,-.57]],.003,'#3a3d41','metal');two(s=>circ('#0c0c0d','plastic',1.075,s*.30,.012));line([[-1.62,-.66],[-1.59,0],[-1.62,.66]],.007);two(s=>line([[-1.62,s*.66],[-2.10,s*.62]],.007))}
-    else if(D.tail){two(s=>{const v=[[1.53,s*.110],[1.51,s*.390],[1.320,s*.445],[1.325,s*.085]];poly('#0a0a0b','plastic',v);both('#34373b','metal',c=>{c.save();c.beginPath();v.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.clip();c.lineWidth=.004;c.beginPath();for(let k=-1;k<1;k+=.018){c.moveTo(1.3,k);c.lineTo(1.52,k+.22);c.moveTo(1.3,k);c.lineTo(1.52,k-.22)}c.stroke();c.restore()});
-        line([v[2],v[3]],.012,'rgba(255,255,255,.22)','paint');line([v[0],v[1]],.010,'rgba(5,0,2,.45)','paint');line([[2.06,s*.36],[1.62,s*.455],[1.10,s*.56]],.012,HI,'paint');line([[2.05,s*.375],[1.62,s*.470],[1.10,s*.575]],.006,'rgba(255,255,255,.12)','paint');
+    else if(D.tail){two(s=>{const v=TMV.map(p=>[p[0],s*p[1]]);poly('#090a0b','plastic',v);both('#8d9194','metal',c=>{const pa=(dz,dx)=>{c.beginPath();TMV.forEach((a,i)=>i?c.lineTo(a[0]+dz,s*(a[1]+dx)):c.moveTo(a[0]+dz,s*(a[1]+dx)));c.closePath()};c.save();pa(0,0);c.clip();pa(.040,-.020);c.fill();pa(.040,-.020);c.clip();c.strokeStyle='#33363a';c.lineWidth=.0026;c.beginPath();for(let k=-1;k<1;k+=.0125){c.moveTo(1.55,k);c.lineTo(1.80,k+.25);c.moveTo(1.55,k);c.lineTo(1.80,k-.25)}c.stroke();c.restore()});
+        circ('#141012','plastic',1.205,s*.335,.010);line([[2.06,s*.36],[1.62,s*.455],[1.10,s*.56]],.012,HI,'paint');line([[2.05,s*.375],[1.62,s*.470],[1.10,s*.575]],.006,'rgba(255,255,255,.12)','paint');
         const f=P=>P.map(p=>[p[0],s*p[1]]),bk=sm([[.985,.97],[1.015,.835],[1.06,.782],[1.13,.758],[1.22,.757],[1.32,.768],[1.42,.788],[1.52,.815],[1.60,.845]]);
         poly('#121316','decal',f([...bk,[1.60,.97]]));for(let i=0;i<9;i++){const z=1.16+i*.036;poly(`rgba(201,206,210,${(.13+.035*i).toFixed(2)})`,'decal',f([[z,.97],...bk.filter(p=>p[0]>z+.10*(.97-p[1])/.27),[1.60,.97]]))}
         for(const [a,b,c,d] of [[1.13,.800,1.30,.782],[1.17,.822,1.36,.800],[1.23,.842,1.41,.818]])line(f([[a,b],[c,d]]),.0035,'rgba(214,218,221,.75)','decal');
         line(f(sm([[.925,.99],[.934,.875],[.948,.812],[.972,.765],[1.007,.727],[1.055,.707],[1.11,.701],[1.30,.706],[1.60,.716]])),.014,'#ffffff','decal')});
-      poly('#0a0a0b','plastic',[[1.27,.500],[1.17,.470],[1.155,.530]]);
+      for(let i=0;i<6;i++)poly('rgba(20,0,3,.13)','paint',[[1.600-i*.020,.604],[1.545-i*.014,.579-i*.002],[1.470,.553],[1.462,.655],[1.545-i*.014,.629+i*.002]]);poly('#070708','plastic',[[1.482,.557],[1.455,.549],[1.448,.659],[1.476,.652]]);line([[1.452,.547],[1.444,.661]],.005,'rgba(255,255,255,.30)','paint'); // the little duct on the left
       line([[-1.70,-.68],[-1.67,0],[-1.70,.68]],.007);two(s=>line([[-1.70,s*.68],[-2.12,s*.66]],.007));}
     else if(sal){ // bonnet: two big side vents, a small inlet and creases
       two(s=>{poly('#0a0a0b','plastic',[[1.58,s*.20],[1.58,s*.54],[1.30,s*.56],[1.30,s*.24]]);for(let i=0;i<5;i++)line([[1.55-i*.055,s*.215],[1.545-i*.055,s*.545]],.014,'#3a3c40','metal');line([[2.0,s*.40],[1.62,s*.62],[1.1,s*.66]],.010,HI,'paint')});
