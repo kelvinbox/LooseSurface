@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="23af4b2344";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="5c741a0f95";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1517,7 +1517,7 @@ function e1Shell(){if(e1Raw)return e1Raw;const s=atob(E1D.m),b=new Uint8Array(s.
   o+=4*nv;const R=new Float32Array(nt*24);let hw=0;for(let i=0;i<nt*3;i++){let d=0,k=0,v;do{v=b[o++];d|=(v&127)<<k;k+=7}while(v>127);const j=d?hw-d:hw++;R.set(Q.subarray(j*8,j*8+8),i*8)}
   // the walls of the recesses round the tail lamps face sideways or up, so they were picking up amber or body paint. black, like the rubber they are. the same for slivers down in the shut line over the bumper
   {const b=sw('tyre');for(let t=0;t<nt;t++){const V=[0,1,2].map(k=>t*24+k*8),v=R[V[0]+7]*AT,X=V.map(o=>Math.abs(R[o])),Y=V.map(o=>R[o+1]),Z=V.map(o=>R[o+2]),mx=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);if(Math.max(...Z)>-1.80||v>1074)continue;
-    const side=v<612,big=Math.max(...[0,1,2].map(k=>Math.hypot(X[k]-X[(k+1)%3],Y[k]-Y[(k+1)%3],Z[k]-Z[(k+1)%3])));if(side?mx<.79&&Math.min(...X)>.30&&y0>.655&&y1<.852:mx<.87&&y0>.655&&y1<.855||big<.034&&y0>.590&&y1<.6105&&mx<.86)for(const o of V){R[o+6]=b[0]/AT;R[o+7]=b[1]/AT}}}
+    const side=v<612,big=Math.max(...[0,1,2].map(k=>Math.hypot(X[k]-X[(k+1)%3],Y[k]-Y[(k+1)%3],Z[k]-Z[(k+1)%3])));if(side?mx<.79&&Math.min(...X)>.30&&y0>.655&&y1<.852:mx<.87&&y0>.655&&y1<.855||big<.034&&y0>.590&&y1<.6105&&mx<.86)for(const o of V){R[o+6]=b[0]/AT;R[o+7]=b[1]/AT}else if(!side&&big<.06&&y0>.575&&y1<.612&&mx<.93)for(const o of V){const u=E1C[2]([R[o],R[o+1]]);R[o+6]=u[0]/AT;R[o+7]=u[1]/AT}}}
   // a pinhole each side of the boot, under a lip a few millimetres high: a strip of the same paint behind it. no point of the model is touched
   const F=[],LP=[[1,[[.560,.986,-1.754],[.565,.987,-1.754],[.572,.990,-1.755],[.581,.991,-1.749],[.585,.990,-1.746],[.604,.990,-1.748],[.612,.990,-1.753],[.622,.984,-1.755],[.632,.980,-1.759]]],[-1,[[.556,.986,-1.758],[.561,.988,-1.758],[.564,.991,-1.758],[.571,.992,-1.750],[.586,.990,-1.740],[.602,.9895,-1.746],[.606,.9905,-1.752],[.613,.9905,-1.757],[.621,.9895,-1.760],[.629,.985,-1.762],[.632,.980,-1.759]]]];
   for(const [q,L] of LP)for(let i=0;i<L.length-1;i++){const f=(p,d)=>{const P=[q*p[0],p[1]-d,p[2]+(d>0?-.004:-.0006)],u=E1C[1](P);return [...P,q*.087,.996,-.02,u[0]/AT,u[1]/AT]},a=f(L[i],-.0011),b=f(L[i+1],-.0011),c=f(L[i+1],.016),d=f(L[i],.016);F.push(...(q>0?[a,b,c,a,c,d]:[a,c,b,a,d,c]).flat())}
@@ -1540,10 +1540,17 @@ function e1Load(done){Promise.all(E1D.i.map(d=>new Promise((ok,no)=>{const i=new
     // boot lid corners: the shading rolls over the edge there the way it does along the rest of the lid, and the crease below them goes
     const px=(X,Y,k)=>o[(Y*w+X)*4+k];for(let y=612+175;y<612+353;y++){const f=y-612,e=Math.round(f<240?72+(f-100)*.043:f<300?78+(f-240)*.067:82+(f-300)*.29),W=sstep(175,255,f);for(let k=0;k<2;k++){const a=px(e+44,y,k),b=px(e-6,y,k);for(let X=e-6;X<e+44;X++){const t=sstep(e-6,e+40,X),i=(y*w+X)*4+k;o[i]=mix(o[i],mix(b,a,t),W)}}}
     for(let y=1075+40;y<1075+118;y++)for(const [A,B] of [[186,240],[1113,1167]])for(let k=0;k<2;k++){const av=X=>{let m=0;for(let q=-9;q<10;q++)m+=px(X,Math.min(y+q,1075+120),k);return m/19},a=av(A),b=av(B);for(let X=A+1;X<B;X++){const n=(y*w+X)*4+k,t=(X-A)/(B-A);o[n]=mix(o[n],mix(a,b,t),Math.min(1,t*5,(1-t)*5)*sstep(1075+40,1075+58,y))}}
+    // the lower lip of each lamp: the ripple along it is smoothed out sideways
+    for(const [A,B,y0,y1] of [[92,318,205,245],[340,425,205,245],[928,1013,205,245],[1035,1262,205,245],[436,917,125,217]])for(let y=1075+y0;y<1075+y1;y++)for(let k=0;k<2;k++){const L=[];for(let X=A;X<=B;X++)L.push(o[(y*w+X)*4+k]);for(let X=A;X<=B;X++){const h=Math.min(22,X-A,B-X);let m=0;for(let q=-h;q<=h;q++)m+=L[X-A+q];o[(y*w+X)*4+k]=m/(2*h+1)}}
     x.drawImage(I[2],0,0);
     // stray shading on the boot: the lid corners, under the brake light, and nicks along the lip
     x.fillStyle='#fff';for(const [X,Y,W,H] of [[172,8,136,38],[1048,8,130,38],[505,48,340,18],[200,46,30,64],[1123,46,30,64]])x.fillRect(X,1075+Y,W,H);
     for(const [X,Y,W,H] of [[66,164,26,14],[72,231,18,12],[150,388,32,18]])x.drawImage(c,X,612+Y-H-2,W,H,X,612+Y,W,H);
+    // two shadow lines along the edges of the roof
+    x.fillRect(580,612+238,600,22);
+    // the shut lines round the tail lamps and over the bumper: the rough ones go, and even ones are drawn in the same places
+    x.fillRect(50,1075+110,1250,181);x.strokeStyle='#1b1b1b';x.lineJoin=x.lineCap='round';const ln=(p,W,end)=>{x.lineWidth=W;x.beginPath();p.forEach((a,i)=>x[i?'lineTo':'moveTo'](...a));if(end)x.closePath();x.stroke()},T=(p,q)=>[(.98-q*p[0])*690,1075+(1.02-p[1])*690];
+    ln(E1TL.panel.map(p=>T(p,1)),3.4,1);for(const q of [1,-1]){ln(E1TL.li.map(p=>T(p,q)),3.4,1);ln(E1TL.lo.map(p=>T(p,q)),3.4,1);ln([T([.4965,.662],q),T([.4905,.606],q)],3,0)}ln([[62,1361.5],[1290,1361.5]],4,0);
     E1I=c;gl.activeTexture(gl.TEXTURE12);E1N=texFrom(o,w,AT);E1D.i=[];done&&done()}).catch(()=>{})}
 // the tail lamps' outlines, straight along the model's own shut lines
 const E1TL={panel:[[-.374,.842],[.374,.842],[.3655,.772],[.357,.7015],[-.357,.7015],[-.3655,.772]],li:[[.3775,.842],[.510,.842],[.5025,.752],[.494,.6655],[.3605,.6655],[.3605,.700]],lo:[[.5185,.842],[.676,.8395],[.763,.834],[.812,.826],[.836,.811],[.850,.787],[.857,.752],[.859,.722],[.857,.700],[.850,.684],[.836,.6755],[.800,.6725],[.503,.6655],[.5105,.752]],
