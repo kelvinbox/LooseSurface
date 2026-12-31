@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="9d4f78e266";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="06fb1130e6";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -4868,8 +4868,7 @@ addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(con
 function readInput(){
   if(bot){Object.assign(inp,botInput());return}
   const K=(...a)=>a.some(k=>keys[k])?1:0;let s=touch.steer+K('ArrowRight','KeyD')-K('ArrowLeft','KeyA'),g=Math.max(touch.gas,K('ArrowUp','KeyW')),b=Math.max(touch.brake,K('ArrowDown','KeyS')),h=Math.max(touch.hand,K('Space')),sh=Math.max(touch.shift||0,K('Space','ShiftLeft','ShiftRight','KeyE'));
-  const gp=PAD.get();
-  if(gp){const x=gp.axes[0]||0;if(Math.abs(x)>.12)s+=Math.sign(x)*(Math.abs(x)-.12)/.88;s+=(gp.buttons[15]?.pressed?1:0)-(gp.buttons[14]?.pressed?1:0);g=Math.max(g,gp.buttons[7]?.value||0);b=Math.max(b,gp.buttons[6]?.value||0);const A0=gp.buttons[0]?.pressed&&!PAD.eat;h=Math.max(h,A0||gp.buttons[2]?.pressed?1:0);sh=Math.max(sh,A0||gp.buttons[5]?.pressed?1:0)}inp.shift=sh;
+  const gp=PAD.get(),wl=gp&&WHL.read(gp);if(wl){s+=wl.s;g=Math.max(g,wl.g);b=Math.max(b,wl.b);h=Math.max(h,wl.h);sh=Math.max(sh,wl.u)}else if(gp){const x=gp.axes[0]||0;if(Math.abs(x)>.12)s+=Math.sign(x)*(Math.abs(x)-.12)/.88;s+=(gp.buttons[15]?.pressed?1:0)-(gp.buttons[14]?.pressed?1:0);g=Math.max(g,gp.buttons[7]?.value||0);b=Math.max(b,gp.buttons[6]?.value||0);const A0=gp.buttons[0]?.pressed&&!PAD.eat;h=Math.max(h,A0||gp.buttons[2]?.pressed?1:0);sh=Math.max(sh,A0||gp.buttons[5]?.pressed?1:0)}inp.shift=sh;
   if(save.auto&&!b)g=1;inp.steer=clamp(s,-1,1);inp.gas=b?0:g;inp.brake=b;inp.hand=h}
 const nextCam=()=>{save.cam=[3,2,0,1][save.cam]??0;store()}; // behind, driver's seat, bonnet, bumper
 // sideways on a phone or tablet: take the whole screen where the browser allows it (iPhones keep that for video)
@@ -4950,7 +4949,7 @@ $('ask').addEventListener('submit',e=>{e.preventDefault();if($('aska').value.tri
 for(const k of ['vfx','vco']){if(!(save[k]>=0&&save[k]<=100))save[k]=100;const e=$(k),f=()=>{e.nextElementSibling.textContent=e.value+'%'};e.value=save[k];f();
   e.addEventListener('input',()=>{save[k]=+e.value;f();sound.vol()});e.addEventListener('change',()=>{store();sound.start();if(k==='vco')say('Medium left, long');else setTimeout(()=>{sound.thud(.9);sound.beep(880,.25,.1)},60)})}
 const tog=(id,k,f)=>$(id).addEventListener('click',()=>{save[k]=!save[k];store();menu();f&&f()});
-tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad&&!LV;ql=save.fast?2:0;RS=1;fr=slow=0};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('dmd','dmd');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{sound.vol();menu()});tog('flip','flip');
+tog('trim','rally',()=>{repaint();if(DG)resetGrid()});const quality=()=>{HDR=!!HDRS&&!save.fast&&!quality.bad&&!LV;ql=save.fast?2:0;RS=1;fr=slow=0;if(typeof GV!=='undefined'){GV.m.clear();GV.k=null}};tog('gfx','fast',quality);tog('ten','ten',()=>{if(DG)resetGrid()});$('vc').addEventListener('click',()=>{save.co=((save.co|0)+1)%VOICES.length;store();menu();sound.start();say('Medium left, long')});tog('auto','auto');tog('dmg','dmg');tog('dmd','dmd');tog('gst','ghost',resetGrid);tog('snd','sound',()=>{sound.vol();menu()});tog('flip','flip');
 $('plate').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7);MY().plate=e.target.value;store();clearTimeout(menu.t);menu.t=setTimeout(repaint,250)});
 $('go').addEventListener('click',()=>onl&&DR()?NT.re?nRematch(NT.re):nLobby():begin());$('again').addEventListener('click',()=>nAgain());$('re').addEventListener('click',begin);$('res2').addEventListener('click',()=>pause(false));
 const home=()=>{lgOff();rvOff();spOff();wstEnd();nLeave();nOff();mode='menu';paused=false;lens=0;toRound();show('menu');tab(DU?'t5':'t0');menu();$('tune').hidden=false;if(DU)duShow()};
@@ -4980,12 +4979,21 @@ function step(dt){
   rules(dt);
 }
 let last=0,slow=0,fr=0,capd=0;const HZ=1/120;
+// picture quality on a console: a ladder, remembered for the menu and for each stage. it steps down when drawing is slow, puts everything back if that bought no speed, and climbs again once there is time to spare
+const GV={L:[[1,1],[.86,1],[.74,1],[1,0],[.86,0],[.74,0],[.66,0]],m:new Map(),k:null,n:0,sum:0,sl:0};
+function gvSet(g){const top=HDRS&&!save.fast&&!quality.bad&&!LV;let [r,h]=GV.L[g.i];RS=r;HDR=!!(top&&h)}
+function gvn(dt){const key=mode==='race'||mode==='count'?'s'+stageI():'menu';let g=GV.m.get(key);if(!g){g={i:0,ok:0,wait:8,t0:0,up:0,fix:0};if(!(HDRS&&!save.fast&&!quality.bad&&!LV))g.i=g.lo=3;else g.lo=0;GV.m.set(key,g)}
+  if(GV.k!==key){GV.k=key;GV.n=-30;GV.sum=GV.sl=0;gvSet(g)}
+  if(++GV.n<=0)return;GV.sum+=Math.min(dt,.1);GV.sl+=dt>.024?1:0;if(GV.n<90)return;const avg=GV.sum/90,sl=GV.sl,to=i=>{g.i=i;gvSet(g);GV.n=-12};GV.n=0;GV.sum=GV.sl=0;if(g.fix)return;
+  if(sl>45){g.ok=0;if(g.up){g.up=0;g.wait*=4;to(g.i+1);return} // the step up was one too many
+    if(g.i===g.lo)g.t0=avg;if(g.i<GV.L.length-1)to(g.i+1);else if(avg>g.t0*.88){g.fix=1;to(g.lo)}} // no faster for being blurry, so the picture is not what is slow
+  else if(sl<5){if(g.up&&g.ok>=2)g.up=0;if(++g.ok>=g.wait&&g.i>g.lo){g.ok=0;g.up=1;to(g.i-1)}}else g.ok=0}
 function frame(n){
   requestAnimationFrame(frame);const dt=Math.min(.1,(n-last)/1000||.016);last=n;
   if(document.hidden||window.HOLD)return;
   // drop resolution if the phone cannot hold the frame rate
   // a console settles it on the menu too, because slow drawing makes the buttons feel dead. a slightly softer picture goes first, the lighting effects after that
-  if(LEAN){fps_+=(1/Math.max(dt,.001)-fps_)*.03;if(!paused){fr++;slow+=dt>.024?1:0;if(fr===90){if(slow>45){if(RS>.75)RS*=.86;else if(HDR&&!save.fast){HDR=false;RS=1}else if(RS>.5)RS*=.86}fr=slow=0}}}
+  if(LEAN){fps_+=(1/Math.max(dt,.001)-fps_)*.03;if(!paused)gvn(dt)}
   else if(mode==='race'&&!paused){fr++;slow+=dt>.024?1:0;capd+=dt>.031&&dt<.036?1:0;if(fr===90){const cap=capd>76;capd=0;if(slow>45&&cap&&(ql||quality.lp)&&!save.fast){ql=0;quality.lp=1} // held at a steady 30 by the phone itself, as in Low Power Mode: turning things down gains nothing
     else if(slow>45){if(ql<2)ql++;else if(HDR&&!save.fast)HDR=false;else if(ql<3)ql++}fr=slow=0}}
   tick(dt);render()}
@@ -5010,7 +5018,7 @@ function boot(){
     let k=0;try{stepAt('');k=+(sessionStorage.getItem('gfx')||0);sessionStorage.setItem('gfx',k+1);localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:Math.min(3,LV+1),n:NOTE_,t:Date.now(),x:XBOX?1:0}))}catch(x){k=9}
     if(k<2){$('load').textContent='Trying again with lighter graphics';setTimeout(()=>location.reload(),1500)}else $('load').innerHTML='The browser keeps dropping the graphics.<br>Close the other tabs, then restart the Xbox or computer before trying again.<br>It stopped at: '+(NOTE_||'the menu')+gfxInfo()});
   if(LEAN){try{const o=localStorage.getItem('loose-surface-step');stepAt('');if(o)leftAt=o;const q=o?+(localStorage.getItem('loose-surface-stepn')||0)+1:0;localStorage.setItem('loose-surface-stepn',q);if(q>1&&LV<3)localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:LV+1,n:o,t:Date.now(),x:1}))}catch(x){}
-    (async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);await leanLoad();await leanDraw();stepAt('');try{localStorage.removeItem('loose-surface-stepn')}catch(x){}$('ver').insertAdjacentHTML('beforeend','<br><span id="pic"></span>');const pic_=()=>{$('pic').textContent='Picture '+canvas.width+' x '+canvas.height+(LV?', step '+LV+' down':HDR?', full effects':', plain lighting')+', '+Math.round(fps_)+' a second'};pic_();setInterval(()=>{if(mode==='menu')pic_()},1500);$('gfx').addEventListener('click',()=>{if(!save.fast)try{localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:0,t:Date.now(),x:XBOX?1:0}))}catch(x){}});NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})}catch(e){if(e.lost)return;$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
+    (async()=>{try{await leanBuild();await leanG(STAGES[save.stage]||STAGES[0]);await leanLoad();await leanDraw();stepAt('');try{localStorage.removeItem('loose-surface-stepn')}catch(x){}$('ver').insertAdjacentHTML('beforeend','<br><span id="pic"></span>');const pic_=()=>{$('pic').textContent='Picture '+canvas.width+' x '+canvas.height+(LV?', step '+LV+' down after the graphics were lost (tap Best graphics off and on, then reopen, to try full again)':HDR?', full effects':', plain lighting')+', '+Math.round(fps_)+' a second'};pic_();setInterval(()=>{if(mode==='menu')pic_()},1500);$('gfx').addEventListener('click',()=>{if(!save.fast)try{localStorage.setItem('loose-surface-gfx',JSON.stringify({v:2,l:0,t:Date.now(),x:XBOX?1:0}))}catch(x){}});NOTE_='';$('load').hidden=true;last=performance.now();requestAnimationFrame(frame);leanRest().catch(()=>{})}catch(e){if(e.lost)return;$('load').textContent='The game could not start: '+e.message.slice(0,200);throw e}})();return}boot2()}
 const BOOT=[['basic textures',()=>initGL()],['the first Evo',()=>{e1Load(()=>{looks={};if(meTex&&CAR().D.e1)repaint()})}],['water',()=>{initWater();quality()}],['drawing set-up',()=>initDraw()],['signs',()=>makeSigns()],['rival car body',()=>{rivMesh=carBody(HATCH,false)}],
   ['wheels',()=>{whMesh=carWheel();wh5=fiveSpoke();wh10=tenSpoke();whO=[outWheel(1),outWheel(0)];whS=[sixSpoke(0),sixSpoke(0)];whS[0].r=sixSpoke(1);whS[1].r=sixSpoke(1,1);whW=[starFive(0),starFive(1)];whR=[sixBlade(0),sixBlade(1)];wh3=[carWheel(false,.985),fiveSpoke(1),fiveSpoke(1,7),fiveSpoke(1,16),fiveSpoke(0,10),fiveSpoke(1,3)];calMesh=caliperMesh()}],
   ['podium',()=>{podMesh=[.62,.38,.2].map(h=>{const m=new Mesh();m.box('white',-1.4,1.4,-.4,h-.04,-2.5,2.5);m.box('caliper',-1.42,1.42,h-.05,h-.004,-2.52,2.52);return m.build()})}],
@@ -6987,13 +6995,58 @@ function rvTag(VP){const E=$('rvn').children;for(let i=0;i<2;i++){const e=E[i],c
 $('rvo').addEventListener('click',()=>{if(!RV.on||RV.t<.35)return;if(RV.sc<3)rvNext();else if(RV.t>1)RV.t=Math.max(RV.t,5.6)});
 $('rva').addEventListener('click',()=>{const a=RV.a,b=RV.b;rvGo(a,b)});
 $('rvd').addEventListener('click',()=>{rvOff();DU.run=0;DU.tape=null;duBack()});
+/* ---------- steering wheels: set up by turning and pressing, so any wheel will do. nothing here changes how phones or ordinary controllers behave ---------- */
+const WHL={c:save.whl&&typeof save.whl==='object'?save.whl:null,on:0,ix:-1,L:new Map(),
+  // is this one a wheel? the one that was set up, or one that says so itself
+  is:p=>!!p&&(!!WHL.c&&p.id===WHL.c.id||/wheel|\bG ?9(20|23)\b|\bG ?2[579]\b|driving force|046d.*\bc2(4f|6[0-9a-e]|9[4-b])\b/i.test(p.id)),
+  // inputs by number: axes from 0, buttons from 100
+  v:(p,i)=>i<100?p.axes[i]||0:Math.max(p.buttons[i-100]?.value||0,p.buttons[i-100]?.pressed?1:0),
+  // a pedal at rest can read as hard over, so a wheel only counts as busy while something on it is moving
+  busy(p){let m=p.buttons.some(b=>b.pressed);const o=WHL.L.get(p.index);if(!o||o.length!==p.axes.length)WHL.L.set(p.index,[...p.axes]);else p.axes.forEach((v,i)=>{if(Math.abs(v-o[i])>.12){o[i]=v;m=true}});return m},
+  mine:p=>!!WHL.c&&!!p&&p.id===WHL.c.id,
+  read(p){const c=WHL.c;if(!WHL.mine(p))return null;const x=WHL.v(p,c.a),d=x-c.c,q=d*(c.r-c.c)>0?d/(c.r-c.c):-d/(c.l-c.c),dz=v=>Math.abs(v)<.02?0:v,ped=k=>{const e=c[k];if(!e)return 0;const t=(WHL.v(p,e[0])-e[1])/(e[2]-e[1]);return t<.05?0:Math.min(1,(t-.05)/.9)},b=k=>c[k]?WHL.v(p,c[k])>.5?1:0:0;return {s:clamp(dz(q),-1,1),g:ped('g'),b:ped('b'),h:b('h'),u:b('u')}},
+  // which plain buttons already have a job
+  own:(p,i)=>WHL.mine(p)&&['h','u','p'].some(k=>WHL.c[k]===100+i)||WHL.mine(p)&&['g','b'].some(k=>WHL.c[k]&&WHL.c[k][0]===100+i),
+  hat(p){const v=p.mapping==='standard'?null:p.axes[9];if(v==null||Math.abs(v)>1.01)return [0,0];const k=(v+1)*3.5,i=Math.round(k);return Math.abs(k-i)>.12?[0,0]:[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]][i]||[0,0]}};
+if(!HAND){
+ $('flip').insertAdjacentHTML('afterend','<button class="ln" id="whb">Steering wheel<span></span></button>');
+ document.head.insertAdjacentHTML('beforeend','<style>#whs{position:fixed;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 32px));max-height:92vh;overflow:auto;background:#f6f5f1;color:var(--ink);border-top:6px solid var(--red);padding:22px;display:grid;gap:14px;box-shadow:0 0 0 200vmax #000a;font-size:20px;line-height:1.35}#whs[hidden]{display:none}#whs h2{margin:0;font:italic 900 40px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}#whs p{margin:0}#whs .row{display:flex;gap:10px}#whs .row button{flex:1;min-height:52px;font-size:20px}#whl{display:grid;gap:12px;font-size:16px}#whl b{display:block;font-size:17px;overflow-wrap:anywhere}#whl div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#whl i{width:64px;height:12px;background:#dddbd3;position:relative;display:block}#whl i::after{content:"";position:absolute;top:0;bottom:0;width:8px;left:calc(var(--x)*56px);background:var(--red)}#whl u{text-decoration:none;color:#4b4d52}#wht{height:6px;background:#dddbd3}#wht::after{content:"";display:block;height:100%;width:100%;background:var(--red);transform-origin:0 0;transform:scaleX(var(--k,0))}</style>');
+ document.body.insertAdjacentHTML('beforeend','<div id="whs" role="dialog" aria-label="Steering wheel" hidden><h2 id="whh"></h2><p id="whm" aria-live="polite"></p><div id="wht"></div><div id="whl"></div><div class="row"><button class="tg" id="whx">Close</button><button class="tg" id="whf">Forget it</button><button class="go" id="whg">Set it up</button></div></div>');
+ let k=-1,S=null,tm=0;const box=$('whs'),pads=()=>{try{return [...(navigator.getGamepads?.()||[])].filter(p=>p&&p.connected)}catch(e){return []}},
+ STEP=[['Straight ahead','Hold the wheel straight and take your feet off the pedals.'],['Turn left','Turn left as far as you want to go for full lock, and hold it there. About a quarter to half a turn feels right.'],['Turn right','Now the same to the right, and hold it.'],['Gas','Press the gas all the way down and hold it.'],['Let go','Take your foot off the gas.'],['Brake','Press the brake all the way down and hold it.'],['Let go','Take your foot off the brake.'],['Handbrake','Press the button you want for the handbrake. A paddle works well.'],['Launch and gears','Press the button for launching and changing gear in drag racing. The other paddle works well.'],['Pause','Press the button you want for pause.']],
+ label=()=>{$('whb').lastChild.textContent=WHL.c?'Set up':'Not set up'},
+ say_=(h,m)=>{$('whh').textContent=h;$('whm').textContent=m},
+ btn=(a,b,f)=>{$('whx').textContent=a;$('whg').hidden=!b;$('whg').textContent=b||'';$('whf').hidden=!f},
+ home_=(h,m)=>{k=-1;WHL.on=0;$('wht').hidden=true;$('whl').hidden=false;say_(h||'Steering wheel',m||(WHL.c?'A wheel is set up. Turn it and press the pedals: the bars below should move.':'Plug the wheel in, then turn it and press the pedals. If bars move below, it can be set up.'));btn('Close',WHL.c?'Set it up again':'Set it up',!!WHL.c)},
+ go_=i=>{k=i;tm=0;S.h=0;S.pv=null;S.w=pads().map(p=>p.buttons.map(b=>b.pressed));say_(STEP[i][0],STEP[i][1]);btn('Cancel',i>2&&i!==4&&i!==6?'Skip':'',0)},
+ end_=()=>{const o=S.o;WHL.c=save.whl=o;store();label();home_('Ready',o.g?'The wheel is set up. Turn it and press the pedals to see them move, then go for a drive.':'The steering is set up, but no gas pedal was found. Set it up again, or use a controller for the gas.')},
+ shut_=()=>{WHL.on=0;k=-1;box.hidden=true;clearInterval(S&&S.iv);S=null},
+ // live view of everything the browser is being told
+ draw_=()=>{const L=pads();$('whl').innerHTML=L.length?L.map(p=>`<section><b>${p.id.replace(/[<>&]/g,' ')}</b><div>${p.axes.map(v=>`<i style="--x:${((clamp(v,-1,1)+1)/2).toFixed(3)}"></i>`).join('')}</div><u>${p.buttons.map((b,i)=>b.pressed||b.value>.1?'Button '+(i+1):'').filter(Boolean).join(', ')||'No buttons pressed'}</u></section>`).join(''):'<p>The browser cannot see a wheel or a controller yet. Press any button on it.</p>'},
+ all=p=>[...p.axes.keys(),...p.buttons.keys()].map((_,i)=>i<p.axes.length?i:100+i-p.axes.length),
+ steady=(v,dt,need)=>{S.h=S.pv!=null&&Math.abs(v-S.pv)<.025?S.h+dt:0;if(S.h===0)S.pv=v;$('wht').style.setProperty('--k',Math.min(1,S.h/need));return S.h>=need},
+ step_=dt=>{const L=pads();tm+=dt;if(k<0){draw_();return}
+  if(tm>25&&k>2){skip();return}if(tm>25){home_('Nothing moved','The browser did not see the wheel turn. If no bar below moves when you turn it, this browser is not passing the wheel on to web pages, and the game has no way to reach it.');return}
+  if(k===0){let j=0;for(const p of L){const o=S.b0.get(p.index),q=[...p.axes];if(!o||q.some((v,i)=>Math.abs(v-o[i])>.03)){S.b0.set(p.index,q);j=1}}S.h=j||!L.length?0:S.h+dt;$('wht').style.setProperty('--k',Math.min(1,S.h/1.2));if(S.h>1.2){S.base=new Map(L.map(p=>[p.index,new Map(all(p).map(i=>[i,WHL.v(p,i)]))]));go_(1)}return}
+  if(k===1){let b=null;for(const p of L){const z=S.base.get(p.index);if(z)p.axes.forEach((v,i)=>{const d=Math.abs(v-z.get(i));if(d>.10&&Math.abs(v)<=1.01&&(!b||d>b.d))b={p,i,d,v}})}if(!b){S.h=0;S.pv=null;return}if(steady(b.v,dt,.8)){S.ix=WHL.ix=b.p.index;S.o={id:b.p.id,a:b.i,c:S.base.get(b.p.index).get(b.i),l:b.v};go_(2)}return}
+  const p=L.find(q=>q.index===S.ix),o=S.o;if(!p)return;const z=S.base.get(p.index);
+  if(k===2){const v=WHL.v(p,o.a);if((v-o.c)*(o.l-o.c)>=0||Math.abs(v-o.c)<.10){S.h=0;S.pv=null;return}if(steady(v,dt,.8)){o.r=v;go_(3)}return}
+  if(k===3||k===5){let b=null;for(const i of all(p)){if(i===o.a||i===9&&p.mapping!=='standard')continue;const v=WHL.v(p,i),d=v-z.get(i);if(k===5&&o.g&&i===o.g[0]&&(v-o.g[1])*(o.g[2]-o.g[1])>=0)continue;if(Math.abs(d)>.4&&(!b||Math.abs(d)>Math.abs(b.d)))b={i,d,v}}if(!b){S.h=0;S.pv=null;return}if(steady(b.v,dt,.7)){S.f=[b.i,0,b.v];go_(k+1)}return}
+  if(k===4||k===6){const v=WHL.v(p,S.f[0]);if(Math.abs(v-S.f[2])<.4){S.h=0;S.pv=null;return}if(steady(v,dt,.5)){S.f[1]=v;o[k===4?'g':'b']=S.f;z.set(S.f[0],v);go_(k+1)}return}
+  const was=S.w[L.indexOf(p)]||[],hit=p.buttons.findIndex((b,i)=>b.pressed&&!was[i]&&!['g','b'].some(q=>o[q]&&o[q][0]===100+i)&&![o.h,o.u].includes(100+i));S.w=L.map(q=>q.buttons.map(b=>b.pressed));
+  if(hit>=0){o[k===7?'h':k===8?'u':'p']=100+hit;k===9?end_():go_(k+1)}},
+ skip=()=>{if(k===9)end_();else if(k===3||k===5)go_(k+2);else if(k===4||k===6)go_(k+1);else if(k>6)go_(k+1)};
+ $('whb').addEventListener('click',()=>{box.hidden=false;home_();let l=performance.now();S={iv:setInterval(()=>{const n=performance.now(),d=Math.min(.1,(n-l)/1000);l=n;if(S&&!box.hidden)step_(d)},33)}});
+ $('whg').addEventListener('click',()=>{if(k>=0){skip();return}WHL.on=1;$('wht').hidden=false;$('whl').hidden=true;S.b0=new Map();S.o=null;WHL.ix=-1;go_(0)});
+ $('whx').addEventListener('click',()=>k>=0?home_():shut_());$('whf').addEventListener('click',()=>{WHL.c=null;delete save.whl;store();label();home_()});
+ label()}
 /* ---------- game controllers: driving goes through readInput; this is the menus, pause, camera and the prompts. nothing here runs until a controller has been used ---------- */
 const PAD={get(){let L=[];try{L=[...(navigator.getGamepads?.()||[])].filter(p=>p&&p.connected)}catch(e){}if(L.length<2)return L[0]||null;const a=L.find(PAD.busy);if(a)PAD.ix=a.index;return L.find(p=>p.index===PAD.ix)||L[0]}, // of several, the one last touched
-  busy:p=>p.buttons.some(b=>b.pressed||b.value>.3)||p.axes.slice(0,4).some(v=>Math.abs(v)>.45),ms:-1e9,bt:-1e9,on:0,eat:0,b:[],t:0,d:'',el:null,c:null,kb:null};
+  busy:p=>WHL.is(p)?WHL.busy(p):p.buttons.some(b=>b.pressed||b.value>.3)||p.axes.slice(0,4).some(v=>Math.abs(v)>.45),ms:-1e9,bt:-1e9,on:0,eat:0,b:[],t:0,d:'',el:null,c:null,kb:null};
 {const css=`.gpad .pf{outline:4px solid #1a7bff!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important;position:relative;z-index:2}.gpad:not(.drag) .ped,.gpad:not(.drag) #pad{visibility:hidden}.gpad.drag #shift::after{content:"A";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#2f9e44;color:#fff;font:700 17px/26px Arial,sans-serif;text-align:center}
 #gph{display:none;margin:0;font-size:16px;line-height:1.45;color:#4b4d52}.gpad #gph{display:block}#pkb{position:fixed;left:50%;bottom:calc(14px + var(--b,0px));transform:translateX(-50%);z-index:12;background:#16181c;padding:10px;border-radius:8px;display:grid;grid-template-columns:repeat(10,44px);gap:5px}#pkb button{min-height:42px;border-radius:4px;background:#f6f5f1;color:#16181c;font-size:19px;font-weight:700;padding:0}#pkb .w{grid-column:span 2}#xbh{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#16181c;color:#fff;font-size:19px;padding:14px 20px;text-align:center}`;
 let st_=0;const vis=e=>{if(!e||e.hidden)return false;const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&getComputedStyle(e).visibility!=='hidden'};
-const scope=()=>PAD.kb||[$('a2s'),$('inv'),$('bd'),$('nws'),$('nick'),$('ask'),$('lob'),$('rve'),$('rvo'),$('rp'),$('res'),$('pause'),$('dyn'),$('menu')].find(vis)||null;
+const scope=()=>PAD.kb||[$('whs'),$('a2s'),$('inv'),$('bd'),$('nws'),$('nick'),$('ask'),$('lob'),$('rve'),$('rvo'),$('rp'),$('res'),$('pause'),$('dyn'),$('menu')].find(vis)||null;
 const list=s=>[...s.querySelectorAll('button,input,a[href],[tabindex="0"],i[data-h],u[data-c]')].filter(e=>!e.disabled&&vis(e)),mid=r=>[r.left+r.width/2,r.top+r.height/2];
 const clear=()=>{if(PAD.el)PAD.el.classList.remove('pf')},view=e=>{const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight||e.closest('#dys,#sbox,#stl,#lbl,#dyk,.pan,.sheet'))e.scrollIntoView({block:'nearest',inline:'nearest'})};
 const set=(e,sc)=>{if(PAD.el!==e){clear();PAD.el=e;if(e){e.classList.add('pf');if(sc)view(e)}}else if(e)e.classList.add('pf');if(e)PAD.c=mid(e.getBoundingClientRect())};
@@ -7009,7 +7062,7 @@ function press(){const s=keep(),e=PAD.el;if(!s||!e)return;PAD.eat=1;
   if(e.matches('u[data-c]')){const m=mid(e.getBoundingClientRect());for(const t of ['pointerdown','pointerup'])e.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,clientX:m[0],clientY:m[1],pointerId:99}));return}
   e.click()}
 const click=id=>{const e=typeof id==='string'?$(id):id;if(vis(e)&&!e.disabled){PAD.eat=1;e.click();return 1}return 0};
-function back(){if(PAD.kb){shut();return}const s=scope();if(!s)return;const q={inv:'invn',nick:'nkx',ask:'askx',lob:'lox',rp:'rp',rvo:'rvo',rve:'rvd',pause:'res2',dyn:'dyx',bd:'bdk'}[s.id];if(q)click(q);else if(s.id==='menu')click([...s.querySelectorAll('.bk,#dub')].find(vis));else if(s.id==='a2s')click(s.querySelector('.gi,.ok'))}
+function back(){if(PAD.kb){shut();return}const s=scope();if(!s)return;const q={whs:'whx',inv:'invn',nick:'nkx',ask:'askx',lob:'lox',rp:'rp',rvo:'rvo',rve:'rvd',pause:'res2',dyn:'dyx',bd:'bdk'}[s.id];if(q)click(q);else if(s.id==='menu')click([...s.querySelectorAll('.bk,#dub')].find(vis));else if(s.id==='a2s')click(s.querySelector('.gi,.ok'))}
 // letters and numbers for a plate or a name, since the console's own keyboard does not always come up
 function board(inp){const k=document.createElement('div');k.id='pkb';const num=inp.inputMode==='numeric';k.innerHTML=(num?'1234567890':'1234567890QWERTYUIOPASDFGHJKLZXCVBNM').split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')+`${num?'':'<button class="w" data-k=" ">Space</button>'}<button class="w" data-k="del">Delete</button><button class="w" data-k="ok">Done</button>`;
   k.onclick=e=>{const v=e.target.dataset.k;if(!v)return;if(v==='ok'){shut();return}const m=inp.maxLength>0?inp.maxLength:99;inp.value=v==='del'?inp.value.slice(0,-1):(inp.value+v).slice(0,m);inp.dispatchEvent(new Event('input',{bubbles:true}))};document.body.append(k);PAD.kb=k;PAD.ki=inp;PAD.s=null;keep()}
@@ -7018,14 +7071,14 @@ const hint=()=>{const h=$('xbh');if(h)h.remove()};
 function wake_(){PAD.on=1;document.body.classList.add('gpad');hint();if(!st_){st_=1;document.head.insertAdjacentHTML('beforeend',`<style>${css}</style>`);const p=document.createElement('p');p.id='gph';p.innerHTML='Left stick steers, right trigger is gas, left trigger is brake.<br>A or X: handbrake. A or RB: launch and change gear in drag.<br>Y: camera. Menu: pause.';$('pause').querySelector('.bt').before(p)}keep()}
 const sleep_=()=>{PAD.on=0;document.body.classList.remove('gpad');clear()};
 function tick_(n){const g=PAD.get();if(PAD.busy&&g&&PAD.busy(g))PAD.bt=n;if(!g){if(PAD.on)sleep_();return}
-  const B=g.buttons.map(b=>b.pressed||b.value>.5?1:0),was=PAD.b,hit=i=>B[i]&&!was[i],ax=i=>Math.abs(g.axes[i]||0)>.5?Math.sign(g.axes[i]):0,any=B.some((v,i)=>v&&!was[i])||g.axes.slice(0,4).some(v=>Math.abs(v)>.5);PAD.b=B;if(!B[0])PAD.eat=0;
+  const B=g.buttons.map(b=>b.pressed||b.value>.5?1:0),was=PAD.b,hit=i=>B[i]&&!was[i],wh=WHL.is(g),HT=wh?WHL.hat(g):null,ax=i=>wh?HT[i]:Math.abs(g.axes[i]||0)>.5?Math.sign(g.axes[i]):0,any=B.some((v,i)=>v&&!was[i])||(wh?PAD.busy(g):g.axes.slice(0,4).some(v=>Math.abs(v)>.5));PAD.b=B;if(!B[0])PAD.eat=0;if(WHL.on){if(hit(1)&&!wh&&g.index!==WHL.ix)click('whx');return}
   if(any&&!PAD.on){wake_();if(!CON)return}if(!PAD.on)return;if(any&&sound.a&&sound.a.state!=='running'&&save.sound)sound.a.resume().catch(()=>{});
   const s=scope(),hud_=document.body.dataset.v==='hud';
-  if(!s){clear();if(hud_){if(hit(9)||hit(8))pause(!paused);if(hit(3))nextCam()}return}
+  if(!s){clear();if(hud_){const o_=i=>hit(i)&&!WHL.own(g,i);if(o_(9)||o_(8)||WHL.mine(g)&&WHL.c.p&&hit(WHL.c.p-100))pause(!paused);if(o_(3))nextCam()}return}
   const dt=Math.min(.1,(n-(PAD.n||n))/1000);PAD.n=n;keep();
   // the right stick turns the car on the menu and scrolls long screens
-  if(mode==='menu'&&Math.abs(g.axes[2]||0)>.2&&!PAD.kb){menuA+=g.axes[2]*dt*2.4;turnV=0;idle=0;wingT=0}
-  if(Math.abs(g.axes[3]||0)>.2){const p=PAD.el&&PAD.el.closest('#dys,#sbox,#stl,#lbl,.sheet')||[...s.querySelectorAll('#dys,#sbox,#stl,#lbl')].find(vis);if(p)p.scrollTop+=g.axes[3]*dt*900}
+  if(!wh&&mode==='menu'&&Math.abs(g.axes[2]||0)>.2&&!PAD.kb){menuA+=g.axes[2]*dt*2.4;turnV=0;idle=0;wingT=0}
+  if(!wh&&Math.abs(g.axes[3]||0)>.2){const p=PAD.el&&PAD.el.closest('#dys,#sbox,#stl,#lbl,.sheet')||[...s.querySelectorAll('#dys,#sbox,#stl,#lbl')].find(vis);if(p)p.scrollTop+=g.axes[3]*dt*900}
   const x=(B[15]?1:0)-(B[14]?1:0)||ax(0),y=(B[13]?1:0)-(B[12]?1:0)||ax(1),d=x||y?(x&&!y?x+',0':'0,'+y):'';
   if(d!==PAD.d){PAD.d=d;PAD.t=n+380;if(d)move(...d.split(',').map(Number))}else if(d&&n>PAD.t){PAD.t=n+95;move(...d.split(',').map(Number))}
   if(hit(0)){if(n-PAD.ms>4000)press()}else if(hit(1))back();else if(hit(9)){if(s.id==='pause')click('res2');else if(s.id==='menu')click('go');else if(s.id==='dyn')click('dyr')}
