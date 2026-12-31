@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="e4383a96f1";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="23af4b2344";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -1515,7 +1515,14 @@ function e1Shell(){if(e1Raw)return e1Raw;const s=atob(E1D.m),b=new Uint8Array(s.
   for(let i=0;i<nv;i++){const p=[P[i*3],P[i*3+1],P[i*3+2]];let x=V.getInt8(A+i)/127,y=V.getInt8(B+i)/127,z=1-Math.abs(x)-Math.abs(y);if(z<0){const t=x;x=(1-Math.abs(y))*(x>=0?1:-1);y=(1-Math.abs(t))*(y>=0?1:-1)}const l=Math.hypot(x,y,z)||1,c=b[C+i]&15,ao=b[O+i]/255;
     const vent=p[2]>1.05&&p[1]>.6&&Math.abs(p[0])<.76,u=c<4?E1C[c](p):c===4?(vent?sw('tyre'):[20+ao*470,1750]):sw(SWC[c-4]);Q.set([...p,x/l,y/l,z/l,u[0]/AT,u[1]/AT],i*8)}
   o+=4*nv;const R=new Float32Array(nt*24);let hw=0;for(let i=0;i<nt*3;i++){let d=0,k=0,v;do{v=b[o++];d|=(v&127)<<k;k+=7}while(v>127);const j=d?hw-d:hw++;R.set(Q.subarray(j*8,j*8+8),i*8)}
-  E1D.m='';return e1Raw=R}
+  // the walls of the recesses round the tail lamps face sideways or up, so they were picking up amber or body paint. black, like the rubber they are. the same for slivers down in the shut line over the bumper
+  {const b=sw('tyre');for(let t=0;t<nt;t++){const V=[0,1,2].map(k=>t*24+k*8),v=R[V[0]+7]*AT,X=V.map(o=>Math.abs(R[o])),Y=V.map(o=>R[o+1]),Z=V.map(o=>R[o+2]),mx=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);if(Math.max(...Z)>-1.80||v>1074)continue;
+    const side=v<612,big=Math.max(...[0,1,2].map(k=>Math.hypot(X[k]-X[(k+1)%3],Y[k]-Y[(k+1)%3],Z[k]-Z[(k+1)%3])));if(side?mx<.79&&Math.min(...X)>.30&&y0>.655&&y1<.852:mx<.87&&y0>.655&&y1<.855||big<.034&&y0>.590&&y1<.6105&&mx<.86)for(const o of V){R[o+6]=b[0]/AT;R[o+7]=b[1]/AT}}}
+  // a pinhole each side of the boot, under a lip a few millimetres high: a strip of the same paint behind it. no point of the model is touched
+  const F=[],LP=[[1,[[.560,.986,-1.754],[.565,.987,-1.754],[.572,.990,-1.755],[.581,.991,-1.749],[.585,.990,-1.746],[.604,.990,-1.748],[.612,.990,-1.753],[.622,.984,-1.755],[.632,.980,-1.759]]],[-1,[[.556,.986,-1.758],[.561,.988,-1.758],[.564,.991,-1.758],[.571,.992,-1.750],[.586,.990,-1.740],[.602,.9895,-1.746],[.606,.9905,-1.752],[.613,.9905,-1.757],[.621,.9895,-1.760],[.629,.985,-1.762],[.632,.980,-1.759]]]];
+  for(const [q,L] of LP)for(let i=0;i<L.length-1;i++){const f=(p,d)=>{const P=[q*p[0],p[1]-d,p[2]+(d>0?-.004:-.0006)],u=E1C[1](P);return [...P,q*.087,.996,-.02,u[0]/AT,u[1]/AT]},a=f(L[i],-.0011),b=f(L[i+1],-.0011),c=f(L[i+1],.016),d=f(L[i],.016);F.push(...(q>0?[a,b,c,a,c,d]:[a,c,b,a,d,c]).flat())}
+  const R2=new Float32Array(R.length+F.length);R2.set(R);R2.set(F,R.length);
+  E1D.m='';return e1Raw=R2}
 function e1Body(D,q){const m=new Mesh();m.raw=e1Shell();
   // black liners in the arches, a floor, and a core so daylight never shows through
   for(const s of [1,-1])for(const w of D.wz){m.grid('al'+s+w,c=>[c[0],c[1]*2-.33,c[2]*2-w],swUV('tyre'),30,1,(u,v)=>{const a=mix(-.35,Math.PI+.35,u);return [s*mix(.50,.93,v),.338+Math.sin(a)*.353,w+Math.cos(a)*.353]});
@@ -1530,8 +1537,18 @@ function e1Load(done){Promise.all(E1D.i.map(d=>new Promise((ok,no)=>{const i=new
     for(let k=0;k<2;k++){x.drawImage(I[k],0,0);const d=x.getImageData(0,0,w,h).data;for(let i=0,n=w*h*4;i<n;i+=4)o[i+k]=d[i]}
     for(let i=2,n=w*1700*4;i<n;i+=4)o[i]=255;for(let i=w*1700*4;i<o.length;i+=4){o[i]=o[i+1]=128}
     for(let y=604;y<613;y++)o.copyWithin(y*w*4,613*w*4,614*w*4);for(let y=1075;y<1696;y++)for(let i=1353;i<1361;i++)for(let k=0;k<2;k++)o[(y*w+i)*4+k]=o[(y*w+1361)*4+k];
-    x.drawImage(I[2],0,0);E1I=c;gl.activeTexture(gl.TEXTURE12);E1N=texFrom(o,w,AT);E1D.i=[];done&&done()}).catch(()=>{})}
-function paintE1(D,opt,o){const {both,poly,line,circ,setT,cx,k,q,BODY,BM}=o,G='rgba(8,10,12,.85)',P=E1P;
+    // boot lid corners: the shading rolls over the edge there the way it does along the rest of the lid, and the crease below them goes
+    const px=(X,Y,k)=>o[(Y*w+X)*4+k];for(let y=612+175;y<612+353;y++){const f=y-612,e=Math.round(f<240?72+(f-100)*.043:f<300?78+(f-240)*.067:82+(f-300)*.29),W=sstep(175,255,f);for(let k=0;k<2;k++){const a=px(e+44,y,k),b=px(e-6,y,k);for(let X=e-6;X<e+44;X++){const t=sstep(e-6,e+40,X),i=(y*w+X)*4+k;o[i]=mix(o[i],mix(b,a,t),W)}}}
+    for(let y=1075+40;y<1075+118;y++)for(const [A,B] of [[186,240],[1113,1167]])for(let k=0;k<2;k++){const av=X=>{let m=0;for(let q=-9;q<10;q++)m+=px(X,Math.min(y+q,1075+120),k);return m/19},a=av(A),b=av(B);for(let X=A+1;X<B;X++){const n=(y*w+X)*4+k,t=(X-A)/(B-A);o[n]=mix(o[n],mix(a,b,t),Math.min(1,t*5,(1-t)*5)*sstep(1075+40,1075+58,y))}}
+    x.drawImage(I[2],0,0);
+    // stray shading on the boot: the lid corners, under the brake light, and nicks along the lip
+    x.fillStyle='#fff';for(const [X,Y,W,H] of [[172,8,136,38],[1048,8,130,38],[505,48,340,18],[200,46,30,64],[1123,46,30,64]])x.fillRect(X,1075+Y,W,H);
+    for(const [X,Y,W,H] of [[66,164,26,14],[72,231,18,12],[150,388,32,18]])x.drawImage(c,X,612+Y-H-2,W,H,X,612+Y,W,H);
+    E1I=c;gl.activeTexture(gl.TEXTURE12);E1N=texFrom(o,w,AT);E1D.i=[];done&&done()}).catch(()=>{})}
+// the tail lamps' outlines, straight along the model's own shut lines
+const E1TL={panel:[[-.374,.842],[.374,.842],[.3655,.772],[.357,.7015],[-.357,.7015],[-.3655,.772]],li:[[.3775,.842],[.510,.842],[.5025,.752],[.494,.6655],[.3605,.6655],[.3605,.700]],lo:[[.5185,.842],[.676,.8395],[.763,.834],[.812,.826],[.836,.811],[.850,.787],[.857,.752],[.859,.722],[.857,.700],[.850,.684],[.836,.6755],[.800,.6725],[.503,.6655],[.5105,.752]],
+  lampS:[[-1.985,.832],[-1.955,.830],[-1.910,.826],[-1.872,.816],[-1.846,.801],[-1.830,.779],[-1.823,.753],[-1.821,.730],[-1.824,.709],[-1.833,.692],[-1.850,.680],[-1.878,.673],[-1.930,.671],[-1.985,.670]]};
+function paintE1(D,opt,o){const {both,poly,line,circ,setT,cx,k,q,BODY,BM}=o,G='rgba(8,10,12,.85)',P={...E1P,...E1TL};
   // each view: the pencil set to metres, and nothing allowed over its edges
   const on=(X,Y,w,h,T,f)=>{cx.forEach((c,i)=>{c.save();c.setTransform(q[i],0,0,q[i],0,0);c.beginPath();c.rect(X,Y,w,h);c.clip()});setT(T);f();cx.forEach(c=>c.restore())};
   const inside=(p,f)=>{both('#000','plastic',c=>{c.save();c.beginPath();p.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.closePath();c.clip()});f();cx.forEach(c=>c.restore())};
@@ -1579,21 +1596,21 @@ function paintE1(D,opt,o){const {both,poly,line,circ,setT,cx,k,q,BODY,BM}=o,G='r
   /* back */
   on(0,1075,1353,621,[690,0,0,-690,.98*690,1075+1.02*690],()=>{const two=f=>{for(const s of [1,-1])f(p=>p.map(a=>[s*Math.abs(a[0]),a[1]]),s)};
     // black rubber behind the lot
-    for(const [p,n] of [[P.panel,1],[P.li,2],[P.lo,2]])for(let i=0;i<n;i++)poly('#060405','plastic',e1off(p.map(a=>[i?-a[0]:a[0],a[1]]),-.008));
+    for(const [p,n] of [[P.panel,1],[P.li,2],[P.lo,2]])for(let i=0;i<n;i++)poly('#060405','plastic',e1off(p.map(a=>[i?-a[0]:a[0],a[1]]),-.0045));
     // panel across the middle
-    inside(P.panel,()=>{poly('#66070b','tail',[[-.4,.70],[.4,.70],[.4,.85],[-.4,.85]]);poly('#4a0710','tail',[[-.4,.812],[.4,.812],[.4,.85],[-.4,.85]]);for(let i=0;i<5;i++)poly('rgba(120,8,12,.10)','tail',[[-.4,.722+i*.006],[.4,.722+i*.006],[.4,.795-i*.006],[-.4,.795-i*.006]]);grid(-.38,.38,.708,.812,.0078,'rgba(34,0,4,.40)','tail',.0012);line([[-.37,.8405],[.37,.8405]],.0024,'rgba(255,170,170,.40)','tail')});
+    inside(P.panel,()=>{poly('#66070b','tail',[[-.4,.70],[.4,.70],[.4,.85],[-.4,.85]]);poly('#4a0710','tail',[[-.4,.812],[.4,.812],[.4,.85],[-.4,.85]]);for(let i=0;i<5;i++)poly('rgba(120,8,12,.10)','tail',[[-.4,.722+i*.006],[.4,.722+i*.006],[.4,.795-i*.006],[-.4,.795-i*.006]]);grid(-.38,.38,.708,.812,.0078,'rgba(34,0,4,.40)','tail',.0012);line([[-.368,.8375],[.368,.8375]],.0024,'rgba(255,170,170,.40)','tail')});
     circ('#1a1c1e','plastic',.256,.742,.0155);circ('#c3c8cb','metal',.256,.742,.0132);circ('#e9ecee','metal',.256,.742,.0090);circ('#202224','plastic',.256,.742,.0036);
     two((M,s)=>{const B=(col,mat,x0,x1,y0,y1,r=.004)=>poly(col,mat,M(rr(x0,x1,y0,y1,r)).map((p,i)=>p)),gd=(a,b,c,d,st,col,mat,w)=>s>0?grid(a,b,c,d,st,col,mat,w):grid(-b,-a,c,d,st,col,mat,w);
       // piece on the boot lid: bright ribbed band, ribbed dark red, plain and darker at the foot
-      inside(M(P.li),()=>{B('#74080c','tail',.35,.53,.65,.85);B('#c00a16','tail',.35,.53,.792,.838,.001);for(let y=.796;y<.838;y+=.0068)line(M([[.35,y],[.53,y]]),.0022,'rgba(96,0,10,.55)','tail');glow(s*.44,.748,.045,.034,'rgba(170,14,16,.12)');gd(.35,.53,.704,.791,.0078,'rgba(36,0,4,.42)','tail',.0012);B('#4a050c','tail',.35,.53,.65,.703,.001);line(M([[.36,.8405],[.52,.8405]]),.0024,'rgba(255,180,180,.45)','tail')});
+      inside(M(P.li),()=>{B('#74080c','tail',.35,.53,.65,.85);B('#c00a16','tail',.35,.53,.792,.838,.001);for(let y=.796;y<.838;y+=.0068)line(M([[.35,y],[.53,y]]),.0022,'rgba(96,0,10,.55)','tail');glow(s*.44,.748,.045,.034,'rgba(170,14,16,.12)');gd(.35,.53,.704,.791,.0078,'rgba(36,0,4,.42)','tail',.0012);B('#4a050c','tail',.35,.53,.65,.703,.001);line(M([[.382,.8375],[.506,.8375]]),.0024,'rgba(255,180,180,.45)','tail')});
       // outer lamp
-      inside(M([...P.lo.filter(p=>p[0]<.80).map(p=>p),[.99,.672],[.99,.842]].sort((a,b)=>{const A=p=>Math.atan2(p[1]-.752,p[0]-.68);return A(a)-A(b)})),()=>{B('#4d060b','tail',.49,1.0,.64,.86);
+      inside(M([...P.lo.filter(p=>p[0]<.80).map(p=>p),[.99,.672],[.99,.834]].sort((a,b)=>{const A=p=>Math.atan2(p[1]-.752,p[0]-.68);return A(a)-A(b)})),()=>{B('#4d060b','tail',.49,1.0,.64,.86);
         B('#3d0610','tail',.618,.742,.806,.836);B('#6d070c','tail',.618,.742,.682,.806);glow(s*.668,.726,.042,.032,'rgba(226,16,18,.20)');glow(s*.676,.788,.032,.018,'rgba(206,16,20,.15)');gd(.618,.742,.684,.806,.0078,'rgba(40,0,4,.40)','tail',.0012);line(M([[.7455,.832],[.7455,.775]]),.0028,'rgba(214,40,46,.75)','tail');
         B('#b00a14','tail',.522,.612,.756,.834);B('#d8141c','tail',.526,.608,.759,.780,.008);gd(.522,.612,.758,.833,.0074,'rgba(70,0,6,.40)','tail',.0012);
         B('#2c0407','tail',.516,.618,.676,.756,.022);B('#5e6163','plastic',.523,.611,.681,.748,.018);B('#8f9492','head',.525,.609,.683,.746,.016);B('#c9ccc8','head',.534,.600,.688,.708,.007);B('#b4b8b5','head',.536,.598,.720,.736,.006);gd(.528,.608,.686,.744,.0068,'rgba(44,48,50,.48)','head',.0014);
-        const a=rr(.752,1.03,.682,.829,.030);poly('#250305','tail',M(e1off(a,-.005)));poly('#a33c02','head',M(a));poly('#d96a06','head',M(e1off(a,.005)));poly('rgba(246,146,24,.55)','head',M(e1off(a,.030)));gd(.756,.99,.684,.828,.0082,'rgba(110,36,0,.36)','head',.0015);line(M([[.52,.8385],[.80,.8385]]),.0026,'rgba(255,190,190,.5)','tail')})});
+        const a=rr(.752,1.03,.682,.829,.030);poly('#250305','tail',M(e1off(a,-.005)));poly('#a33c02','head',M(a));poly('#d96a06','head',M(e1off(a,.005)));poly('rgba(246,146,24,.55)','head',M(e1off(a,.030)));gd(.756,.99,.684,.828,.0082,'rgba(110,36,0,.36)','head',.0015);line(M([[.522,.8375],[.70,.8355]]),.0026,'rgba(255,190,190,.5)','tail')})});
     // high brake light let into the lid
-    poly('#0b0405','plastic',[[-.222,.943],[.222,.943],[.196,.966],[-.196,.966]]);poly('#6e0a10','tail',[[-.213,.9455],[.213,.9455],[.192,.9635],[-.192,.9635]]);for(let i=0;i<52;i++)line([[-.212+i*.0083,.9455],[-.212+i*.0083,.9635]],.0014,'rgba(50,2,6,.45)','tail');
+    poly('#0b0405','plastic',[[-.222,.943],[.222,.943],[.196,.966],[-.196,.966]]);poly('#6e0a10','tail',[[-.213,.9455],[.213,.9455],[.192,.9635],[-.192,.9635]]);for(let i=2;i<49;i++)line([[-.212+i*.0083,.9455],[-.212+i*.0083,.9635]],.0014,'rgba(50,2,6,.45)','tail');
     two(M=>{poly('#050506','plastic',M([[.884,.303],[.896,.262],[.902,.226],[.886,.250],[.876,.285]]))})});
   /* front */
   on(1360,1075,688,621,[690,0,0,-690,1360,1075+.95*690],()=>{
