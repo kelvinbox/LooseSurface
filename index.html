@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="50f6080e97";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="3dd5038e1f";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -5076,11 +5076,13 @@ const mpGet=(c,q,big)=>{const e=ecu(c,big);return e.a&&e.a.k===EK(c,q,big)?mpFix
 function mpCarry(A,c,q,big){const R0=mpRf[c.id+big+A.k],R=mpRef(c,q,big),B=mpNew(c,q,big,1);if(!R0)return B;if(A.ax){const own=A,Z=mpCarry(mpAx(mpCopy(A),R0,R0.r,R0.l),c,q,big);return own.l.length===Z.l.length?mpAx(Z,R,own.r,own.l):Z}
   const y=j=>R0.l.length<2?0:R.l.length<2?2:j;
   B.f=R.f.map((a,j)=>a.map((v,i)=>Math.round(v*A.f[y(j)][i]/R0.f[y(j)][i])));B.t=R.t.map((a,j)=>a.map((v,i)=>clamp(Math.round(v+A.t[y(j)][i]-R0.t[y(j)][i]),0,55)));for(const k of ['b','g','lc','al','ns','wm'])B[k]=mpCopy(A[k]);if(A.cv)B.cv=mpCopy(A.cv);if(A.rough)B.rough=1;if(A.tg){B.tg=B.l.map((p,j)=>A.tg[A.tg.length<2?0:R.l.length<2?2:j].slice());B.td=A.td}return B}
+// water-meth, anti-lag and nitrous are fitted to the car, not to one turbo: a map that comes back for other parts takes them as they are set now
+const mpKit=(was,a)=>{if(was&&was.ed&&a&&a!==was)for(const k of ['wm','al','ns'])if(was[k])a[k]=mpCopy(was[k]);return a};
 function mpSync(c=CAR(),big=dyB()){const e=ecu(c,big),q=MY().setup,k=EK(c,q,big);if(e.a&&e.a.k===k)return 0;
   const was=e.a;if(e.a){if(e.a.ed){const K=Object.keys(e.h);if(K.length>7)delete e.h[K[0]];e.h[e.a.k]=e.a}e.a=null}
-  const old=e.h[k]||(x=>x&&x.a.k===k?mpCopy(x.a):null)(mpCur(e));if(old){e.a=old;delete e.h[k];return 0}
-  if(DY.on&&was&&big===dyB()){e.a=mpCarry(was,c,q,big);delete q.adl;delete q.adb;return 0}
-  if(mpGood(c,q,big))return 0;e.a=mpNew(c,q,big,0);delete q.adl;delete q.adb;return 1}
+  const old=e.h[k]||(x=>x&&x.a.k===k?mpCopy(x.a):null)(mpCur(e));if(old){e.a=mpKit(was,old);delete e.h[k];return 0}
+  if(DY.on&&was&&big===dyB()){e.a=mpKit(was,mpCarry(was,c,q,big));delete q.adl;delete q.adb;return 0}
+  if(mpGood(c,q,big)){if(was&&was.ed&&(was.wm.on||was.al.on!==(big?1:0))){e.a=mpKit(was,mpNew(c,q,big,1));e.a.ed=1}return 0}e.a=mpKit(was,mpNew(c,q,big,0));delete q.adl;delete q.adb;return 1}
 const mpCopy=A=>JSON.parse(JSON.stringify(A)),dyB=()=>CAR().id==='evo65'&&DR()&&save.big!==0;
 // everything a car needs to run on a map
 // how much spraying water, and methanol, does on each fuel. pump gas has nothing else cooling the charge. a methanol engine is already drenched, so more of it does nothing and the water only a little
