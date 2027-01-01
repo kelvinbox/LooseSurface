@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="8494bac121";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="cbb728ca95";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3335,7 +3335,7 @@ function ethHouse(m,c){const OX=HX0+8,OZ=HZ0-522;const R=c('#e3262f'),Y=c('#ffc9
   A:'#4c6b2e',B:'#7d8545',rock:'#6c675d',r1:'#3a3b3e',r2:'#55565a',hill:[.12,.19,.15],hillH:[.13,.08],cloud:.58,wet:0,grade:{sat:1,lo:[.96,1,1.03],hi:[1.03,1.01,.96],th:3.0,ray:1.1},dust:[.80,.79,.78],snow:0,props:'dunedin',...o});
 STAGES.splice(STAGES.findIndex(s=>s.strip),0,
  H('normanby','Normanby','Tavern to Organ Pipes',6,91,{lane:3,tilt:[[240,315,.24],[525,591,.25],[1062,1119,.25],[1419,1500,.31],[1923,2019,.31]],hw:3.6,wide:2.1,berm:.04,A:'#56762f',B:'#8a9648',rock:'#6a6442',r1:'#434447',r2:'#606164'}),
- H('upperjn','Strawberry Ln','Up to the brown house',3,92,{geo:'upper',sun:[-.55,.50,-.45],lane:1,hw:3.1,wide:1.8,berm:.04,A:'#56762f',B:'#8a9648',rock:'#6a6442',r1:'#4a4b4d',r2:'#66676a'}),
+ H('upperjn','Strawberry Ln','Up to the brown house',3,92,{geo:'upper',sun:[-.55,.50,-.45],lane:1,tilt:[[84,123,0.21],[174,213,0.14],[222,249,-0.24],[264,291,0.14],[435,474,-0.14],[582,687,0.21],[696,765,-0.21],[1221,1278,0.24],[1305,1332,-0.14],[1353,1377,0.21],[1383,1434,-0.24],[1455,1482,-0.14],[1491,1512,0.14],[1713,1758,0.21],[1872,1902,0.21],[1911,1944,-0.21],[1959,2025,0.14],[2103,2127,-0.21]],hw:3.1,wide:1.8,berm:.04,A:'#56762f',B:'#8a9648',rock:'#6a6442',r1:'#4a4b4d',r2:'#66676a'}),
  H('patmos','Patmos Ave','Short, steep and tight',2,93,{lane:2,hw:3.0,wide:1.6,berm:.04,A:'#527031',B:'#7f8f45',rock:'#665f45',r1:'#434346',r2:'#5b5b5d',sun:[-.40,.58,.55]}))}
 for(const k of ['goldrush','pikes'])STAGES.find(s=>s.id===k).hc=1;
 const HCS=()=>STAGES.map((s,i)=>s.hc?i:-1).filter(i=>i>=0),RLS=()=>STAGES.map((s,i)=>i<STRIP&&!s.hc?i:-1).filter(i=>i>=0),isHC=()=>save.mode<3&&!!(STAGES[save.stage]||{}).hc;
