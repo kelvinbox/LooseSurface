@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="ec605a185a";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="0065e488ae";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -5541,22 +5541,25 @@ fonts.then(()=>setTimeout(boot,30));
 
 if(window.BUILD)$('ver').textContent='Version '+window.BUILD.slice(0,4);window.canUpdate=()=>mode==='menu'&&!DY.on;
 /* ---------- the driving line: where to be and when to brake, shown only for the corners. worked out for the car as it is set up, on the surface and in the weather it is in ---------- */
-// the smoothest way round that stays on the road: every point is moved across until the bend through it is the average of the bends either side, coarse steps first
+// the smoothest way round that stays on the road: every point is moved across until the bends are as long and even as the road allows, coarse steps first
 function rlPath(t){const d=t.d,N=t.N,op=!!t.open,J=j=>op?(j+t.gap)%N:(j%N+N)%N,hw=Math.max(.5,d.hw-1.35),L=new Float32Array(N),lo=new Float32Array(N).fill(-hw),hi=new Float32Array(N).fill(hw);
+  // how much road there is to use: right over the kerbs on a circuit, and a wheel on the inside edge of a bend elsewhere. not in town or at Master E, where there are walls
+  if(d.cir){lo.fill(-d.hw-.25);hi.fill(d.hw+.25)}else if(!d.city&&!d.ramps){const ot=d.hw-1.15,w=Math.round(8/t.ds),inn=d.hw-(d.open||d.hc?.85:.55);for(let j=0;j<N;j++){let k=0;for(let m=-w;m<=w;m++){const v=t.K[J(op?clamp(j+m,0,N-1):j+m)];if(Math.abs(v)>Math.abs(k))k=v}const i=J(j),q=mix(ot,inn,sstep(.008,.02,Math.abs(k)));lo[i]=k<0?-q:-ot;hi[i]=k>0?q:ot}}
   if(t.obs)for(const o of t.obs)for(let j=-3;j<=3;j++){const i=(o.i+j+N)%N;if(o.side>0)hi[i]=Math.min(hi[i],-1.5);else lo[i]=Math.max(lo[i],1.5)} // round the tyre stacks
   const X=new Float32Array(N),Z=new Float32Array(N),put=(i,l)=>{L[i]=l;X[i]=t.x[i]-t.tz[i]*l;Z[i]=t.z[i]+t.tx[i]*l},bend=(ax,az,bx,bz,cx,cz)=>{const p=bx-ax,q=bz-az,r=cx-bx,s=cz-bz,u=cx-ax,v=cz-az,w=Math.sqrt((p*p+q*q)*(r*r+s*s)*(u*u+v*v));return w>1e-9?2*(p*s-q*r)/w:0};
   for(let i=0;i<N;i++)put(i,clamp(0,lo[i],hi[i]));
-  const fit=(a,i,b,T)=>{const ux=X[b]-X[a],uz=Z[b]-Z[a],nx=-t.tz[i],nz=t.tx[i],den=ux*nz-uz*nx;if(Math.abs(den)<1e-6)return;let l=-(ux*(t.z[i]-Z[a])-uz*(t.x[i]-X[a]))/den;const e=.01,x=t.x[i]+nx*(l+e),z=t.z[i]+nz*(l+e),k=bend(X[a],Z[a],x,z,X[b],Z[b])/e;if(Math.abs(k)>1e-9)l+=T/k;put(i,clamp(l,lo[i],hi[i]))};
   const dist=(a,b)=>Math.hypot(X[a]-X[b],Z[a]-Z[b]);
-  for(let s=64;s>=1;s>>=1){const M=Math.floor((op?N-1:N)/s),q=m=>op?J(Math.max(0,Math.min(M,m))*s):J(((m%M+M)%M)*s),a0=op?2:0,a1=op?M-2:M;
-    for(let n=Math.round(34*Math.sqrt(s));n--;)for(let m=a0;m<a1;m++){const pp=q(m-2),p=q(m-1),i=q(m),x=q(m+1),xx=q(m+2);if(pp===p||x===xx)continue;const k0=bend(X[pp],Z[pp],X[p],Z[p],X[i],Z[i]),k1=bend(X[i],Z[i],X[x],Z[x],X[xx],Z[xx]),d0=dist(i,p),d1=dist(i,x);fit(p,i,x,(d1*k0+d0*k1)/(d0+d1||1))}
-    if(s>1){const h=s>>1,K=m=>{const a=q(m-1),i=q(m),b=q(m+1);return a===i||i===b?0:bend(X[a],Z[a],X[i],Z[i],X[b],Z[b])};for(let m=0;m<(op?M:M);m++){const a=q(m),b=q(m+1),i=J(m*s+h);fit(a,i,b,(K(m)+K(m+1))/2)}}}
-  // iron out any wiggle the steps left behind
-  for(let e=0;e<4;e++){const b=L.slice();for(let j=0;j<N;j++){let s=0;for(let m=-2;m<=2;m++)s+=b[J(op?clamp(j+m,0,N-1):j+m)];const i=J(j);put(i,clamp(s/5,lo[i],hi[i]))}}
+  // each point is shifted to where the squares of the bends around it add up to least, so what is left is long even arcs with no lumps
+  const E_=.02,ease=(aa,a,i,b,bb)=>{const nx=-t.tz[i]*E_,nz=t.tx[i]*E_,x=X[i]+nx,z=Z[i]+nz,w0=dist(aa,a)+dist(a,i),w1=dist(a,i)+dist(i,b),w2=dist(i,b)+dist(b,bb);let g=0,h=0;const add=(k,q,w)=>{const d=q-k;g+=k*d*w;h+=d*d*w};
+    if(aa!==a)add(bend(X[aa],Z[aa],X[a],Z[a],X[i],Z[i]),bend(X[aa],Z[aa],X[a],Z[a],x,z),w0);add(bend(X[a],Z[a],X[i],Z[i],X[b],Z[b]),bend(X[a],Z[a],x,z,X[b],Z[b]),w1);if(bb!==b)add(bend(X[i],Z[i],X[b],Z[b],X[bb],Z[bb]),bend(x,z,X[b],Z[b],X[bb],Z[bb]),w2);
+    if(h>1e-18)put(i,clamp(L[i]-clamp(g/h*E_,-2,2),lo[i],hi[i]))};
+  const Q=op?N-1:N;for(let s=32;s>=1;s>>=1){const M=Math.max(8,Math.round(Q/s)),pos=m=>Math.round(m*Q/M),q=m=>op?J(pos(clamp(m,0,M))):J(pos((m%M+M)%M)),a0=op?1:0,a1=op?M:M;
+    for(let n=s>1?60:90;n--;){for(let m=a0;m<a1;m++)ease(q(m-2),q(m-1),q(m),q(m+1),q(m+2));for(let m=a1-1;m>=a0;m--)ease(q(m-2),q(m-1),q(m),q(m+1),q(m+2))}
+    if(s>1)for(let m=0;m<M;m++){const a=pos(m),b=pos(m+1),la=L[J(a)],lb=L[J(b)];for(let j=a+1;j<b;j++){const i=J(j);put(i,clamp(mix(la,lb,(j-a)/(b-a)),lo[i],hi[i]))}}}
   // how hard it bends, and how far it is from one point to the next along it
   const k=new Float32Array(N),D=new Float32Array(N);for(let j=0;j<N;j++){const i=J(j),a=J(op?Math.max(0,j-2):j-2),b=J(op?Math.min(N-1,j+2):j+2),n=J(op?Math.min(N-1,j+1):j+1);k[i]=a===i||b===i?0:bend(X[a],Z[a],X[i],Z[i],X[b],Z[b]);D[i]=dist(i,n)||t.ds}
   return {t,L,k,D,J,op,X,Z}}
-const RLB=.80,rlG=()=>st.d.tar?CAR().rwd?.71:.79:CAR().rwd?.62:.67; // what a tidy driver gets out of the brakes, and out of the tyres in a bend: tried with a robot on every surface until it stayed on the road
+const RLB=.80,rlG=()=>st.d.tar?CAR().rwd?.68:.82:CAR().rwd?.60:.70; // what a tidy driver gets out of the brakes, and out of the tyres in a bend: tried with a robot on every surface until it stayed on the road
 function rlSpeed(R){const t=R.t,d=t.d,N=t.N,J=R.J,op=R.op,E=op?N-1:N*2,C=new Float32Array(N),B=new Float32Array(N),V=new Float32Array(N),S=new Float32Array(N),A=d.grip*TU.mu*1.04*RHD.cg*rlG(),br=13.5*TU.stop*(d.snow?.8:1)*RLB,pull=TU.pull*TU.pw*(8.6*(TU.lo||1)+(TU.na?0:TU.boost)),top=53*TU.top,go=v=>Math.max(-3,pull*(1-Math.pow(clamp(v/top,0,1),2.1))*(TU.gr?TU.gp[3]:1)-v*(.035+TU.low));
   const g=j=>(j%N+N)%N;for(let i=0;i<N;i++){const a=Math.max(A*.5,A+(t.sup?-9.8*t.sup[i]*Math.sign(R.k[i])*.9:0)),e=Math.max(Math.abs(R.k[i]),1e-4);C[i]=Math.min(top,Math.sqrt(a/e))}
   B.set(C);for(let j=E-1;j>=0;j--){const i=J(g(j)),n=J(op?Math.min(N-1,j+1):g(j+1));B[i]=Math.min(B[i],Math.sqrt(B[n]*B[n]+2*(br+B[n]*.035)*R.D[i]))}
