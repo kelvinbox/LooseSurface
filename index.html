@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="81a9b530db";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="2149ba00de";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -3804,8 +3804,8 @@ function crownProps(d,t,add,scat,lists,samp,rnd){const hw=d.hw,R=1,L=-1,end=(t.g
 const GX={set:'g',need:[],on:!LEAN,low:false,bad:0,A:null,P:{},busy:null,base:window.GXBASE||'gx/',mb:0};
 const GXK=/^gx_/,GXM_={};
 // which stages wear it, and which set of ground pictures each one needs: g for the hills, t for a race track
-const GXS={crown:'g',ruapuna:'t',ruapunad:'t',meremere:'t'};
-const GXL={meremere:1}; // green dairy country rather than dry plains
+const GXS={crown:'g',ruapuna:'t',ruapunad:'t',meremere:'t',levels:'t',teretonga:'t'};
+const GXL={meremere:1,teretonga:.75}; // green dairy country rather than dry plains
 const gxOK=d=>GX.on&&!!d&&!!GX.A&&GXS[d.id]===GX.set;
 // one compressed picture file: a short description, then each size from big to small
 async function gxTex(name,srgbArr){const E=gl.getExtension('WEBGL_compressed_texture_etc'),D=gl.getExtension('WEBGL_compressed_texture_s3tc'),s=E?'m':D?'d':null;if(!s)throw Error('no compressed textures here');
@@ -3900,6 +3900,7 @@ const gxFlat=d=>{const o=new Array(27).fill(0);for(let k=0;k<3;k++){o[k]=(d.amb[
 // the stage's light follows the photographed sky
 function gxDay(d){if(!gxOK(d)||d.gx)return d;const A=GX.A.sky,e=A.el*Math.PI/180,l=Math.hypot(d.sun[0],d.sun[2]),h=k=>A.sh[0][k]*.282095,v=k=>A.sh[1][k]*.488603;if(d.sky)return {...d,gx:2};return {...d,gx:1,sun:[d.sun[0]/l*Math.cos(e),Math.sin(e),d.sun[2]/l*Math.cos(e)],sunC:[4.1,3.75,3.05],hor:A.hor.map((q,i)=>q*[.98,1.02,1.10][i]),zen:A.zen,amb:[0,1,2].map(k=>h(k)+v(k)),gnd:[0,1,2].map(k=>h(k)-v(k)*.6)}}
 /* swap the made-up plants and rocks for the scanned ones */
+const GXDT={fir:[.64,.74,.60],cone:[.68,.78,.64],broad:[.78,.92,.62],scrub:[.76,.90,.58]};
 const GXLT={fir:[.50,.66,.52],cone:[.55,.72,.56],broad:[.62,.92,.50],scrub:[.60,.90,.48],bushA:[.62,.92,.52],bushB:[.8,1.05,.62],tuft:[.95,1.2,.60]};
 const GXT={fir:{f:900},cone:{f:900},broad:{f:800},scrub:{f:500},bushA:{f:300},bushB:{f:240},dry:{f:85,g:1,v:1},tuft:{f:70,g:1,v:1}};
 function gxLists(lists,t,samp,rnd){const o={},hs=(a,k)=>{const v=Math.sin(a[0]*12.9898+a[2]*78.233+k*37.7)*43758.5453;return v-Math.floor(v)},put=(k,a,s,sy=s,y=0)=>(o['gx_'+k]||(o['gx_'+k]=[])).push([a[0],a[1]+y,a[2],a[3],s,sy,a[6],a[7]]),P=GX.A.plants,trk=GX.set==='t',lush=GXL[t.d.id];
@@ -3918,7 +3919,7 @@ const gxRad=k=>{const n=k.slice(3);return n.startsWith('rock')?1.2:GX.A.plants[n
 function gxDraw(Pl,e,VP,SM,sh){if(!st.gx||!GX.A)return 0;let n=0;const A=GX.A,Q=GX.P;for(const rock of [1,0]){const u=common(rock?sh?Q.rs:Q.r:sh?Q.ps:Q.p,e,VP,SM);
     if(!rock){const s=st.C.sun;if(u.uSunD)gl.uniform3fv(u.uSunD,s);gl.uniform1f(u.uShd,sh?1:0);if(u.uSee)gl.uniform4f(u.uSee,me.x,me.y+.7,me.z,!envPass&&!inCar&&save.cam!==1&&save.cam!==2&&(mode==='race'||mode==='count')&&!RP.on?1:0)}
     for(const p of st.props){if(!GXK.test(p.k)||p.k.startsWith('gx_rock')!==!!rock)continue;const nm=p.k.slice(3),T=GXT[nm]||{};if(T.g&&(sh||envPass))continue;const far=(rock?260:T.f)*(GX.low?.6:1);
-      if(!rock){const c=A.plants[nm],S=2048;gl.uniform4f(u.uCl,c.x/S,c.y/S,c.cw/S,c.ch/S);gl.uniform4f(u.uSz2,c.w,c.h,c.n,T.v||0);gl.uniform1f(u.uFar,far);if(u.uTn)gl.uniform3fv(u.uTn,GXL[st.d.id]&&GXLT[nm]?GXLT[nm]:nm==='dry'?[1.08,1.12,1.14]:nm==='tuft'?[1.35,1.2,.95]:nm==='bushB'?[1.15,1.15,1]:nm==='bushA'||nm==='scrub'?[.92,.90,.86]:[1.05,1.0,.98]);if(u.uGr)gl.uniform1f(u.uGr,T.g?1:0)}
+      if(!rock){const c=A.plants[nm],S=2048;gl.uniform4f(u.uCl,c.x/S,c.y/S,c.cw/S,c.ch/S);gl.uniform4f(u.uSz2,c.w,c.h,c.n,T.v||0);gl.uniform1f(u.uFar,far);if(u.uTn)gl.uniform3fv(u.uTn,GXL[st.d.id]&&GXLT[nm]?GXLT[nm]:GX.set==='t'&&GXDT[nm]?GXDT[nm]:nm==='dry'?[1.08,1.12,1.14]:nm==='tuft'?[1.35,1.2,.95]:nm==='bushB'?[1.15,1.15,1]:nm==='bushA'||nm==='scrub'?[.92,.90,.86]:[1.05,1.0,.98]);if(u.uGr)gl.uniform1f(u.uGr,T.g?1:0)}
       let cur=null;for(const b of p.bk){const l=Math.hypot(b.c[0]-e[0],b.c[2]-e[2])-b.r;if(l>(sh?75:envPass?70:far)||!vis(Pl,b.c,b.r))continue;const g=rock?gxMesh(p.k,l>(sh?10:28)):p.g;if(g!==cur){cur=g;gl.bindVertexArray(g.v);gl.bindBuffer(gl.ARRAY_BUFFER,p.ib);for(const q of [4,5]){gl.enableVertexAttribArray(q);gl.vertexAttribDivisor(q,1)}}else gl.bindBuffer(gl.ARRAY_BUFFER,p.ib);
         gl.vertexAttribPointer(4,4,gl.FLOAT,false,32,b.s*32);gl.vertexAttribPointer(5,4,gl.FLOAT,false,32,b.s*32+16);rock?gl.drawElementsInstanced(gl.TRIANGLES,g.n,gl.UNSIGNED_SHORT,0,b.n):gl.drawArraysInstanced(gl.TRIANGLES,0,g.n,b.n);n+=b.n*g.n/3}}}
   return n}
