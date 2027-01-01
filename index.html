@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="06c28b8772";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="478e8949ab";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2874,7 +2874,7 @@ let signN='';function makeSigns(N='Ruapuna'){if(signTex)signTex.forEach(t=>gl.de
   B(8,'#12326b','#fff',N.toUpperCase(),104);B(9,'#f4f4ef','#15171b','QUARTER MILE   402 METRES',74);B(10,'#d3122a','#fff',N==='Ruapuna'?'PLAINS DRAG CLUB':'RIVERSIDE DRAG CLUB');B(11,'#15171b','#ffd21f','FINISH',112);
   ['60 ft','330 ft','1/8 mile','1000 ft'].forEach((t,i)=>{x.fillStyle='#ffd21f';x.fillRect(i*256,1536,256,128);x.fillStyle='#15171b';x.font='italic 900 76px "Barlow Condensed","Arial Narrow",Arial,sans-serif';x.fillText(t,i*256+128,1604,240)});
   B(13,'#1c2127','#e9e9e6','WHARF ENGINEERING',92);B(14,'#12326b','#fff','HARBOUR FREIGHT',92);B(15,'#e4e4df','#1a63b8','SOUTH PIPE + GAS',92);
-  if(N==='Ethan'){B(12,'#d3122a','#fff','MASTER ETHAN',72);x.fillStyle='#fff';for(let i=0;i<8;i++)for(let j=0;j<4;j++)if((i+j)%2)for(const q of [0,768])x.fillRect(q+i*32,1536+j*32,32,32);B(13,'#ffd21f','#1a3fb0',"MASTER ETHAN'S PLAYGROUND",62);B(14,'#d3122a','#fff','PLAY   LOUD',100)}
+  if(N==='MasterE'){B(12,'#d3122a','#fff','MASTER E',72);x.fillStyle='#fff';for(let i=0;i<8;i++)for(let j=0;j<4;j++)if((i+j)%2)for(const q of [0,768])x.fillRect(q+i*32,1536+j*32,32,32);B(13,'#ffd21f','#1a3fb0',"MASTER E'S PLAYGROUND",62);B(14,'#d3122a','#fff','PLAY   LOUD',100)}
   if(N==='Goudies Road'){B(9,'#15171b','#ffd21f','TIMING STARTS',104);['2 km','1 km','500 m','200 m'].forEach((t,i)=>{x.fillStyle='#ffd21f';x.fillRect(i*256,1536,256,128);x.fillStyle='#15171b';x.font='italic 900 84px "Barlow Condensed","Arial Narrow",Arial,sans-serif';x.fillText(t,i*256+128,1604,240)})}
   signTex=[texFrom(c),texFrom(new Uint8Array([90,0,0,255]),1,1)]}
 function buildSigns(t){
@@ -2895,7 +2895,7 @@ function buildSigns(t){
     {const p=at(t,-34,0),L_=at(t,-34,-(d.hw+3)),Q=at(t,-34,d.hw+3);pole(L_.x,p.y,L_.z,6.4);pole(Q.x,p.y,Q.z,6.4);R([p.x,p.y+6,p.z],[-p.tz,0,p.tx],U,20,1.7,[0,8*128+2,1024,9*128-2])}
     return vao(new Float32Array(o),[[0,3],[1,3],[2,2]])}
   if(d.ls){if(d.name!==signN)makeSigns(d.name);lsSigns(t,R,pole);return vao(new Float32Array(o),[[0,3],[1,3],[2,2]])}
-  if(!d.strip&&!d.ls){const N=d.ramps?'Ethan':signN==='Ethan'?'Ruapuna':signN;if(N!==signN)makeSigns(N)}
+  if(!d.strip&&!d.ls){const N=d.ramps?'MasterE':signN==='MasterE'?'Ruapuna':signN;if(N!==signN)makeSigns(N)}
   gantry(0,d.ramps?12:0);for(let i=1;i<t.cps;i++)gantry(t.lap*i/t.cps,1);if(t.open)gantry(t.lap,0);
   // chevron boards round the outside of the sharper corners
   for(const n of t.notes)if(n.sev>1){const m=Math.min(6,Math.round(n.ang*2.6));for(let i=0;i<m;i++){const s=n.s+6+(i+.2)*(n.ang/m)*(n.sev>2?22:34),p=at(t,s,-n.dir*(d.hw+(d.drift?10.4:d.city?3.7:4.95)));if(d.city&&runGap(p.x,p.z)<9.5)continue;
@@ -2956,7 +2956,7 @@ function buildStage(d){
   if(rv){const f=t.ford;for(let i=0;i<150;i++){const p=rv.P[Math.floor(rnd()*rv.P.length*.62)],a=rnd()*6.28,q=p[2]*(.72+rnd()*.5),x=p[0]+Math.cos(a)*q,z=p[1]+Math.sin(a)*q,e=rv.sd(x,z);if(e<-3.4||e>3)continue;const h=samp(x,z);if(h.d<4)continue;add('rock',x,Math.max(h.h,rv.L-.5)-.1,z,rnd()*6.28,.35+rnd()*.9)}
     for(let i=0;i<1500;i++){const p=rv.P[Math.floor(rnd()*rv.P.length*.6)],a=rnd()*6.28,q=p[2]+1+rnd()*3,x=p[0]+Math.cos(a)*q,z=p[1]+Math.sin(a)*q,e=rv.sd(x,z);if(e<.1||e>4)continue;const h=samp(x,z);if(h.d<2.5)continue;add('tuft',x,h.h-.03,z,rnd()*6.28,.7+rnd()*.8)}}
   if(d.props==='forest'){scat('pine',2300,9.5,95,1.1,2.1,1.5,.2,.28);scat('tree',420,10,60,.9,1.6,1.5,.1);scat('fern',2600,3,24,.8,1.6,1.3,.03);scat('tuft',30000,.2,15,.34,.72,1.5,.03);scat('rock',220,8,60,.4,1.7)}
-  if(d.props==='ethan')ethProps(d,t,rv,add,scat,lists,samp,rnd);
+  if(d.props==='mastere')ethProps(d,t,rv,add,scat,lists,samp,rnd);
   if(d.props==='desert'){scat('cactus',260,9,90,.8,1.7);scat('bush',900,7.5,70,.6,1.5,1.4);scat('dry',11000,.6,24,.35,.95,1.5,.03);scat('redrock',620,8,80,.4,2.8,1.5)}
   if(d.props==='alpine'){scat('pine',1300,9.5,95,.9,1.9,1.4,.2,.4);scat('rock',520,8,80,.5,2.8,1.5);scat('dry',1500,3,24,.45,.95,1.2,.03)}
   if(d.props==='coast'){scat('cabbage',150,9,60,.8,1.45,1.3,.05);scat('flax',950,2.6,40,.7,1.5,1.5,.03);scat('tuft',26000,.2,16,.34,.75,1.5,.03);scat('dry',5000,1,30,.4,.9,1.4,.03);scat('tree',210,16,90,.9,1.5,1.2,.1,.3);scat('rock',300,7,50,.4,2.2,1.4);scat('sheep',190,13,70,.85,1.15,1.1,0)}
@@ -3250,11 +3250,11 @@ function cityProps(d,t,add,rnd){CITYT=t;add('city',0,0,0,0,1,1,.5,0);
   for(let i=0;i<150;i++){const u=34+rnd()*112,[v,h]=obAt(u);man(u,h,v+3.6-rnd()*2.4,-Math.PI/2)}
   for(let i=0;i<46;i++)man(146+rnd()*14,.05,9.5+rnd()*2,Math.PI/2*1);for(let i=0;i<34;i++)man(40+rnd()*18,.05,-9.5-rnd()*3,-Math.PI/2);for(let i=0;i<40;i++)man(200+rnd()*9,.05,11+rnd()*6,Math.PI/2)}
 let st_fans=null;
-/* ---------- Master Ethan's track, from his drawing: nine jumps, a water jump off the lake, a playground house to weave through and a river on the way home ---------- */
+/* ---------- Master E's track, from his drawing: nine jumps, a water jump off the lake, a playground house to weave through and a river on the way home ---------- */
 const ETK=.78,JH=1.75,JW=76,HZ0=812,HZ1=932,HX0=3,HX1=71,HH=11.5;let ETT=null;
 {const W=([x,y])=>{const z=(y-250)*ETK;return [(x-650)*ETK,z<110?z-60:z]},P=[[4,0],[1,60],[0,195],[0,300],[2,400],[7,520],[14,620],[22,715],[31,808],[34.5,827.5],[47,846],[49.5,860],[38,874],[25.5,887],[23,900],[33,915],[46,930],[60,956],...[[775,1608],[850,1637],[930,1640],[1030,1598],[1100,1510],[1165,1400],[1193,1250],[1203,1050],[1198,890],[1168,730],[1110,520],[1060,385],[980,270],[900,207],[830,176],[765,174],[712,177],[678,202]].map(W),[8,-55]];
 STAGES.splice(STAGES.findIndex(s=>s.strip),0,
- {id:'ethan',name:'Master Ethan',note:'Nine jumps and toys',hw:6,laps:2,rv:0,grip:12.4,seed:12,base:3.2,freq:.006,berm:.35,mesa:0,strata:.15,pts:P,jumps:[],ramps:1,props:'ethan',
+ {id:'mastere',name:'Master E',note:'Nine jumps and toys',hw:6,laps:2,rv:0,grip:12.4,seed:12,base:3.2,freq:.006,berm:.35,mesa:0,strata:.15,pts:P,jumps:[],ramps:1,props:'mastere',
   sun:[.50,.62,-.42],sunC:[4.0,3.5,2.7],hor:[.74,.85,.94],zen:[.08,.28,.68],amb:[.42,.53,.66],gnd:[.19,.23,.10],fog:.0010,
   A:'#4f7a2c',B:'#86953f',rock:'#6d675c',r1:'#8a684a',r2:'#c09d78',hill:[.12,.21,.13],hillH:[.13,.08],cloud:.56,wet:0,grade:{sat:.99,lo:[.96,1,1.02],hi:[1.03,1.01,.96],th:2.9,ray:1.2},dust:[.72,.58,.42],snow:0})}
 const ELK={x:212,z:430,a:104,b:200},lakeSd=(x,z)=>{const u=(x-ELK.x)/ELK.a,v=(z-ELK.z)/ELK.b,q=Math.hypot(u,v),t=Math.atan2(v,u);return (q-1-.09*Math.sin(t*3+1)-.06*Math.sin(t*5))*Math.min(ELK.a,ELK.b)*.95};
