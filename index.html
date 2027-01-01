@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="478e8949ab";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="94483ab713";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -4564,7 +4564,9 @@ function follow(c,p,dt){
   else{c.y=ny;c.air=ny-h>.09||c.air>.02?c.air+dt:0}
   // body attitude
   const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);let pt=c.pitch,rl=c.roll;
-  if(c.air<.05){const a=ground(c,fx*1.25,fz*1.25),b=ground(c,-fx*1.25,-fz*1.25),l=ground(c,fz*.75,-fx*.75),r=ground(c,-fz*.75,fx*.75);
+  // leaving a built ramp: the nose is already out past the lip, so the car keeps the angle the ramp gave it
+  const lip=st.d.rs&&c.vF>14&&st.d.rs.some(r=>p.s>r-1.6&&p.s<r+5);
+  if(lip){if(c.air>=.05)c.pitch-=dt*.16}else if(c.air<.05){const a=ground(c,fx*1.25,fz*1.25),b=ground(c,-fx*1.25,-fz*1.25),l=ground(c,fz*.75,-fx*.75),r=ground(c,-fz*.75,fx*.75);
     pt=Math.atan2(a-b,2.5);rl=Math.atan2(l-r,1.5);c.pitch+=(pt-c.pitch)*Math.min(1,dt*14);c.roll+=(rl-c.roll)*Math.min(1,dt*14)}else c.pitch-=dt*.16;
   c.sqv+=(-(c.sq-(c===me?TU.sq:0))*130-c.sqv*11)*dt;c.sq=clamp(c.sq+c.sqv*dt,-.13,.08);
   const la=(c.lastVF??c.vF);c.acc=mix(c.acc||0,clamp((c.vF-la)/dt,-15,12),Math.min(1,dt*7));c.lastVF=c.vF;
