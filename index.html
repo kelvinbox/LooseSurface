@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="0065e488ae";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="fc12aa5de6";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -5543,8 +5543,8 @@ if(window.BUILD)$('ver').textContent='Version '+window.BUILD.slice(0,4);window.c
 /* ---------- the driving line: where to be and when to brake, shown only for the corners. worked out for the car as it is set up, on the surface and in the weather it is in ---------- */
 // the smoothest way round that stays on the road: every point is moved across until the bends are as long and even as the road allows, coarse steps first
 function rlPath(t){const d=t.d,N=t.N,op=!!t.open,J=j=>op?(j+t.gap)%N:(j%N+N)%N,hw=Math.max(.5,d.hw-1.35),L=new Float32Array(N),lo=new Float32Array(N).fill(-hw),hi=new Float32Array(N).fill(hw);
-  // how much road there is to use: right over the kerbs on a circuit, and a wheel on the inside edge of a bend elsewhere. not in town or at Master E, where there are walls
-  if(d.cir){lo.fill(-d.hw-.25);hi.fill(d.hw+.25)}else if(!d.city&&!d.ramps){const ot=d.hw-1.15,w=Math.round(8/t.ds),inn=d.hw-(d.open||d.hc?.85:.55);for(let j=0;j<N;j++){let k=0;for(let m=-w;m<=w;m++){const v=t.K[J(op?clamp(j+m,0,N-1):j+m)];if(Math.abs(v)>Math.abs(k))k=v}const i=J(j),q=mix(ot,inn,sstep(.008,.02,Math.abs(k)));lo[i]=k<0?-q:-ot;hi[i]=k>0?q:ot}}
+  // how much road there is to use: inside the white lines all the way, with a wheel over the inside kerb of a bend on a circuit, or on its inside edge elsewhere. not in town or at Master E, where there are walls
+  if(!d.city&&!d.ramps){const ot=d.hw-1.15,w=Math.round(8/t.ds),inn=d.hw-(d.cir?-.05:d.open||d.hc?.85:.55);for(let j=0;j<N;j++){let k=0;for(let m=-w;m<=w;m++){const v=t.K[J(op?clamp(j+m,0,N-1):j+m)];if(Math.abs(v)>Math.abs(k))k=v}const i=J(j),q=mix(ot,inn,sstep(.008,.02,Math.abs(k)));lo[i]=k<0?-q:-ot;hi[i]=k>0?q:ot}}
   if(t.obs)for(const o of t.obs)for(let j=-3;j<=3;j++){const i=(o.i+j+N)%N;if(o.side>0)hi[i]=Math.min(hi[i],-1.5);else lo[i]=Math.max(lo[i],1.5)} // round the tyre stacks
   const X=new Float32Array(N),Z=new Float32Array(N),put=(i,l)=>{L[i]=l;X[i]=t.x[i]-t.tz[i]*l;Z[i]=t.z[i]+t.tx[i]*l},bend=(ax,az,bx,bz,cx,cz)=>{const p=bx-ax,q=bz-az,r=cx-bx,s=cz-bz,u=cx-ax,v=cz-az,w=Math.sqrt((p*p+q*q)*(r*r+s*s)*(u*u+v*v));return w>1e-9?2*(p*s-q*r)/w:0};
   for(let i=0;i<N;i++)put(i,clamp(0,lo[i],hi[i]));
@@ -5575,11 +5575,11 @@ function rlGet(){if(!rlOn())return null;if(!RLC||RLC.t!==st.t){RLC=rlPath(st.t);
 const VS_RL=`layout(location=0)in vec3 p;layout(location=1)in vec3 c;layout(location=2)in vec2 a;uniform mat4 uVP;out vec3 C;out vec2 q;out vec3 w;void main(){w=p;C=c;q=a;gl_Position=uVP*vec4(p,1.);gl_Position.z-=.0010*gl_Position.w;}`,
   FS_RL=COMMON+`in vec3 C;in vec2 q;in vec3 w;out vec4 o;void main(){float e=1.-smoothstep(.70,1.,abs(q.x));float k=q.y*e*.94;if(k<.01)discard;vec3 c=C*C*1.12;o=vec4(c*k,k);}`;
 // light blue when the speed is right for the place, then yellow, amber and red the more there is to lose
-const RLB_=[.52,.86,1],RLK=[[0,RLB_],[.96,RLB_],[1.0,[1,.92,.20]],[1.09,[1,.62,.06]],[1.20,[1,.15,.08]],[9,[1,.10,.07]]];
+const RLB_=[.52,.86,1],RLK=[[0,RLB_],[.96,RLB_],[1.0,[1,.92,.20]],[1.11,[1,.62,.06]],[1.25,[1,.15,.08]],[9,[1,.10,.07]]];
 const rlCol=x=>{let i=1;while(i<RLK.length-1&&x>RLK[i][0])i++;const a=RLK[i-1],b=RLK[i],f=clamp((x-a[0])/(b[0]-a[0]),0,1);return a[1].map((v,k)=>mix(v,b[1][k],f))};
 const rlBuf=new Float32Array(RLN*2*8);
 function rlStrip(R,c){const t=R.t,N=t.N,v=Math.max(0,c.vF),F=clamp(70+v*4.2,90,RLN*t.ds-6),i0=Math.floor(c.s/t.ds),e0=op=>op?(i0>=t.gap?i0-t.gap:i0+N-t.gap):i0,j0=e0(R.op);let n=0;
-  for(let m=1;m<RLN;m++){const s=m*t.ds;if(s>F)break;const j=j0+m;if(R.op&&j>N-2)break;const i=R.J(j),x=v/Math.max(3,R.B[i]),col=rlCol(x),hot=sstep(.97,1.02,x),al=Math.max(R.S[i],hot)*sstep(1.5,5,s)*(1-sstep(F*.72,F,s)),l=R.L[i],w=.27+s*.0052;
+  for(let m=1;m<RLN;m++){const s=m*t.ds;if(s>F)break;const j=j0+m;if(R.op&&j>N-2)break;const i=R.J(j),x=v/Math.max(3,R.B[i]),col=rlCol(x),hot=sstep(.97,1.02,x),al=Math.max(R.S[i],hot)*sstep(1.5,5,s)*(1-sstep(F*.72,F,s)),w=.27+s*.0052,e=Math.max(0,t.d.hw+.2-w),l=clamp(R.L[i],-e,e);
     const a=at(t,i*t.ds,l-w),b=at(t,i*t.ds,l+w);rlBuf.set([a.x,a.y+.03,a.z,...col,-1,al,b.x,b.y+.03,b.z,...col,1,al],n*16);n++}
   return n}
 function rlDraw(eye,VP,SM){if(mode!=='race'&&mode!=='count'||RP.on||me.run&&st.t.alt)return;const R=rlGet();if(!R)return;if(!rlP)rlP=program(VS_RL,FS_RL);if(!rlP.p)return;
