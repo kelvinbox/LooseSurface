@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="ae0c5c87ad";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="00574cd351";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -325,8 +325,9 @@ void main(){U=uv;float cs=cos(ip.w),sn=sin(ip.w);vec3 q=p*vec3(is.x,is.y,is.x);
  w=vec3(q.x*cs+q.z*sn,q.y,-q.x*sn+q.z*cs)+ip.xyz;N=vec3(n.x*cs+n.z*sn,n.y,-n.x*sn+n.z*cs);
  vec3 tint=.55+.45*cos(6.283*(is.z+vec3(0.,.33,.67)));C=m<-.5?c*wear(-m,is.z):m<0.?c:c*(.72+.56*is.z);L=p;M=m;gl_Position=uVP*vec4(w,1.);}`;
 const FOL=`float al=1.;if(M>1.5){vec4 f=texture(uLeaf,U);float lod=max(0.,log2(max(length(dFdx(U)),length(dFdy(U)))*1024.));al=f.a*(1.+lod*.28);al=clamp((al-.42)/max(fwidth(al),.02)+.5,0.,1.);if(al<.12)discard;lf=f.r;}else if(M>0.){float k=texture(uNoise,vec2(L.x+L.z*.6,L.y*.8+L.z*.5)*.42).b;if(k<M*M*.74+.02)discard;}`;
-const FS_P=COMMON+`in vec3 w,N,C,L;in float M;in vec2 U;out vec4 o;uniform float uSnow;uniform sampler2D uLeaf;
-void main(){if(w.y<uClip)discard;float lf=.6;${FOL}bool card=M>1.5;vec3 n=normalize(N);if(!card&&dot(n,uEye-w)<0.)n=-n;if(M>0.&&!card)n=normalize(n+vec3(0.,.5,0.));float s=shade(w,n);vec3 c=C;if(card){c*=lf*(.25+1.05*lf);}
+const FS_P=COMMON+`in vec3 w,N,C,L;in float M;in vec2 U;out vec4 o;uniform float uSnow;uniform vec4 uSee;uniform sampler2D uLeaf;
+void main(){if(w.y<uClip)discard;float lf=.6;${FOL}if(uSee.w>.5&&M>0.){vec3 se=uSee.xyz-uEye;float sq=dot(w-uEye,se)/dot(se,se),sr=length(w-uEye-se*max(sq,0.));if(sq<.85&&sr<1.25+.9*texture(uNoise,gl_FragCoord.xy*.031).r)discard;} // leaves between the chase camera and the car clear away
+ bool card=M>1.5;vec3 n=normalize(N);if(!card&&dot(n,uEye-w)<0.)n=-n;if(M>0.&&!card)n=normalize(n+vec3(0.,.5,0.));float s=shade(w,n);vec3 c=C;if(card){c*=lf*(.25+1.05*lf);}
  float t=texture(uNoise,vec2(L.x+L.z,L.y)*.23).g;if(!card)c*=U.x>10.5?.93+.12*t:U.x>.5?.86+.28*t:.7+.6*t;
  if(!card&&U.x>.5){float kd=floor(U.x+.5),y=L.y,a=abs(n.x)>abs(n.z)?L.z:L.x,fw=fwidth(a)+fwidth(y);float t2=texture(uNoise,vec2(a*.031,y*.05)).r,t3=texture(uNoise,vec2(a*.27,y*.03)).b;
   if(kd==1.){float k=1.-smoothstep(.03,.11,fw);c*=1.+.22*k*sin(a*41.);c*=1.-.16*step(.985,fract(a/1.8));c=mix(c,c*vec3(.86,.66,.52),smoothstep(.55,.75,t3*.6+t2*.5)*.55*smoothstep(3.2,.2,y));}
@@ -2659,6 +2660,14 @@ function makeClimb(d){
   if(d.calls)callsOf(d,notes,K,i0,ds);
   const T_={d,N,ds,len:N*ds,lap:fin*ds,cps:d.cps,open:1,gap:N-i0,x:rot(x),z:rot(z),tx:rot(tx),tz:rot(tz),K:rot(K),y:rot(y),V:rot(V),par,notes,bk:new Float32Array(N).fill(1),ford:null};verges(T_);if(d.lane)laneEdge(T_);if(d.tilt)tiltRoad(T_);if(su)supRoad(T_,rot(su));return T_}
 /* where a climb doubles back beside itself: how far each verge can run (metres past the edge) before it meets the other leg's, and the height where they meet */
+// nothing that grows may reach in over the part a car can use. widest spread of each plant, every .4 m up it; anything leaning in is set further back
+const LEAF={shrub:[.96,.87,.42],gorse:[.96,.87,.42],bush:[.96,.87,.42],macro:[2,2.54,2.53,2.66,2.64,2.46,2.08,1.72,1.71],tree:[.21,0,0,0,1.85,2.13,2.36,2.5,2.47,2.29],pine:[2.69,2.94,2.45,2.71,2.37,2.44,2.18,1.89,1.98,1.71],flax:[.3,.5,.6,.69],cabbage:[.17,0,0,0,0,0,1.3]};
+function leafClear(d,t,lists,samp){if(d.strip||d.ls||d.city||d.drift)return;const hw=d.hw,N=t.N;
+  const near=(x,z)=>{let b=1e9,j=0;for(let i=0;i<N;i+=4){const q=(t.x[i]-x)**2+(t.z[i]-z)**2;if(q<b){b=q;j=i}}const c=j;for(let e=-3;e<4;e++){const i=(c+e+N)%N,q=(t.x[i]-x)**2+(t.z[i]-z)**2;if(q<b){b=q;j=i}}return j};
+  for(const k in LEAF){if(!lists[k])continue;const soft=/shrub|gorse|bush|flax/.test(k)?.3:0;lists[k]=lists[k].filter(a=>{
+    const q0=samp(a[0],a[2]);if(q0.d>(t.vm?13:14))return true;let r=0;LEAF[k].forEach((v,i)=>{if(i*.4*a[5]<3.4)r=Math.max(r,v*a[4])});r*=.95;
+    for(let e=0;e<3;e++){const i=near(a[0],a[2]),l=(a[0]-t.x[i])*-t.tz[i]+(a[2]-t.z[i])*t.tx[i],need=hw+edgeW(t,d,{i,lat:l})+.87+r-soft,o=Math.hypot(a[0]-t.x[i],a[2]-t.z[i]);if(o>=need-.02){if(e){const h=samp(a[0],a[2]);a[1]+=h.h-a[8]}a.length=8;return true}
+      if(e===2)return false;if(!e)a[8]=q0.h;const s=Math.sign(l)||1,m=need+.05-Math.abs(l);a[0]-=t.tz[i]*s*m;a[2]+=t.tx[i]*s*m}return false})}}
 function verges(t){
   const N=t.N,hw=t.d.hw,F=9,BN=32,bins=new Map(),key=(x,z)=>Math.floor(x/BN)*8192+Math.floor(z/BN);for(let i=0;i<N;i++){const k=key(t.x[i],t.z[i]);(bins.get(k)||bins.set(k,[]).get(k)).push(i)}
   const apart=i=>{const a=(i%N+N)%N;return a<t.gap?a:a-N},M=[1,-1].map(()=>new Float32Array(N).fill(F)),Y=[new Float32Array(N),new Float32Array(N)];
@@ -2998,6 +3007,7 @@ function buildStage(d){
   if(d.open){st.ao=null;st.aob=[0,0,0,0]}else{st.ao=bakeAO(lists,x0,z0,x1,z1);st.aob=[x0,z0,1/(x1-x0),1/(z1-z0)]}
   st.props=[];
   if(lists.man){for(const a of lists.man){const h=Math.abs(Math.sin(a[0]*12.9898+a[2]*78.233)*43758.5453)%1,v=h<.20?0:h<.33?1:h<.52?2:h<.69?3:h<.86?4:h<.95?5:6;(lists['man'+v]||(lists['man'+v]=[])).push(a)}delete lists.man}
+  leafClear(d,t,lists,samp);
   if(d.ramps)for(const k in lists)if(/^man|bale|post/.test(k))lists[k]=lists[k].filter(a=>!(a[0]>HX0-1&&a[0]<HX1+1&&a[2]>HZ0-1&&a[2]<HZ1+1)&&!(rv.sd(a[0],a[2])<.5));
   for(const k in lists){const B=new Map();for(const a of lists[k]){const q=Math.floor(a[0]/BK)+','+Math.floor(a[2]/BK);(B.get(q)||B.set(q,[]).get(q)).push(a)}
     const data=[],bk=[];for(const v of B.values()){let c=[0,0,0];for(const a of v){c[0]+=a[0];c[1]+=a[1];c[2]+=a[2]}c=c.map(q=>q/v.length);let r=0;for(const a of v)r=Math.max(r,Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2])+a[4]*(PRAD[k]||({hland:900,hbridge:90,hpit:20,hflat:13,hdino:8,hmus:60,hsail:7,hkart:10,hgolf:18,hkiosk:5,hnut:7,hflag:7,hpost:4,hpopg:12,hgold:6,hcatch:4,cpad:22,plinth:5,van0:4,van1:4}[k])||(/^(hh|brown|white2)/.test(k)?12:k==='macro'?7:/^(wfence|wrail|paling|fpath)$/.test(k)?6:k==='shed2'?9:/pipes|tavern/.test(k)?20:k==='hpole'?9:k==='house'?78:/kick/.test(k)?14:3)));bk.push({s:data.length/8,n:v.length,c,r});for(const a of v)data.push(...a)}
@@ -5345,7 +5355,7 @@ function opaque(eye,VP,VM,PJ,SM,CM,mirror){
   if(EN.b&&(mode!=='menu'||DY.on)){tex(rivTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uArch,0);const b=CM.find(q=>q[0]===me);bmDraw(M4,u,b&&b[1].B)}
   if(DY.on){dyDraw(eye,VP,SM,u,M4,tex);return}
   tex(signTex);gl.uniform3f(u.uTint,1,1,1);gl.uniform1f(u.uDirt,0);gl.uniform1f(u.uBrake,0);gl.uniform1f(u.uArch,0);M4(place(0,0,0));gl.bindVertexArray(st.sign.v);gl.drawArrays(gl.TRIANGLES,0,st.sign.n);
-  const FP_=planes(VP);common(P.p,eye,VP,SM);if(!mirror)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);stats.tri=drawProps(FP_,eye,false,mirror)/3;gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(!mirror)drawPests(eye,190,VP,SM,P.pe);
+  const FP_=planes(VP);{const u=common(P.p,eye,VP,SM);if(u.uSee)gl.uniform4f(u.uSee,me.x,me.y+.7,me.z,!mirror&&!envPass&&!inCar&&save.cam!==1&&save.cam!==2&&(mode==='race'||mode==='count')&&!RP.on?1:0)}if(!mirror)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);stats.tri=drawProps(FP_,eye,false,mirror)/3;gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(!mirror)drawPests(eye,190,VP,SM,P.pe);
   if(LEAN)P.g=program(VS_G,leanF(FS_G,gdV(d)));u=common(P.g,eye,VP,SM);const C=st.C;gl.uniform3fv(u.uA,C.A);gl.uniform3fv(u.uB,C.B);gl.uniform3fv(u.uRock,C.rock);gl.uniform3fv(u.uR1,C.r1);gl.uniform3fv(u.uR2,C.r2);gl.uniform1f(u.uStrata,d.strata);gl.uniform3fv(u.uA2,C.A2);gl.uniform3fv(u.uB2,C.B2);gl.uniform2f(u.uBnd,...(d.bnd||[0,0]));{const f=st.t.ford;f?gl.uniform4f(u.uFord,f.x,f.z,f.L,1):gl.uniform4f(u.uFord,0,0,0,0)}gl.uniform4f(u.uCar,me.x,me.z,0,clamp(1-(me.y-(me.gh??me.y))*1.4,0,1));gl.uniform2f(u.uCarD,Math.sin(me.yaw),Math.cos(me.yaw));
   gl.bindVertexArray(st.road.v);if(st.rb){for(const b of st.rb)if(Math.hypot(b.c[0]-eye[0],b.c[2]-eye[2])<(envPass?160:1500)&&vis(FP_,b.c,b.r))gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,b.s*4)}else{const N=st.t.N,q=Math.round(330/st.t.ds),bk=RP.on?Math.round(260/st.t.ds):24,a=Math.round(mode==='menu'?me.idx-q:me.idx-bk),n=Math.min(N,mode==='menu'?q*2:q+bk);let s=(a+N)%N,l=n;while(l>0){const k=Math.min(l,N-s);gl.drawElements(gl.TRIANGLES,k*st.rq,gl.UNSIGNED_INT,s*st.rq*4);l-=k;s=0}}
   gl.bindVertexArray(st.ter.v);for(const c of st.ch)if(vis(FP_,c.c,c.r)){const q=c.s2&&Math.hypot(c.c[0]-eye[0],c.c[2]-eye[2])>2600;gl.drawElements(gl.TRIANGLES,q?c.n2:c.n,gl.UNSIGNED_INT,(q?c.s2:c.s)*4)}
@@ -5424,7 +5434,10 @@ function camera(dt){
   const e=Math.atan2(Math.sin(want-camYaw),Math.cos(want-camYaw));camYaw+=e*Math.min(1,dt*(mode==='count'?1.7:6));if(mode==='done'&&T-endT>.6&&!(DG&&DG.ro&&!DG.hit))camYaw+=dt*.9*sstep(.6,1.8,T-endT);
   const f=[Math.sin(camYaw),Math.cos(camYaw)],tall=innerHeight>innerWidth;
   if(save.cam===3&&(DG||mode==='race'||mode==='count')&&!(EN.cin>0)&&!(DG&&DG.ws)){ckCam(dt);fov+=((tall?66:62)+sp*.10-fov)*Math.min(1,dt*6);camShake*=1-dt*5;lens=Math.max(0,lens-dt*.55);return}
-  if(save.cam===0||save.cam===3||mode!=='race'&&!DG){const di=(tall?6.4:5.1)+sp*.018,h=(tall?2.35:1.75)+c.pitch*-1.2;camH=mix(DG?camH:camP[1],c.y+h,1-Math.exp(-dt*11));camP=[c.x-f[0]*di,camH,c.z-f[1]*di];const g=ground(c,-f[0]*di,-f[1]*di)+.6;if(camP[1]<g)camP[1]=camH=g;camT=[c.x+f[0]*4,c.y+(tall?.1:.95)+c.pitch*3,c.z+f[1]*4];
+  if(save.cam===0||save.cam===3||mode!=='race'&&!DG){const di=(tall?6.4:5.1)+sp*.018,h=(tall?2.35:1.75)+c.pitch*-1.2;camH=mix(DG?camH:camP[1],c.y+h,1-Math.exp(-dt*11));camP=[c.x-f[0]*di,camH,c.z-f[1]*di];const gc=()=>{const t=trk(c),p=project(t,camP[0],camP[2],c.idx),o=Math.abs(p.lat)-t.d.hw;return surf(t,p)+(t.cut?t.cut(p.s/t.ds,p.lat):0)+(t.vm&&o>0&&t.room(p.i,p.lat)<8.6?t.bank(p.i,Math.sign(p.lat)*Math.min(Math.abs(p.lat),t.d.hw+t.room(p.i,p.lat)),berm(t.d,o)):0)+.6};let g=gc();
+    if(!DG&&!DR()&&g>c.y+1.1){ // a high bank would stand between the camera and the car: bring the camera back in over the verge
+      const t=trk(c),p=project(t,camP[0],camP[2],c.idx),L=t.d.hw+edgeW(t,t.d,p)+.3,o=Math.abs(p.lat)-L;if(o>0){const m=o*sstep(1.1,2.0,g-c.y)*Math.sign(p.lat);camP[0]+=p.tz*m;camP[2]-=p.tx*m;g=gc()}}
+    if(camP[1]<g)camP[1]=camH=g;camT=[c.x+f[0]*4,c.y+(tall?.1:.95)+c.pitch*3,c.z+f[1]*4];
     if(DG&&(DG.him||RG_)){const k=DG.ph<0?0:sstep(1.4,3.4,DG.t)*(mode==='done'?1-sstep(.3,2.6,T-endT):1),b=tall?3.6:1.9,o=(tall?2.55:1.7)*(LM>0?-1:1);camP=[camP[0]-f[0]*b*k+f[1]*-o*k,camP[1]+(tall?.55:.25)*k,camP[2]-f[1]*b*k+f[0]*o*k];camT=[camT[0]+f[0]*8*k-f[1]*o*.9*k,camT[1]-(tall?1.25:0)*k,camT[2]+f[1]*8*k+f[0]*o*.9*k]}} // sit back and across a little, so the other lane is in view
   else{const y=c.yaw,F=[Math.sin(y),Math.cos(y)],q=save.cam===1?[.28,1.44+(CAR().D.out?.32:0)]:[1.35,.98+(CAR().D.out?.12:0)];camP=[c.x+F[0]*q[0],c.y+q[1]+c.sq,c.z+F[1]*q[0]];camT=[camP[0]+F[0]*10+f[0]*4,camP[1]+c.pitch*14-1.0,camP[2]+F[1]*10+f[1]*4]}
   fov+=((mode==='race'||DG&&mode==='done'?58+sp*.36:56)-fov)*Math.min(1,dt*4);camShake*=1-dt*5;lens=Math.max(0,lens-dt*.55);
