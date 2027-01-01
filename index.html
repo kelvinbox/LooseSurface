@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="36b0cfbe11";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="c83c33a767";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2696,11 +2696,11 @@ function verges(t){
 function climbGround(st,d,t){
   const g=dem(d),BN=40,bins=new Map(),key=(a,b)=>a*4096+b;for(let i=0;i<t.N;i++){const k=key(Math.floor((t.x[i]-g.x0)/BN),Math.floor((t.z[i]-g.z0)/BN));(bins.get(k)||bins.set(k,[]).get(k)).push(i)}
   const info=(X,Z)=>{const a=Math.floor((X-g.x0)/BN),b=Math.floor((Z-g.z0)/BN);let bd=1e9,w=0,y=0,n=0;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=bins.get(key(a+i,b+j));if(L)for(const k of L){const u=X-t.x[k],v=Z-t.z[k],q=u*u+v*v;if(q<bd){bd=q;n=k}if(k&1){const e=1/((q+4)*(q+4)*(q+4));w+=e;y+=e*t.y[k]}}}return [Math.sqrt(bd)-d.hw,(w?y/w:0)+(t.cut&&w?t.cut(n,((X-t.x[n])*-t.tz[n]+(Z-t.z[n])*t.tx[n]>0?1:-1)*Math.sqrt(bd)):0)+(t.cam&&w?t.cam(n,(X-t.x[n])*-t.tz[n]+(Z-t.z[n])*t.tx[n]):0),d.zig&&bd<1e8?t.room(n,(X-t.x[n])*-t.tz[n]+(Z-t.z[n])*t.tx[n]):9]};
-  const SP=st.spur=t.spur=spurOf(d,g,info);
+  const SP=st.spur=t.spur=spursOf(d,g,info);
   const H0=(X,Z,soft)=>{const [o,y]=info(X,Z),far=soft?demSoft(g,X,Z):demAt(g,X,Z);if(o>999)return [far,99];const dt=(fbm(X*.022+7,Z*.022+3,3)-.47)*7*sstep(12,45,o)*(1-sstep(26,39,o)*.0);const e=Math.max(0,Math.min(1,(o-6)/24)),m=e*e*(3-2*e),edge=1-sstep(24,38,o);return [mix(y,far+dt*edge,m)+berm(d,o),o]},H=SP?(X,Z,soft)=>{const a=H0(X,Z,soft),q=SP.at(X,Z);if(!q||q[0]>34)return a;const e=clamp((q[0]-6)/24,0,1),h=mix(q[1]+berm(d,q[0]),a[0],e*e*(3-2*e));return [mix(a[0],h,sstep(3,10,a[1])),Math.min(a[1],q[0])]}:H0;
   const C=5,Q=16,V=[],idx=[],ch=[],near=new Set(),nx=(g.nx-1)/2,nz=(g.nz-1)/2;
   for(let i=0;i<t.N;i+=3){const a=(t.x[i]-g.x0)/80,b=(t.z[i]-g.z0)/80,r=.72;for(let p=Math.floor(a-r);p<=Math.floor(a+r);p++)for(let s=Math.floor(b-r);s<=Math.floor(b+r);s++)near.add(p*1000+s)}
-  if(SP)for(const q of SP.S){const a=(q[0]-g.x0)/80,b=(q[1]-g.z0)/80,r=.72;for(let p=Math.floor(a-r);p<=Math.floor(a+r);p++)for(let s=Math.floor(b-r);s<=Math.floor(b+r);s++)near.add(p*1000+s)}
+  if(SP)for(const q of SP.A.flatMap(s=>s.S)){const a=(q[0]-g.x0)/80,b=(q[1]-g.z0)/80,r=.72;for(let p=Math.floor(a-r);p<=Math.floor(a+r);p++)for(let s=Math.floor(b-r);s<=Math.floor(b+r);s++)near.add(p*1000+s)}
   const quad=(k,W)=>idx.push(k,k+W,k+1,k+1,k+W,k+W+1);let nv=0;
   for(const id of near){const I=Math.floor(id/1000),J=id%1000,X0=g.x0+I*80,Z0=g.z0+J*80,W=Q+1,s=idx.length,h=[],O=[];let lo=1e9,hi=-1e9;
     for(let j=-1;j<=W;j++)for(let i=-1;i<=W;i++){const [a,o]=H(X0+i*C,Z0+j*C,true);h.push(a);O.push(o)}
@@ -3039,7 +3039,7 @@ function buildStage(d){
   if(d.sea){const o=[],ix=[],E=[-9,-5,-2,0,2,4,7,11,16,24,40,70,120,210,380,700,1300,2600],n=E.length;let j=0;for(let Z=-1500;Z<=1700;Z+=Z<z0||Z>z1?60:7){const c=seaOut(d,0,Z);E.forEach((e,i)=>{const X=c-e;o.push(X,d.sea,Z,e>24||Z<z0||Z>z1?8:d.sea-samp(X,Z).h,Z,e);if(j&&i){const k=j*n+i;ix.push(k-n-1,k-1,k-n,k-n,k-1,k)}});j++}
     st.seaM=vao(new Float32Array(o),[[0,3],[1,3]],new Uint32Array(ix))}
   st.far=d.mist?farLand(d):null;if(d.cir)st.seaM=hlPond(d);if(d.hc&&d.props==='dunedin')st.seaM=dunSea(d);
-  st.free=()=>{gl.deleteTexture(st.ao);if(st.map)gl.deleteTexture(st.map);freeMesh(st.seaM);freeMesh(st.far);freeMesh(st.ter);freeMesh(st.spurM);freeMesh(st.road);freeMesh(st.sign);freeMesh(st.water);st.props.forEach(p=>gl.deleteBuffer(p.ib))};
+  st.free=()=>{gl.deleteTexture(st.ao);if(st.map)gl.deleteTexture(st.map);freeMesh(st.seaM);freeMesh(st.far);freeMesh(st.ter);(st.spurM||[]).forEach(freeMesh);freeMesh(st.road);freeMesh(st.sign);freeMesh(st.water);st.props.forEach(p=>gl.deleteBuffer(p.ib))};
   st.C={A2:lin(d.A2||d.A),B2:lin(d.B2||d.B),A:lin(d.A),B:lin(d.B),rock:lin(d.rock),r1:lin(d.r1),r2:lin(d.r2),sun:norm(d.sun)};
   return st;
 }
@@ -3552,24 +3552,30 @@ function laneNorth({d,t,add,lists,rnd,hw,R,L,end,put,fill,hedge,row,run,fence,ho
   {const p=at(t,t.lap-24,L*(hw+14));add('pipes',p.x,p.y-.4,p.z,p.yaw-Math.PI/2,1,1,.5,0);for(const k of ['tree','pine','shrub','gorse','rock','fern'])if(lists[k])lists[k]=lists[k].filter(a=>Math.hypot(a[0]-p.x,a[2]-p.z)>(k==='tree'||k==='pine'?13:10.5))}
   fill('tree',3640,end,L,1.4,30,68,1.3,2.3);fill('tree',4600,end,R,1.2,30,68,1.2,2.1);poles(-120,690,L,4.4);poles(700,2370,L,4.6);poles(2400,2560,R,4);poles(2600,3960,L,5);poles(4480,6540,L,5.4)}
 /* where a real road carries on past the end of a course: laid on the hill in the same seal, for looking at. Strawberry Lane meets Mount Cargill Road, and its other arm goes on up the mountain. (c) OpenStreetMap contributors */
-const SPURS={upperjn:[[921.5,-175],[914.6,-155],[899,-110.6],[888.2,-89.5],[870.3,-61.7],[847.1,-36.1],[826.9,-15],[792,21.7],[737.7,78.3],[712.1,108.4],[691.2,136.1],[672.5,157.3],[658.6,178.4],[650.8,205],[650,235],[653.1,266.2],[659.4,293.9]]};
-function spurOf(d,g,info){const P=SPURS[d.id];if(!P)return null;const D=3,S=[],n=P.length,cr=(a,b,c,e,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-a-3*c+e)*t*t*t);
+const SPURS={upperjn:[[[921.5,-175],[914.6,-155],[899,-110.6],[888.2,-89.5],[870.3,-61.7],[847.1,-36.1],[826.9,-15],[792,21.7],[737.7,78.3],[712.1,108.4],[691.2,136.1],[672.5,157.3],[658.6,178.4],[650.8,205],[650,235],[653.1,266.2],[659.4,293.9]]],
+ // Normanby: Clava Street straight on into Norwood Street where North Road swings left, Nisbet Street off that, then the top of Strawberry Lane
+ normanby:[[[-550.1,-777.4],[-536.9,-763.3],[-526.4,-747.1],[-510.6,-729.1],[-493.0,-709.3],[-484.7,-702.3],[-473.2,-704.1],[-449.1,-714.1],[-435.9,-712.0],[-407.4,-700.5],[-306.9,-667.1],[-269.2,-689.0],[-229.7,-713.6],[-213.0,-741.7],[-210.3,-768.0],[-207.7,-791.7],[-192.8,-810.2],[-172.6,-842.7],[-161.2,-877.8]],[[-478.5,-705.8],[-484.2,-697.5],[-501.8,-674.2],[-534.7,-628.1],[-561.1,-597.4],[-585.3,-561.7],[-655.5,-472.2],[-681.0,-390.5],[-701.2,-320.3],[-673.1,-276.4],[-652.9,-238.6],[-644.1,-210.5],[-630.1,-175.4],[-627.4,-153.4],[-585.3,-122.7],[-556.3,-87.6]],[[-811.0,-435.1],[-830.4,-431.7],[-885.5,-387.3],[-908.0,-356.2],[-942.1,-334.0],[-981.7,-320.6],[-990.2,-310.6],[-999.5,-291.7],[-1008.1,-285.1],[-1043.0,-270.6],[-1077.1,-250.6],[-1109.7,-236.2],[-1126.0,-223.9],[-1154.7,-220.6],[-1181.8,-225.0],[-1226.1,-219.5],[-1267.9,-209.5]]]};
+function spursOf(d,g,info){const L=SPURS[d.id];if(!L)return null;const A=[],at=(X,Z)=>{let b=null;for(const s of A){const q=s.at(X,Z);if(q&&(!b||q[0]<b[0]))b=q}return b};
+  // each may leave from the course or from one laid before it
+  for(const P of L){const n=A.length,f=(X,Z)=>{const a=info(X,Z);let b=a;for(let k=0;k<n;k++){const q=A[k].at(X,Z);if(q&&q[0]<b[0])b=q}return b};A.push(Object.assign(spurOf(P,d,g,f),{info:f}))}return {A,at}}
+function spurOf(P,d,g,info){const D=3,S=[],n=P.length,cr=(a,b,c,e,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-a-3*c+e)*t*t*t);
   let L=[];for(let i=0;i<n-1;i++)for(let k=0;k<24;k++)L.push([0,1].map(q=>cr(P[Math.max(0,i-1)][q],P[i][q],P[i+1][q],P[Math.min(n-1,i+2)][q],k/24)));L.push(P[n-1]);
   let run=0;S.push(L[0]);for(let i=1;i<L.length;i++){let a=L[i-1];const b=L[i];let l=Math.hypot(b[0]-a[0],b[1]-a[1]);while(run+l>=D){const t=(D-run)/l;a=[mix(a[0],b[0],t),mix(a[1],b[1],t)];S.push(a);l=Math.hypot(b[0]-a[0],b[1]-a[1]);run=0}run+=l}
   const m=S.length,raw=S.map(q=>demSoft(g,q[0],q[1])),I=S.map(q=>info(q[0],q[1])),Y=raw.map((v,i)=>{let s=0,w=0;for(let j=-14;j<=14;j++){const k=clamp(i+j,0,m-1),e=15-Math.abs(j);s+=raw[k]*e;w+=e}return s/w}),M=I.map(q=>q[0]<60?q[1]:null);
   // leaves at the height of the road it meets, and is on its own by 60 m out
   let z=M.findIndex((v,i)=>I[i][0]>3);if(z<0)z=0;const y0=M[z],g0=z>3?(M[z]-M[z-3])/(3*D):0,G=clamp(g0,-.08,.08);for(let i=0;i<m;i++)if(i<=z)Y[i]=M[i]??y0;else{const u=(i-z)*D;Y[i]=mix(y0+G*u,Y[i],sstep(0,60,u))}
   const T_=S.map((q,i)=>{const a=S[Math.max(0,i-1)],b=S[Math.min(m-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/l,(b[1]-a[1])/l]});
-  return {S,Y,T:T_,D,z,hw:d.hw+.15,at(X,Z){let b=1e9,k=0;for(let i=0;i<m;i+=2){const q=(S[i][0]-X)**2+(S[i][1]-Z)**2;if(q<b){b=q;k=i}}if(b>6400)return null;let y=Y[k],o=1e9;for(let i=Math.max(0,k-2);i<Math.min(m-1,k+2);i++){const a=S[i],c=S[i+1],u=c[0]-a[0],v=c[1]-a[1],t=clamp(((X-a[0])*u+(Z-a[1])*v)/(u*u+v*v),0,1),e=Math.hypot(a[0]+u*t-X,a[1]+v*t-Z);if(e<o){o=e;y=mix(Y[i],Y[i+1],t)}}return [o-d.hw,y]}}}
+  return {S,Y,T:T_,D,z,hw:d.hw+.15,at(X,Z){let b=1e9,k=0;const i0=Math.max(0,z-3);for(let i=i0;i<m;i+=2){const q=(S[i][0]-X)**2+(S[i][1]-Z)**2;if(q<b){b=q;k=i}}if(b>6400)return null;let y=Y[k],o=1e9;for(let i=Math.max(i0,k-2);i<Math.min(m-1,k+2);i++){const a=S[i],c=S[i+1],u=c[0]-a[0],v=c[1]-a[1],t=clamp(((X-a[0])*u+(Z-a[1])*v)/(u*u+v*v),0,1),e=Math.hypot(a[0]+u*t-X,a[1]+v*t-Z);if(e<o){o=e;y=mix(Y[i],Y[i+1],t)}}return [o-d.hw,y]}}}
 // its own strip of seal and verge. where it meets the course it sits a whisker above that road's verge and tucks in under its seal
-function spurRoad(st,d,info){const P=st.spur;if(!P)return;const la=[-9,-7.6,-6.6,-5.8,-5,-4.2,-3.2,-2,-.6],V=[],ix=[],X_=[],nl=23,ns=(X,Z,o)=>(vnoise(X*.6,Z*.6)-.5)*.16*sstep(-1,3,o)*(o<8?1:0),m=P.S.length;
-  for(let i=0;i<m;i++){const s=i*P.D,fl=3.6*Math.pow(clamp(1-(i-P.z+1)*P.D/13,0,1),2),w=P.hw+(i>=P.z-2?fl:0),lat=[...la.map(v=>v-w),-w*.66,-w*.33,0,w*.33,w*.66,...la.map(v=>w-v).reverse()];
+function spurRoad(st,d){st.spurM=st.spur?st.spur.A.map(P=>spurStrip(P,d)):null}
+function spurStrip(P,d){const info=P.info,la=[-9,-7.6,-6.6,-5.8,-5,-4.2,-3.2,-2,-.6],V=[],ix=[],X_=[],nl=23,ns=(X,Z,o)=>(vnoise(X*.6,Z*.6)-.5)*.16*sstep(-1,3,o)*(o<8?1:0),m0=P.S.length,i0=(()=>{let k=P.z;while(k>0&&info(...P.S[k])[0]>1.2-d.hw)k--;return Math.max(0,k-1)})(),m=m0-i0; // begins where its near edge comes out from under the other road
+  for(let i=i0;i<m0;i++){const s=i*P.D,fl=3.6*Math.pow(clamp(1-(i-P.z+1)*P.D/13,0,1),2),w=P.hw+(i>=P.z-2?fl:0),lat=[...la.map(v=>v-w),-w*.66,-w*.33,0,w*.33,w*.66,...la.map(v=>w-v).reverse()];
     for(const l of lat){const [x,z]=P.S[i],t=P.T[i],X=x-t[1]*l,Z=z+t[0]*l,o=Math.abs(l)-w,q=info(X,Z),mo=q[0];let y=P.Y[i]+berm(d,o)+(o>8.5?-1.6:ns(X,Z,o));
       if(mo<9.5){const my=q[1]+berm(d,mo)+ns(X,Z,mo);y=mo<-.7?my-.15:o<=.05?mix(my+.035,Math.max(y,my+.035),sstep(4,9.5,mo)):mix(my-.25,y,sstep(7.5,9.5,mo))}
       X_.push([X,y,Z]);V.push([o,l*P.hw/w,s+6e3])}}
   for(let i=0;i<m-1;i++)for(let j=0;j<nl-1;j++){const k=i*nl+j;ix.push(k,k+1,k+nl,k+1,k+nl+1,k+nl)}
   const F=new Float32Array(X_.length*9);for(let i=0;i<m;i++)for(let j=0;j<nl;j++){const k=i*nl+j,a=X_[i*nl+Math.max(0,j-1)],b=X_[i*nl+Math.min(nl-1,j+1)],c=X_[Math.max(0,i-1)*nl+j],e=X_[Math.min(m-1,i+1)*nl+j];let n=norm(cross(sub(b,a),sub(e,c)));if(n[1]<0)n=n.map(v=>-v);if(!(n[1]>.2))n=[0,1,0];F.set([...X_[k],...n,...V[k]],k*9)}
-  const A=P.S[0],B=P.S[m-1];st.spurM=Object.assign(vao(F,[[0,3],[1,3],[2,3]],new Uint32Array(ix)),{n:ix.length,c:[(A[0]+B[0])/2,P.Y[m>>1],(A[1]+B[1])/2],r:Math.hypot(A[0]-B[0],A[1]-B[1])/2+60})}
+  const A=P.S[i0],B=P.S[m0-1];return Object.assign(vao(F,[[0,3],[1,3],[2,3]],new Uint32Array(ix)),{n:ix.length,c:[(A[0]+B[0])/2,P.Y[m0>>1],(A[1]+B[1])/2],r:Math.hypot(A[0]-B[0],A[1]-B[1])/2+160})}
 // nothing stands on it, or hangs over it
 function spurClear(st,d,lists){const P=st.spur;if(!P)return;for(const k in lists){const m=/macro|tree|pine|poplar/.test(k)?4:/shrub|gorse|flax|house|hh|white|brown/.test(k)?2.2:/man|sheep/.test(k)?1.2:/board|sign|arrow|chev/.test(k)?1.6:.3;lists[k]=lists[k].filter(a=>{const q=P.at(a[0],a[2]);return !q||q[0]>m})}}
 /* ---------- Highlands, Cromwell: the full course on its surveyed line, in a figure of eight with one road over the other ---------- */
@@ -5611,7 +5617,7 @@ function opaque(eye,VP,VM,PJ,SM,CM,mirror){
   const FP_=planes(VP);{const u=common(st.gx&&GX.A&&GX.P.o&&gxFl(d)!=='g'?GX.P.o:P.p,eye,VP,SM);gxo_=u.uMt&&(GX.set==='t'||GX.set==='c')?u.uMt:null;if(u.uMt)gl.uniform1f(u.uMt,0);if(u.uSee)gl.uniform4f(u.uSee,me.x,me.y+.7,me.z,!mirror&&!envPass&&!inCar&&save.cam!==1&&save.cam!==2&&(mode==='race'||mode==='count')&&!RP.on?1:0)}if(!mirror)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);stats.tri=drawProps(FP_,eye,false,mirror)/3;gxo_=null;stats.tri+=gxDraw(FP_,eye,VP,SM,0);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(!mirror)drawPests(eye,190,VP,SM,P.pe);
   if(LEAN&&!(st.gx&&GX.A))P.g=program(VS_G,leanF(FS_G,gdV(d)));u=common(st.gx&&GX.A?gxG(d):P.g,eye,VP,SM);const C=st.C;gl.uniform3fv(u.uA,C.A);gl.uniform3fv(u.uB,C.B);gl.uniform3fv(u.uRock,C.rock);gl.uniform3fv(u.uR1,C.r1);gl.uniform3fv(u.uR2,C.r2);gl.uniform1f(u.uStrata,d.strata);gl.uniform3fv(u.uA2,C.A2);gl.uniform3fv(u.uB2,C.B2);gl.uniform2f(u.uBnd,...(d.bnd||[0,0]));{const f=st.t.ford;f?gl.uniform4f(u.uFord,f.x,f.z,f.L,1):gl.uniform4f(u.uFord,0,0,0,0)}gl.uniform4f(u.uCar,me.x,me.z,0,clamp(1-(me.y-(me.gh??me.y))*1.4,0,1));gl.uniform2f(u.uCarD,Math.sin(me.yaw),Math.cos(me.yaw));
   gl.bindVertexArray(st.road.v);if(st.rb){for(const b of st.rb)if(Math.hypot(b.c[0]-eye[0],b.c[2]-eye[2])<(envPass?160:1500)&&vis(FP_,b.c,b.r))gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,b.s*4)}else{const N=st.t.N,q=Math.round(330/st.t.ds),bk=RP.on?Math.round(260/st.t.ds):24,a=Math.round(mode==='menu'?me.idx-q:me.idx-bk),n=Math.min(N,mode==='menu'?q*2:q+bk);let s=(a+N)%N,l=n;while(l>0){const k=Math.min(l,N-s);gl.drawElements(gl.TRIANGLES,k*st.rq,gl.UNSIGNED_INT,s*st.rq*4);l-=k;s=0}}
-  if(st.spurM&&vis(FP_,st.spurM.c,st.spurM.r)){gl.bindVertexArray(st.spurM.v);gl.drawElements(gl.TRIANGLES,st.spurM.n,gl.UNSIGNED_INT,0)}
+  if(st.spurM)for(const q of st.spurM)if(vis(FP_,q.c,q.r)){gl.bindVertexArray(q.v);gl.drawElements(gl.TRIANGLES,q.n,gl.UNSIGNED_INT,0)}
   gl.bindVertexArray(st.ter.v);for(const c of st.ch)if(vis(FP_,c.c,c.r)){const q=c.s2&&Math.hypot(c.c[0]-eye[0],c.c[2]-eye[2])>2600;gl.drawElements(gl.TRIANGLES,q?c.n2:c.n,gl.UNSIGNED_INT,(q?c.s2:c.s)*4)}
   if(st.far&&!envPass)farDraw(eye,VP,SM,FP_);
   if(st.seaM){common(P.sea,eye,VP,SM);gl.bindVertexArray(st.seaM.v);gl.drawElements(gl.TRIANGLES,st.seaM.n,gl.UNSIGNED_INT,0)}
@@ -5896,7 +5902,7 @@ const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all(['ital
 fonts.then(()=>setTimeout(boot,30));
 
 if(window.BUILD)$('ver').textContent='Version '+window.BUILD.slice(0,4);window.canUpdate=()=>mode==='menu'&&!DY.on;
-/* ---------- the driving line: where to be and when to brake, shown only for the corners. worked out for the car as it is set up, on the surface and in the weather it is in ---------- */
+/* ---------- the driving line: where to be and when to brake, all the way round. worked out for the car as it is set up, on the surface and in the weather it is in ---------- */
 // the smoothest way round that stays on the road: every point is moved across until the bends are as long and even as the road allows, coarse steps first
 function rlPath(t){const d=t.d,N=t.N,op=!!t.open,J=j=>op?(j+t.gap)%N:(j%N+N)%N,hw=Math.max(.5,d.hw-1.35),L=new Float32Array(N),lo=new Float32Array(N).fill(-hw),hi=new Float32Array(N).fill(hw);
   // how much road there is to use: inside the white lines all the way, with a wheel over the inside kerb of a bend on a circuit, or on its inside edge elsewhere. not in town or at Master E, where there are walls
@@ -5916,15 +5922,10 @@ function rlPath(t){const d=t.d,N=t.N,op=!!t.open,J=j=>op?(j+t.gap)%N:(j%N+N)%N,h
   const k=new Float32Array(N),D=new Float32Array(N);for(let j=0;j<N;j++){const i=J(j),a=J(op?Math.max(0,j-2):j-2),b=J(op?Math.min(N-1,j+2):j+2),n=J(op?Math.min(N-1,j+1):j+1);k[i]=a===i||b===i?0:bend(X[a],Z[a],X[i],Z[i],X[b],Z[b]);D[i]=dist(i,n)||t.ds}
   return {t,L,k,D,J,op,X,Z}}
 const RLB=.80,rlG=()=>st.d.tar?CAR().rwd?.68:.82:CAR().rwd?.60:.70; // what a tidy driver gets out of the brakes, and out of the tyres in a bend: tried with a robot on every surface until it stayed on the road
-function rlSpeed(R){const t=R.t,d=t.d,N=t.N,J=R.J,op=R.op,E=op?N-1:N*2,C=new Float32Array(N),B=new Float32Array(N),V=new Float32Array(N),S=new Float32Array(N),A=d.grip*TU.mu*1.04*RHD.cg*rlG(),br=13.5*TU.stop*(d.snow?.8:1)*RLB,pull=TU.pull*TU.pw*(8.6*(TU.lo||1)+(TU.na?0:TU.boost)),top=53*TU.top,go=v=>Math.max(-3,pull*(1-Math.pow(clamp(v/top,0,1),2.1))*(TU.gr?TU.gp[3]:1)-v*(.035+TU.low));
+function rlSpeed(R){const t=R.t,d=t.d,N=t.N,J=R.J,op=R.op,E=op?N-1:N*2,C=new Float32Array(N),B=new Float32Array(N),V=new Float32Array(N),A=d.grip*TU.mu*1.04*RHD.cg*rlG(),br=13.5*TU.stop*(d.snow?.8:1)*RLB,pull=TU.pull*TU.pw*(8.6*(TU.lo||1)+(TU.na?0:TU.boost)),top=53*TU.top,go=v=>Math.max(-3,pull*(1-Math.pow(clamp(v/top,0,1),2.1))*(TU.gr?TU.gp[3]:1)-v*(.035+TU.low));
   const g=j=>(j%N+N)%N;for(let i=0;i<N;i++){const a=Math.max(A*.5,A+(t.sup?-9.8*t.sup[i]*Math.sign(R.k[i])*.9:0)),e=Math.max(Math.abs(R.k[i]),1e-4);C[i]=Math.min(top,Math.sqrt(a/e))}
   B.set(C);for(let j=E-1;j>=0;j--){const i=J(g(j)),n=J(op?Math.min(N-1,j+1):g(j+1));B[i]=Math.min(B[i],Math.sqrt(B[n]*B[n]+2*(br+B[n]*.035)*R.D[i]))}
   V.set(B);if(op)V[J(0)]=Math.min(V[J(0)],5);for(let j=1;j<=E;j++){if(op&&j>N-1)break;const p=J(g(j-1)),i=J(g(j));V[i]=Math.min(V[i],Math.sqrt(Math.max(4,V[p]*V[p]+2*go(V[p])*R.D[p])))}
-  // where it shows: slowing for a bend, or leaning on the tyres in one. short gaps are closed up, and the ends fade
-  for(let j=0;j<N;j++){const i=J(j),n=J(op?Math.min(N-1,j+1):j+1);S[i]=V[n]<V[i]-.02||V[i]*V[i]*Math.abs(R.k[i])>A*.52?1:0}
-  const gp=Math.round(26/t.ds);for(let j=0,last=-1e9;j<N;j++)if(S[J(j)]){if(j-last>1&&j-last<=gp)for(let m=last+1;m<j;m++)S[J(m)]=1;last=j}
-  for(let j=0;j<N;j++)if(S[J(j)]){let e=j;while(e<N&&S[J(e)])e++;if((e-j)*t.ds<14)for(let m=j;m<e;m++)S[J(m)]=0;j=e}
-  const r=Math.round(8/t.ds);R.S=new Float32Array(N);for(let j=0;j<N;j++){let s=0;for(let m=-r;m<=r;m++)s+=S[J(op?clamp(j+m,0,N-1):j+m)];R.S[J(j)]=sstep(.1,.9,s/(2*r+1))}
   R.C=C;R.B=B;R.V=V}
 const RLN=130;let RLC=null,rlV=null,rlBf=null,rlP=null;const rlOn=()=>!!save.dl&&!DG&&!!st&&!st.d.strip&&!st.d.ls&&!st.d.drift;
 function rlGet(){if(!rlOn())return null;if(!RLC||RLC.t!==st.t){RLC=rlPath(st.t);RLC.k_=''}const k=[save.car,TU.mu,TU.stop,TU.pw,TU.boost,TU.top,TU.pull,TU.low,st.d.grip].join();if(RLC.k_!==k){rlSpeed(RLC);RLC.k_=k}return RLC}
@@ -5935,7 +5936,7 @@ const RLB_=[.52,.86,1],RLK=[[0,RLB_],[.96,RLB_],[1.0,[1,.92,.20]],[1.11,[1,.62,.
 const rlCol=x=>{let i=1;while(i<RLK.length-1&&x>RLK[i][0])i++;const a=RLK[i-1],b=RLK[i],f=clamp((x-a[0])/(b[0]-a[0]),0,1);return a[1].map((v,k)=>mix(v,b[1][k],f))};
 const rlBuf=new Float32Array(RLN*2*8);
 function rlStrip(R,c){const t=R.t,N=t.N,v=Math.max(0,c.vF),F=clamp(70+v*4.2,90,RLN*t.ds-6),i0=Math.floor(c.s/t.ds),e0=op=>op?(i0>=t.gap?i0-t.gap:i0+N-t.gap):i0,j0=e0(R.op);let n=0;
-  for(let m=1;m<RLN;m++){const s=m*t.ds;if(s>F)break;const j=j0+m;if(R.op&&j>N-2)break;const i=R.J(j),x=v/Math.max(3,R.B[i]),col=rlCol(x),hot=sstep(.97,1.02,x),al=Math.max(R.S[i],hot)*sstep(1.5,5,s)*(1-sstep(F*.72,F,s)),w=.27+s*.0052,e=Math.max(0,t.d.hw+.2-w),l=clamp(R.L[i],-e,e);
+  for(let m=1;m<RLN;m++){const s=m*t.ds;if(s>F)break;const j=j0+m;if(R.op&&j>N-2)break;const i=R.J(j),x=v/Math.max(3,R.B[i]),col=rlCol(x),al=sstep(1.5,5,s)*(1-sstep(F*.72,F,s)),w=.27+s*.0052,e=Math.max(0,t.d.hw+.2-w),l=clamp(R.L[i],-e,e);
     const a=at(t,i*t.ds,l-w),b=at(t,i*t.ds,l+w);rlBuf.set([a.x,a.y+.03,a.z,...col,-1,al,b.x,b.y+.03,b.z,...col,1,al],n*16);n++}
   return n}
 function rlDraw(eye,VP,SM){if(mode!=='race'&&mode!=='count'||RP.on||me.run&&st.t.alt)return;const R=rlGet();if(!R)return;if(!rlP)rlP=program(VS_RL,FS_RL);if(!rlP.p)return;
@@ -8086,8 +8087,10 @@ const keep=()=>{const s=scope();if(!s){clear();PAD.el=null;PAD.s=null;return nul
   const L=list(s);if(!L.length){clear();PAD.el=null;return s}const same=PAD.s===s&&PAD.c;PAD.s=s;set(same?L.reduce((a,b)=>{const d=e=>{const m=mid(e.getBoundingClientRect());return Math.hypot(m[0]-PAD.c[0],m[1]-PAD.c[1])};return d(b)<d(a)?b:a}):L.find(e=>e.matches('.go'))||L[0]);return s};
 function move(x,y){const s=keep();if(!s||!PAD.el)return;const e=PAD.el;
   if(x&&e.type==='range'){const v=+e.value+x*(+e.step||1);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return}
-  const r=e.getBoundingClientRect(),c=mid(r);let best=null,bd=1e9;for(const q of list(s)){if(q===e)continue;const k=q.getBoundingClientRect(),m=mid(k),dx=m[0]-c[0],dy=m[1]-c[1],al=x?dx*x:dy*y;if(al<4)continue;const gap=x?Math.max(0,x>0?k.left-r.right:r.left-k.right):Math.max(0,y>0?k.top-r.bottom:r.top-k.bottom),off=x?Math.max(0,k.top-r.bottom,r.top-k.bottom):Math.max(0,k.left-r.right,r.left-k.right),side=x?Math.abs(dy):Math.abs(dx);if(x&&off>0)continue;const d=gap+off*3+side*.35;if(d<bd){bd=d;best=q}}
-  if(best)set(best,1);else if(y){const p=e.closest('#dys,#sbox,#stl,#lbl,.pan,.sheet');if(p)p.scrollTop+=y*90}}
+  // a button inside an opened row comes straight after the row going down, and straight before it coming back up
+  const kid=q=>list(q).filter(k=>k!==e);if(y>0&&e.tagName!=='BUTTON'){const k=kid(e);if(k.length){set(k[0],1);return}}
+  const r=e.getBoundingClientRect(),c=mid(r);let best=null,bd=1e9;for(const q of list(s)){if(q===e||q.contains(e)&&!(y<0))continue;const k=q.getBoundingClientRect(),m=mid(k),dx=m[0]-c[0],dy=m[1]-c[1],al=x?dx*x:dy*y;if(al<4)continue;const gap=x?Math.max(0,x>0?k.left-r.right:r.left-k.right):Math.max(0,y>0?k.top-r.bottom:r.top-k.bottom),off=x?Math.max(0,k.top-r.bottom,r.top-k.bottom):Math.max(0,k.left-r.right,r.left-k.right),side=x?Math.abs(dy):Math.abs(dx);if(x&&off>0)continue;const d=gap+off*3+side*.35;if(d<bd){bd=d;best=q}}
+  if(best&&y<0&&!best.contains(e)){const k=kid(best);if(k.length)best=k[k.length-1]}if(best)set(best,1);else if(y){const p=e.closest('#dys,#sbox,#stl,#lbl,.pan,.sheet');if(p)p.scrollTop+=y*90}}
 // the fuel and timing maps: moving picks cells, the triggers change them
 const cEl=()=>{const e=PAD.el;return e&&e.isConnected&&e.matches('u[data-c]')?e:null},cAt_=(j,i)=>document.querySelector(`#dmp u[data-c="${j},${i}"]`),cJI=e=>e.dataset.c.split(',').map(Number);
 function cPick(e,ext,go){if(!e)return;const p=cJI(e);if(!ext||!PAD.an)PAD.an=p;PAD.cc=e.dataset.c;set(e,1);dyUi.pick(e,PAD.an,go)}
