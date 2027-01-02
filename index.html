@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Loose Surface is a 3D arcade rally racing game for phones, in the spirit of late 1990s rally arcade cabinets. The player drives a red winged turbo saloon over five looping stages (red canyon, pine forest, snowy mountains, coastal gravel road, tarmac hill climb) by day, night, rain or storm, sliding through corners, passing seven rivals and beating checkpoint timers. Single races, a five-round championship, time trials against a ghost car, visible damage. Touch steering and pedals, pace notes, paint and number plate options.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Loose Surface">
-<script>window.BUILD="431472ec9c";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
+<script>window.BUILD="0373c424a6";addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.a2bip=e});
 (function(){var next=null,last=0,q=new URLSearchParams(location.search).get('v');if(q===BUILD)history.replaceState(null,'',location.pathname);
 function look(){if(document.hidden||Date.now()-last<2e4)return;last=Date.now();fetch('version.json?t='+last,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){next=j&&j.v&&j.v!==BUILD&&j.v!==q?j.v:null}).catch(function(){})}
 look();document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);addEventListener('online',look);setInterval(look,3e5);
@@ -2944,7 +2944,7 @@ function buildSigns(t){
   if(!d.strip&&!d.ls){const N=d.ramps?'MasterE':d.cir?'Highlands':signN==='MasterE'||signN==='Highlands'||signN==='Master C'?'Ruapuna':signN;if(N!==signN)makeSigns(N)}
   gantry(0,d.ramps?12:0);for(let i=1;i<t.cps;i++)gantry(t.lap*i/t.cps,1);if(t.open)gantry(t.lap,0);
   // chevron boards round the outside of the sharper corners
-  for(const n of t.notes)if(n.sev>1){const m=Math.min(6,Math.round(n.ang*2.6));for(let i=0;i<m;i++){const s=n.s+6+(i+.2)*(n.ang/m)*(n.sev>2?22:34),p=at(t,s,-n.dir*(d.hw+(d.drift||d.cir?10.4:d.city?3.7:4.95)));if(d.city&&runGap(p.x,p.z)<9.5)continue;{const q=t.spur&&t.spur.at(p.x,p.z);if(q&&q[0]<1.5)continue}
+  for(const n of t.notes)if(n.sev>1){const m=Math.min(6,Math.round(n.ang*2.6));for(let i=0;i<m;i++){const s=n.s+6+(i+.2)*(n.ang/m)*(n.sev>2?22:34),p=at(t,s,-n.dir*(d.hw+(d.drift||d.cir?10.4+(d.cir?hlX(t,s,-n.dir):0):d.city?3.7:4.95)));if(d.city&&runGap(p.x,p.z)<9.5)continue;{const q=t.spur&&t.spur.at(p.x,p.z);if(q&&q[0]<1.5)continue}
       const f=[p.tx,0,p.tz],r=[-p.tz*1,0,p.tx*1];const k=.45,ux=norm([r[0]-f[0]*k*-n.dir,0,r[2]-f[2]*k*-n.dir]);R([p.x,p.y+1.35,p.z],ux,U,1.9,.95,n.dir>0?[512,642,1024,894]:[0,642,512,894]);
       pole(p.x,p.y-.4,p.z,1.4,.08)}}
   if(d.city){const W=(u,v,w,h,y,row,s)=>R([-v,y,u],[0,0,s],U,w,h,[0,row*128+3,1024,row*128+125],false);W(126,-9.86,10,1.25,5.2,13,1);W(66,-9.86,8,1.0,4.95,14,1);W(181,11.86,9,.9,3.62,15,-1)}
@@ -3006,7 +3006,7 @@ function buildStage(d){
     for(let i=0;i<1500;i++){const p=rv.P[Math.floor(rnd()*rv.P.length*.6)],a=rnd()*6.28,q=p[2]+1+rnd()*3,x=p[0]+Math.cos(a)*q,z=p[1]+Math.sin(a)*q,e=rv.sd(x,z);if(e<.1||e>4)continue;const h=samp(x,z);if(h.d<2.5)continue;add('tuft',x,h.h-.03,z,rnd()*6.28,.7+rnd()*.8)}}
   if(d.props==='forest'){scat('pine',2300,9.5,95,1.1,2.1,1.5,.2,.28);scat('tree',420,10,60,.9,1.6,1.5,.1);scat('fern',2600,3,24,.8,1.6,1.3,.03);scat('tuft',30000,.2,15,.34,.72,1.5,.03);scat('rock',220,8,60,.4,1.7)}
   if(d.lane)laneProps(d,t,add,lists,samp,rnd);else if(d.props==='dunedin')dunProps(d,t,add,scat,lists,samp,rnd);
-  if(d.cir){st_fans2=st.fans=[];hlProps(d,t,add,lists,samp,rnd);scat('tuft',12000,.4,50,.3,.62,1.5,.03);scat('dry',5000,2,70,.3,.7,1.3,.03)}
+  if(d.cir){st_fans2=st.fans=[];hlProps(d,t,add,lists,samp,rnd);scat('tuft',12000,.4,50,.3,.62,1.5,.03);scat('dry',5000,2,70,.3,.7,1.3,.03);for(const k of ['tuft','dry'])if(lists[k])lists[k]=lists[k].filter(a=>!hlInRun(t,a[0],a[2],1))}
   if(d.props==='mastere')ethProps(d,t,rv,add,scat,lists,samp,rnd);
   if(d.props==='desert'){scat('cactus',260,9,90,.8,1.7);scat('bush',900,7.5,70,.6,1.5,1.4);scat('dry',11000,.6,24,.35,.95,1.5,.03);scat('redrock',620,8,80,.4,2.8,1.5)}
   if(d.props==='alpine'){scat('pine',1300,9.5,95,.9,1.9,1.4,.2,.4);scat('rock',520,8,80,.5,2.8,1.5);scat('dry',1500,3,24,.45,.95,1.2,.03)}
@@ -3631,9 +3631,16 @@ function hlGround(d,t,X,Z,b){const q=hlAt(d.X,X,Z),e=polyD(HPOND,X,Z);if(q.r<130
 // how wide the ribbon of road may be: no wider than the deck where there is nothing beneath it
 const hlTrim=(d,i,ds)=>{const a=Math.abs(i*ds-d.X.sj);return a<23.5?d.hw+2.5:a<26?mix(d.hw+2.5,d.hw+9,(a-23.5)/2.5):99};
 // where the concrete stands hard against the seal, all of it on the left: from the museum corner round past the start, with a gravel trap part way, and right round the outer loop. how far past the edge of the seal a car can lean
-const HWR=-.6,HARD=[[3422,3588],[3706,4100],[-60,128],[563,1046]],hlHard=(d,s,e=-1)=>{let k=0;if(e<0)for(const [a,b] of HARD)k=Math.max(k,sstep(a-10,a+14,s)*(1-sstep(b-14,b+10,s)));return k};
+const HWR=-.6,HARD=[[3548,3588],[3706,4100],[-60,128],[563,1046]],hlHard=(d,s,e=-1)=>{let k=0;if(e<0)for(const [a,b] of HARD)k=Math.max(k,sstep(a-10,a+14,s)*(1-sstep(b-14,b+10,s)));return k};
+// the sealed run-off round the outside of the hairpin below the museum: how much further out the boards stand there, and how much of it is sealed
+const hlRun=s=>8*sstep(3394,3438,s)*(1-sstep(3500,3546,s)),hlSo=(t,i)=>{const s=i*t.ds;return s>3394&&s<3566?Math.max(0,t.rw[1][i]+.9)*sstep(3394,3418,s):0};
+const hlX=(t,s,e)=>e<0?hlRun((s%t.len+t.len)%t.len):0;
+// is this spot on that seal
+function hlInRun(t,x,z,m=0){let b=1e9,k=-1;for(let i=Math.floor(3394/t.ds),n=Math.ceil(3566/t.ds);i<n;i++){const q=(t.x[i]-x)**2+(t.z[i]-z)**2;if(q<b){b=q;k=i}}if(b>900)return false;const l=(x-t.x[k])*-t.tz[k]+(z-t.z[k])*t.tx[k];return l<0&&-l<t.d.hw+t.so[k]+m&&t.so[k]>0}
+// the grass inside that hairpin
+function hlInfield(t,x,z){let b=1e9,k=-1;for(let i=Math.floor(3330/t.ds),n=Math.ceil(3610/t.ds);i<n;i++){const q=(t.x[i]-x)**2+(t.z[i]-z)**2;if(q<b){b=q;k=i}}return b<900&&(x-t.x[k])*-t.tz[k]+(z-t.z[k])*t.tx[k]>0}
 function hlTrack(t){const d=t.d,H=d.X;driftTrack(t);t.cps=3;t.zones=[];t.gap=t.N;tiltRoad(t);for(let i=0;i<t.N;i++){const u=Math.abs(i*t.ds-H.si),o=Math.abs(i*t.ds-H.sj);for(const e of [0,1]){if(u<100)t.rw[e][i]=Math.min(t.rw[e][i],mix(HBW-d.hw-1.35,8,sstep(44,96,u)));if(o<120)t.rw[e][i]=Math.min(t.rw[e][i],mix(HWR,8,sstep(78,122,o)))}}
-  t.rw0=t.rw.map(a=>a.slice());for(let i=0;i<t.N;i++){const k=hlHard(d,i*t.ds);if(k)t.rw[1][i]=mix(t.rw[1][i],HWR,k)}return t}
+  for(let i=0;i<t.N;i++)t.rw[1][i]+=hlRun(i*t.ds);t.rw0=t.rw.map(a=>a.slice());for(let i=0;i<t.N;i++){const k=hlHard(d,i*t.ds);if(k)t.rw[1][i]=mix(t.rw[1][i],HWR,k)}t.so=new Float32Array(t.N);for(let i=0;i<t.N;i++)t.so[i]=hlSo(t,i);return t}
 // the finer ground either side of the bottom road, joined on to the road's own mesh so it is grassed the same way
 function hlPatch(d,t,V,I){const H=d.X,n0=V.length/9,A=[],B=[];for(let a=-46;a<=46;a+=1)A.push(a);for(let b=HBW;b<34;b+=b<18?.9:1.6)B.push(b);B.push(34.4);const P=(a,b)=>{const X=H.cx+H.ux*a-H.uz*b,Z=H.cz+H.uz*a+H.ux*b,q=hlAt(H,X,Z);const L=Math.abs(q.l);return [X,hlLand(d,q,H.m).h-(L<d.hw+2.4?.35:Math.abs(q.s)>24&&L<d.hw+9.3?.14:0),Z,q]};
   for(const e of [1,-1]){const s0=V.length/9,W=B.length;for(const a of A)for(const b0 of B){const b=b0*e,p=P(a,b),x1=P(a+.4,b),z1=P(a,Math.sign(b)*(Math.abs(b)+.4)),u=sub([x1[0],x1[1],x1[2]],[p[0],p[1],p[2]]),w=sub([z1[0],z1[1],z1[2]],[p[0],p[1],p[2]]);let n=norm(cross(u,w));if(n[1]<0)n=n.map(v=>-v);V.push(p[0],p[1],p[2],...n,12,99,a)}
@@ -3652,8 +3659,8 @@ function hlGap(t,x,z,a,w,L,i0){const N=t.N,hw=t.d.hw;let g=9;for(const q of [-L,
 function hlProps(d,t,add,lists,samp,rnd){const H=d.X,S=(s,l)=>{const p=at(t,s,l),q=samp(p.x,p.z);return {...p,h:Math.abs(l)<d.hw+8.4?p.y:q.h,d:q.d}},put=(k,s,l,yaw=0,n=1)=>{const p=S(s,l);add(k,p.x,p.h-.03,p.z,p.yaw+(l>0?Math.PI:0)+yaw,n,n,.5,0)},place=(k,[x,z],yaw,n=1,up=0)=>add(k,x,samp(x,z).h+up,z,yaw,n,n,.5,0);HLS=samp;HLT=t;
   // concrete walls where the track runs straight, tyres on the outside of every bend
   const near=(s,c,m)=>Math.abs(s-c)<m;
-  for(const e of [1,-1])for(let s=0;s<t.len-3;){const i=at(t,s,0).i,K=t.K[i]*e,rm=t.rw[e>0?0:1][i],k0=K<-.006||t.K[(i+10)%t.N]*e<-.012?'htyre':'wallc',hd=hlHard(d,s+3,e)>.5,k=hd?'wallc':e<0&&s>2936&&s<2999?'htyrY':k0,L=6;let lw=rm;for(let j=-3;j<=6;j++)lw=Math.max(lw,t.rw[e>0?0:1][(i+j+t.N)%t.N]);
-      const l1=d.hw+lw+1.4,l=e*(l1+(K>0?Math.min(.6,L*L/8*K/Math.max(.2,1-K*l1)):0));if(K*(d.hw+rm)<.72&&!near(s,H.si-3,47)&&!near(s,H.sj-3,78)&&(hd||rm<7.9||S(s,e*(d.hw+rm+1.5)).d>=rm-.6)){let o=0,p;const ok=()=>{p=at(t,s+L/2,l+e*o);return hlGap(t,p.x,p.z,p.yaw,k==='wallc'?.16:.5,3,p.i)>-.04};while(!ok()&&o<3)o+=.3;if(o<3)put(k,s+L/2,l+e*o)}s+=L/Math.max(.45,1-t.K[i]*l)}
+  for(const e of [1,-1])for(let s=0;s<t.len-3;){const i=at(t,s,0).i,K=t.K[i]*e,rm=t.rw[e>0?0:1][i],k0=K<-.006||t.K[(i+10)%t.N]*e<-.012?'htyre':'wallc',hd=hlHard(d,s+3,e)>.5,k=hd||e<0&&t.so[i]>1?'wallc':e<0&&s>2936&&s<2999?'htyrY':k0,L=6;let lw=rm;for(let j=-3;j<=6;j++)lw=Math.max(lw,t.rw[e>0?0:1][(i+j+t.N)%t.N]);
+      const l1=d.hw+lw+1.4,l=e*(l1+(K>0?Math.min(.6,L*L/8*K/Math.max(.2,1-K*l1)):0));if(K*(d.hw+rm)<.72&&!near(s,H.si-3,47)&&!near(s,H.sj-3,78)&&(hd||rm<7.9||S(s,e*(d.hw+rm+1.5)).d>=rm-.6))if(e>0&&s>3372&&s<3566)put('tstack',s+L/2,l+.35,0,.62);else {let o=0,p;const ok=()=>{p=at(t,s+L/2,l+e*o);return hlGap(t,p.x,p.z,p.yaw,k==='wallc'?.16:.5,3,p.i)>-.04};while(!ok()&&o<3)o+=.3;if(o<3)put(k,s+L/2,l+e*o)}s+=L/Math.max(.45,1-t.K[i]*l)}
   for(const c of t.bends){const s=(((c.a+c.b)/2)*t.ds+t.i0s)%t.len;if(c.ang>.55&&hlHard(d,s,c.sg)<.1)for(const q of [-9,9])put('tstack',(c.a*t.ds+t.i0s+q*.3+t.len)%t.len,c.sg*(d.hw+t.rw[c.sg>0?0:1][at(t,(c.a*t.ds+t.i0s+q*.3+t.len)%t.len,0).i]+2.2+Math.abs(q)*.05))}
   add('hland',0,0,0,0,1,1,.5,0);add('hbridge',H.cx,H.m+HBH,H.cz,0,1,1,.5,0);
   // pit building, garages, museum, workshops and the flats on the far side
@@ -3674,15 +3681,15 @@ function hlProps(d,t,add,lists,samp,rnd){const H=d.X,S=(s,l)=>{const p=at(t,s,l)
   for(let i=0;i<HPOND.length;i++){const a=HPOND[i],b=HPOND[(i+1)%HPOND.length],n=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=0;q<n;q+=1.5){const x=mix(a[0],b[0],q/n)+(rnd()-.5)*1.6,z=mix(a[1],b[1],q/n)+(rnd()-.5)*1.6;add('rock',x,H.m-.55,z,rnd()*6.28,.35+rnd()*.5)}}
   hlExtras(d,t,add,samp,rnd,c,S,put,tree);
   // people: on the grass banks along the front straight, outside the big corners and by the bridge
-  const men=(s,e,n,w)=>{const i=at(t,s,0).i;if(t.rw0[e>0?0:1][i]<7.9)return;for(let i=0;i<n;i++){const p=S(s+(rnd()-.5)*w,e*(d.hw+11.4+rnd()*6));if(p.d<10.6)continue;add('man',p.x,p.h-.05,p.z,Math.atan2(e>0?p.tz:-p.tz,e>0?-p.tx:p.tx)+(rnd()-.5)*.8,.95+rnd()*.12);st_fans2.push([p.x,p.h+1.5,p.z])}};
+  const men=(s,e,n,w)=>{const i=at(t,s,0).i;if(t.rw0[e>0?0:1][i]<7.9)return;for(let i=0;i<n;i++){const p=S(s+(rnd()-.5)*w,e*(d.hw+11.4+hlX(t,s,e)+rnd()*6));if(p.d<10.6)continue;add('man',p.x,p.h-.05,p.z,Math.atan2(e>0?p.tz:-p.tz,e>0?-p.tx:p.tx)+(rnd()-.5)*.8,.95+rnd()*.12);st_fans2.push([p.x,p.h+1.5,p.z])}};
   for(const s of [-60,-25,10,45,80])men((s+t.len)%t.len,1,16,30);for(const c of t.bends)if(c.ang>.8)men((((c.a+c.b)/2)*t.ds+t.i0s)%t.len,-c.sg,15,36);
-  for(let s=-120;s<140;s+=52)put('lamp',(s+t.len)%t.len,-(d.hw+10.4));for(const c of t.bends)if(c.ang>2)put('lamp',(((c.a+c.b)/2)*t.ds+t.i0s)%t.len,-c.sg*(d.hw+10.6))}
+  for(let s=-120;s<140;s+=52)put('lamp',(s+t.len)%t.len,-(d.hw+10.4));for(const c of t.bends)if(c.ang>2)put('lamp',(((c.a+c.b)/2)*t.ds+t.i0s)%t.len,-c.sg*(d.hw+10.6+hlX(t,((c.a+c.b)/2)*t.ds+t.i0s,-c.sg)))}
 // everything else there is to look at
 function hlExtras(d,t,add,samp,rnd,c,S,put,tree){const H=d.X,A=(k,x,z,yaw,n=1,up=0)=>add(k,x,samp(x,z).h+up,z,yaw,n,n,.5,0),P=(x,y)=>c(HLA,x,y),clear=(x,z,m)=>samp(x,z).d>m,fy=Math.atan2(HMU.v[0],HMU.v[1]),
     line=(k,L,st,off=0)=>{for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],n=Math.hypot(b[0]-a[0],b[1]-a[1]),y=Math.atan2(b[0]-a[0],b[1]-a[1]);for(let q=off;q<n;q+=st){const x=mix(a[0],b[0],q/n),z=mix(a[1],b[1],q/n);if(clear(x,z,9.5))A(k,x,z,y)}}};
   // catch fencing on top of the walls down the front straight and round the hairpin below the cafe
   for(const e of [1,-1])for(let q=-46;q<16;q+=5.9){const p=at(t,H.sj+q,e*(d.hw+HWR+1.36));add('hcatch',p.x,p.y-.06,p.z,p.yaw+(e>0?Math.PI:0),1,1,.5,0)}
-  for(const [s0,s1,e] of [[-190,150,-1],[3406,3541,-1],[971,1071,-1]])for(let s=s0;s<s1;s+=5.9){const q=(s+t.len)%t.len,i=at(t,q,0).i;if(t.rw0[e>0?0:1][i]<7.9)continue;let m=-9;for(let j=-3;j<=3;j++)m=Math.max(m,t.rw[e>0?0:1][(i+j+t.N)%t.N]);const l=e*(d.hw+m+(hlHard(d,q,e)>.5?2.05:1.9)),p=S(q,l);if(hlGap(t,p.x,p.z,p.yaw,.05,2.9,i)<0)continue;add('hcatch',p.x,p.h-.03,p.z,p.yaw,1,1,.5,0)}
+  for(const [s0,s1,e] of [[-190,150,-1],[3546,3592,-1],[971,1071,-1]])for(let s=s0;s<s1;s+=5.9){const q=(s+t.len)%t.len,i=at(t,q,0).i;if(t.rw0[e>0?0:1][i]<7.9)continue;let m=-9;for(let j=-3;j<=3;j++)m=Math.max(m,t.rw[e>0?0:1][(i+j+t.N)%t.N]);const l=e*(d.hw+m+(hlHard(d,q,e)>.5?2.05:1.9)),p=S(q,l);if(hlGap(t,p.x,p.z,p.yaw,.05,2.9,i)<0)continue;add('hcatch',p.x,p.h-.03,p.z,p.yaw,1,1,.5,0)}
   // tussock, flax and hedging up the bank in front of the building
   for(let i=0;i<520;i++){const u=-44+rnd()*80,v=12+rnd()*13,[x,z]=hmTo(u,v+(u<-20?3:0)),q=samp(x,z),k=rnd();add(k<.62?'dry':k<.82?'flax':'shrub',x,q.h-.05,z,rnd()*6.28,k<.62?.9+rnd()*.7:.6+rnd()*.5)}
   for(const [u,v] of [[36,4],[39,-4],[41,8],[35,-14],[44,2],[38,13]]){const [x,z]=hmTo(u,v);A('hgold',x,z,rnd()*6,.7+rnd()*.3)}
@@ -3711,7 +3718,7 @@ function hlExtras(d,t,add,samp,rnd,c,S,put,tree){const H=d.X,A=(k,x,z,yaw,n=1,up
   // power lines along the highway
   for(let i=0;i<13;i++)A('hpole',...P(240+i*52,362-i*7.6-Math.max(0,i-5)*12),1.35);
   // marshals' posts on the outside of the corners
-  for(const n of t.bends)if(n.ang>.9){const s=(n.a*t.ds+t.i0s+t.len-6)%t.len,i=at(t,s,0).i;if(t.rw0[-n.sg>0?0:1][i]>7.9){const p=S(s,-n.sg*(d.hw+11.6));if(p.d>11)add('hpost',p.x,p.h,p.z,p.yaw+(-n.sg>0?-Math.PI/2:Math.PI/2),1,1,.5,0)}}}
+  for(const n of t.bends)if(n.ang>.9){const s=(n.a*t.ds+t.i0s+t.len-6)%t.len,i=at(t,s,0).i;if(t.rw0[-n.sg>0?0:1][i]>7.9){const p=S(s,-n.sg*(d.hw+11.6+hlX(t,s,-n.sg)));if(p.d>11)add('hpost',p.x,p.h,p.z,p.yaw+(-n.sg>0?-Math.PI/2:Math.PI/2),1,1,.5,0)}}}
 const HBRD=[];
 let HLS=null,HLT=null;
 // pond, and the boards along the bridge and the straights
@@ -3725,6 +3732,8 @@ function hlSigns(t,R){const d=t.d,H=d.X,U=[0,1,0];driftSigns(t,R);
   const wall=(s,e,l,row,w=5.8)=>{const p=at(t,s,e*l);R([p.x,p.y+.60,p.z],[p.tx*-e,0,p.tz*-e],U,w,.72,[0,row*128+6,1024,row*128+122],false)};
   for(const e of [1,-1])for(let q=-66,i=0;q<=66;q+=12,i++)if(q<-46)wall(H.sj+q,e,d.hw+HWR+1.18,2+(i+(e>0))%3);for(const e of [1,-1])for(const q of [-38,-31,31,38])wall(H.si+q,e,HBW-.24,2+(Math.abs(q)+(e>0))%3);
   for(let s=-130,i=0;s<150;s+=12,i++){const S=(s+t.len)%t.len,k=at(t,S,0).i;const wl=d.hw+(hlHard(d,S)>.5?HWR+1.17:9.17),wr=d.hw+9.17;if(t.rw0[1][k]>7.9&&Math.abs(t.K[k])<.004)wall(S,-1,wl,2+i%3);if(i%2&&t.rw0[0][k]>7.9&&Math.abs(t.K[k])<.004)wall(S,1,wr,2+(i+1)%3)}
+  // boards along the back of the run-off
+  for(let s=3424,i=0;s<3528;i++){const k=at(t,s,0).i,l=d.hw+t.rw[1][k]+1.18;if(t.so[k]>3)wall(s+3/(1+t.K[k]*l),-1,l,2+i%3,5.6);s+=6/Math.max(.45,1+t.K[k]*l)}
   // grid slots
   for(let i=0;i<10;i++){const e=i%2?1:-1,p=at(t,t.len-7-i*8,e*2.7);R([p.x,p.y+.03,p.z],[-p.tz,0,p.tx],[p.tx,0,p.tz],2.5,.14,[20,530,60,620],false);for(const o of [-1.2,1.2]){const q=at(t,t.len-7.6-i*8,e*2.7+o);R([q.x,q.y+.03,q.z],[-q.tz,0,q.tx],[q.tx,0,q.tz],.12,1.2,[20,530,60,620],false)}}}
 const HLK=/^(hland|hbridge|hpit|hflat|hdino|htyre|htyrY|hmus|hcatch|hsail|hkart|hgokart|hgolf|hkiosk|hnut|hflag|hpost|hgold|hpopg)$/;
@@ -3782,7 +3791,7 @@ function hlShape(m,k,c){
     return}
   if(k==='hland'){const G=(x,z)=>{const p=HLS(x,z);return p},cell=(x,z,C,col,up)=>{const q=[[x-C/2,z-C/2],[x+C/2,z-C/2],[x+C/2,z+C/2],[x-C/2,z+C/2]].map(([a,b])=>[a,G(a,b).h+up,b]);m.tri(q[0],q[1],q[2],col,0,[x,-99,z]);m.tri(q[0],q[2],q[3],col,0,[x,-99,z])};
     // ribbons of gravel and seal, left out wherever they would lie on the road itself
-    const strip=(P,w,col,up,C,gap,jag)=>{const L=P.map(p=>p),Q=[];for(let i=1;i<L.length;i++)Q.push([L[i-1],L[i]]);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of L){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}for(let x=x0-w/2;x<=x1+w/2;x+=C)for(let z=z0-w/2;z<=z1+w/2;z+=C){let b=1e9;for(const [a,e] of Q){const u=e[0]-a[0],v=e[1]-a[1],g=clamp(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v),0,1);b=Math.min(b,Math.hypot(x-a[0]-u*g,z-a[1]-v*g))}if(b>w/2)continue;const q=hlAt(H,x,z);if(q.r<48||G(x,z).d<gap+C*.75)continue;cell(x,z,C*1.002,jag?col.map(v=>v*(.92+.16*hash(Math.round(x/C),Math.round(z/C)))):col,up)}};
+    const strip=(P,w,col,up,C,gap,jag)=>{const L=P.map(p=>p),Q=[];for(let i=1;i<L.length;i++)Q.push([L[i-1],L[i]]);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const p of L){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])}for(let x=x0-w/2;x<=x1+w/2;x+=C)for(let z=z0-w/2;z<=z1+w/2;z+=C){let b=1e9;for(const [a,e] of Q){const u=e[0]-a[0],v=e[1]-a[1],g=clamp(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v),0,1);b=Math.min(b,Math.hypot(x-a[0]-u*g,z-a[1]-v*g))}if(b>w/2)continue;const q=hlAt(H,x,z);if(q.r<48||G(x,z).d<gap+C*.75||hlInRun(HLT,x,z,1.2)||jag&&hlInfield(HLT,x,z))continue;cell(x,z,C*1.002,jag?col.map(v=>v*(.92+.16*hash(Math.round(x/C),Math.round(z/C)))):col,up)}};
     for(const [C,w,...L] of HGRAV)strip(HP(C,L),w*.89,c('#b5a78e'),.09,2.2,1.6,1);for(const [C,w,...L] of HSEAL)strip(HP(C,L),w,c('#69686a'),.11,1.8,.2,0);{const p=HP(HLA,[[945,570]])[0];strip([p,[p[0]+.1,p[1]]],52,c('#b5a78e'),.09,2.2,1.6,1)}
     for(const [s0,s1,l,w] of HGR2){const P=[];for(let q=s0;q<=s1;q+=6){const p=at(HLT,q,l);P.push([p.x,p.z])}strip(P,w,c('#b5a78e'),.10,1.4,.1,1)}
     // the dirt oval next door, and the go-kart track
@@ -3790,8 +3799,10 @@ function hlShape(m,k,c){
     {const RD=(L,w)=>{const P=HP(HLA,L),q=[];for(let i=1;i<P.length;i++)for(let j=0;j<3;j++)q.push([mix(P[i-1][0],P[i][0],j/3),mix(P[i-1][1],P[i][1],j/3)]);q.push(P[P.length-1]);road(q,w,c('#58585a'),.16);road(q,.16,c('#d9d6cc'),.19)};RD([[90,372],[230,338],[370,305],[455,262],[520,222],[575,150],[630,70]],8);RD([[520,226],[545,250],[600,258],[700,238],[860,206],[1010,175],[1180,140]],7);RD([[226,345],[224,480],[222,640],[220,800]],6);
     for(const [x,y,R] of [[665,300,7],[690,288,5.4],[712,305,8.2],[650,275,4.6],[668,284,6]]){const p=HP(HLB,[[x,y]])[0],L=[];for(let i=0;i<=30;i++){const a=i/30*6.0+x;L.push([p[0]+Math.cos(a)*R*(1+i*.006),p[1]+Math.sin(a)*R])}road(L,.28,c('#232325'),.17)}
     road([hmTo(-44,-50),hmTo(-20,-50),hmTo(9,-50)],21,c('#58585a'),.10);
-    // mown stripes on the grass in front of the cafe
-    for(let i=0;i<9;i++){const a=hmTo(-44+i*9.4,27),b=hmTo(-44+i*9.4,45);road([a,b],4.6,c('#4f6d2c'),.05)}}
+    // the sealed run-off at the hairpin, laid to follow the edge of the track
+    for(let i=Math.floor(3394/t.ds);i*t.ds<3566;i++){const a=t.so[i],b=t.so[i+1];if(a<=0&&b<=0)continue;const F=[0,.5,1.1,1.8,2.6,3.4,4.6,6,7.6,9.2,11.5,14,17];for(let j=0;j<F.length-1;j++){if(F[j]>=Math.max(a,b))break;const P=(k,w,f)=>{const o=Math.min(f,w),l=-(d.hw+.02+o),p=at(t,k*t.ds,l);return [p.x,Math.max(p.y,o>7?G(p.x,p.z).h:-99)+.05,p.z]},p=P(i,a,F[j]),q=P(i+1,b,F[j]),r=P(i+1,b,F[j+1]),u=P(i,a,F[j+1]),o=c('#5f5e5c');m.tri(p,q,r,o,0,[p[0],-99,p[2]]);m.tri(p,r,u,o,0,[p[0],-99,p[2]])}}
+    // mown grass in front of the cafe, striped
+    for(let i=0;i<9;i++){const a=hmTo(-39.3+i*9.4,24),b=hmTo(-39.3+i*9.4,48);road([a,b],4.8,c('#4f7a33'),.05)}for(let i=0;i<9;i++){const a=hmTo(-44+i*9.4,27),b=hmTo(-44+i*9.4,45);road([a,b],4.6,c('#4f6d2c'),.05)}}
     road(HOVAL,14,c('#a8916c'),.14);road(HKARTS,6,c('#6c6b6d'),.12)}}
 /* ---------- Crown Range Road: Arrow Junction, up the zig zag, over the Crown Terrace and on to the saddle at 1076 m. real road, real hills, and the real mountains all the way to the horizon ---------- */
 STAGES.splice(STAGES.findIndex(s=>s.strip),0,{id:'crown',name:'Crown Range',note:'Arrow Junction to the summit',geo:'crown',open:1,hc:1,calls:1,zig:1,cps:9,sup:[.13,.02],hw:3.9,laps:1,rv:.02,grip:15.0,tar:1,seed:97,base:20,freq:.004,berm:.16,mesa:0,strata:.35,pts:[],jumps:[],
@@ -5333,7 +5344,7 @@ function ground(c,dx,dz){const p=project(trk(c),c.x+dx,c.z+dz,c.idx);return surf
 const AX=1.17,BX=1.34,tyre=x=>Math.sin(1.5*Math.atan(7.4*x));
 function drive(c,dt,I){
   const t=trk(c),d=st.d,DK=d.drift?DRF:0,GK=!DK&&c===me?GYR:GYR0;const f=[Math.sin(c.yaw),Math.cos(c.yaw)],r=[-f[1],f[0]];
-  let vF=c.vx*f[0]+c.vz*f[1],vL=c.vx*r[0]+c.vz*r[1];const sp=Math.hypot(vF,vL),off=Math.abs(c.lat)>d.hw+.3;
+  let vF=c.vx*f[0]+c.vz*f[1],vL=c.vx*r[0]+c.vz*r[1];const sp=Math.hypot(vF,vL),off=Math.abs(c.lat)>d.hw+.3+(t.so&&c.lat<0?t.so[c.idx]:0);
   if(t.air&&airPre(c,dt,I))return;if(c===me)dmgDrive(c,dt);flickIn(c,dt,I);const fk=c.fk||0;c.lk=c===me&&(I.gas<.2||I.brake)?Math.min(1,(c.lk||0)+dt*8):Math.max(0,(c.lk||0)-dt*1.5);const lk=Math.max(fk,c.lk*RHD.lk),fm=(k)=>mix(RHD[k],RHF[k],lk),cg=!DK&&RHD.on&&c===me?RHD.cg:1; // off the gas or on the brake the nose is free to swing in; back on it, the car gathers up
   c.st+=(I.steer-c.st)*Math.min(1,dt*TU.rate);
   const MP=c===me?TU.mp:null,mR=MP?c.rpm*TU.sl:0,mB=MP&&MP.P?mpB(MP,mR):1,mH=MP&&MP.A.al.on&&!EN.tb&&mode==='race'?alH(MP.A.al):0;c.boost+=((I.gas>.3&&!TU.na&&!(EN.tb&&c===me)?(TU.tb&&c===me?bcAt(TU.S,mR||c.rpm*TU.rs):1)*mB:I.gas>.3?0:mH*mB)-c.boost)*dt*(I.gas>.3?TU.sp*TU.spool:5*(1-.75*mH));
@@ -5623,7 +5634,7 @@ function effects(dt){
   const wet=st.d.rain,tar=st.d.tar,D=wet?[.62,.67,.72]:tar?[.80,.80,.82]:st.d.dust;partsStep(dt);
   if(mode!=='podium')pestsStep(dt);for(const c of cars)splash(c,dt);if(DG)litter(dt);
   for(const c of cars){if(c.air>.05||c.vF<5||T-(c.wetT||-9)<1.6)continue;const far=Math.hypot(c.x-me.x,c.z-me.z);if(far>130)continue;const f=[Math.sin(c.yaw),Math.cos(c.yaw)];
-    const sl=Math.abs(c.slip||0),seal=tar&&Math.abs(c.lat)<st.d.hw+.1,rate=(c===me?26:9)*clamp(c.vF/28,.2,1)*(1+Math.min(c===me?1.6:.8,sl*3.5))*(seal&&!wet?(c===me?st.d.drift?sstep(.14,.42,sl)*(2.2+sl*2):sstep(.30,.60,sl)*.8:0):1);c.em=(c.em||0)+rate*dt;
+    const sl=Math.abs(c.slip||0),seal=tar&&Math.abs(c.lat)<st.d.hw+.1+(st.t.so&&c.lat<0?st.t.so[c.idx]:0),rate=(c===me?26:9)*clamp(c.vF/28,.2,1)*(1+Math.min(c===me?1.6:.8,sl*3.5))*(seal&&!wet?(c===me?st.d.drift?sstep(.14,.42,sl)*(2.2+sl*2):sstep(.30,.60,sl)*.8:0):1);c.em=(c.em||0)+rate*dt;
     while(c.em>1){c.em--;const o=Math.random()<.5?.74:-.74,q=()=>Math.random()-.5,own=c===me;if(own&&seal&&!wet&&st.d.drift){puff(c.x-f[0]*1.45+f[1]*o,c.y+.18,c.z-f[1]*1.45-f[0]*o,c.vx*.30+q()*2.2,.5+Math.random()*1.3,c.vz*.30+q()*2.2,.30+Math.random()*.25,2.6+Math.random()*2,1.3+Math.random()*1.1,[.93,.93,.95],.40);continue}puff(c.x-f[0]*1.6+f[1]*o,c.y+.2,c.z-f[1]*1.6-f[0]*o,c.vx*.22+q()*2,own?.7+Math.random()*1.5:.25+Math.random()*.6,c.vz*.22+q()*2,.35+Math.random()*.3,own?2.1+Math.random()*1.3:1.5+Math.random()*.9,(own?1.1+Math.random()*.9:.85+Math.random()*.65)*(wet?.6:seal?.7:1),tar&&!seal&&!wet?[.62,.55,.45]:D,(own?.27:.23)*(wet?.55:seal?.55:1))}}
   scene(dt);if(DG)dragGlow();
   // anti-lag: lift off at high revs and it bangs
